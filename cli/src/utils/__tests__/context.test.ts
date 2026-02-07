@@ -94,12 +94,12 @@ describe("context utilities", () => {
 
 		it("should get context window from model info", () => {
 			const apiConfig: ProviderSettings = {
-				apiProvider: "kilocode",
-				kilocodeModel: "anthropic/claude-sonnet-4.5",
+				apiProvider: "meowcode",
+				meowcodeModel: "anthropic/claude-sonnet-4.5",
 			}
 
 			const routerModels: Partial<RouterModels> = {
-				kilocode: {
+				meowcode: {
 					"anthropic/claude-sonnet-4.5": {
 						contextWindow: 200000,
 						supportsPromptCache: true,

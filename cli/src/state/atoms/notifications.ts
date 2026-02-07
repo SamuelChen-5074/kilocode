@@ -3,7 +3,7 @@ import { atom } from "jotai"
 /**
  * Notification type matching the backend API response
  */
-export interface KilocodeNotification {
+export interface meowcodeNotification {
 	id: string
 	title: string
 	message: string
@@ -17,7 +17,7 @@ export interface KilocodeNotification {
 /**
  * Core notifications atom - holds the list of notifications
  */
-export const notificationsAtom = atom<KilocodeNotification[]>([])
+export const notificationsAtom = atom<meowcodeNotification[]>([])
 
 /**
  * Loading state atom for notification fetching

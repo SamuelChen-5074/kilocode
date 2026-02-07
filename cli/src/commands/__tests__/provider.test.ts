@@ -21,9 +21,9 @@ describe("provider command", () => {
 			apiModelId: "gpt-4",
 		},
 		{
-			id: "kilocode-test",
-			provider: "kilocode",
-			kilocodeModel: "claude-sonnet-4.5",
+			id: "meowcode-test",
+			provider: "meowcode",
+			meowcodeModel: "claude-sonnet-4.5",
 		},
 	]
 
@@ -129,7 +129,7 @@ describe("provider command", () => {
 			const message = addMessageMock.mock.calls[0][0]
 			expect(message.content).toContain("anthropic-main")
 			expect(message.content).toContain("openai-backup")
-			expect(message.content).toContain("kilocode-test")
+			expect(message.content).toContain("meowcode-test")
 			expect(message.content).toContain("**Total:** 3 providers")
 		})
 
@@ -152,7 +152,7 @@ describe("provider command", () => {
 			const message = addMessageMock.mock.calls[0][0]
 			expect(message.content).toContain("Type: Anthropic")
 			expect(message.content).toContain("Type: OpenAI")
-			expect(message.content).toContain("Type: Kilo Code")
+			expect(message.content).toContain("Type: Meow Code")
 		})
 
 		it("should show model information when available", async () => {

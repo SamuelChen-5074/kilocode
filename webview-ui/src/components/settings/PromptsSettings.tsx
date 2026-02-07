@@ -18,7 +18,7 @@ import {
 
 import { SectionHeader } from "./SectionHeader"
 import { Section } from "./Section"
-import CommitMessagePromptSettings from "./CommitMessagePromptSettings" // kilocode_change
+import CommitMessagePromptSettings from "./CommitMessagePromptSettings" // meowcode_change
 import { SearchableSetting } from "./SearchableSetting"
 
 interface PromptsSettingsProps {
@@ -311,9 +311,9 @@ const PromptsSettings = ({
 						</div>
 					)}
 
-					{/* kilocode_change start */}
+					{/* meowcode_change start */}
 					{activeSupportOption === "COMMIT_MESSAGE" && <CommitMessagePromptSettings />}
-					{/* kilocode_change end */}
+					{/* meowcode_change end */}
 				</div>
 			</Section>
 		</div>

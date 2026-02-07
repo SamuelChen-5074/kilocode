@@ -9,7 +9,7 @@ import wait from "../../../utils/wait.js"
 async function authenticateManually(): Promise<AuthResult> {
 	console.log("\nPlease manually add your provider settings to the config file.")
 	console.log(
-		"Check out https://github.com/Kilo-Org/kilocode/blob/main/cli/docs/PROVIDER_CONFIGURATION.md to see potential configuration options",
+		"Check out https://github.com/Meow-Org/meowcode/blob/main/cli/docs/PROVIDER_CONFIGURATION.md to see potential configuration options",
 	)
 	await wait(1500)
 

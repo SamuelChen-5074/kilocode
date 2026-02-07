@@ -3,7 +3,7 @@ import { useDeepCompareEffect, useEvent } from "react-use"
 import debounce from "debounce"
 import { Virtuoso, type VirtuosoHandle } from "react-virtuoso"
 import removeMd from "remove-markdown"
-import { VSCodeButton as Button } from "@vscode/webview-ui-toolkit/react" // kilocode_change: do not use rounded Roo buttons
+import { VSCodeButton as Button } from "@vscode/webview-ui-toolkit/react" // meowcode_change: do not use rounded Roo buttons
 import useSound from "use-sound"
 import { LRUCache } from "lru-cache"
 import { Trans } from "react-i18next"
@@ -26,14 +26,14 @@ import { vscode } from "@src/utils/vscode"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { useSelectedModel } from "@src/components/ui/hooks/useSelectedModel"
-// import RooHero from "@src/components/welcome/RooHero" // kilocode_change: unused
-// import RooTips from "@src/components/welcome/RooTips" // kilocode_change: unused
+// import RooHero from "@src/components/welcome/RooHero" // meowcode_change: unused
+// import RooTips from "@src/components/welcome/RooTips" // meowcode_change: unused
 import { StandardTooltip } from "@src/components/ui"
 
-// import VersionIndicator from "../common/VersionIndicator" // kilocode_change: unused
-import { OrganizationSelector } from "../kilocode/common/OrganizationSelector"
-// import { useTaskSearch } from "../history/useTaskSearch" // kilocode_change: unused
-// import { CloudUpsellDialog } from "@src/components/cloud/CloudUpsellDialog" // kilocode_change: unused
+// import VersionIndicator from "../common/VersionIndicator" // meowcode_change: unused
+import { OrganizationSelector } from "../meowcode/common/OrganizationSelector"
+// import { useTaskSearch } from "../history/useTaskSearch" // meowcode_change: unused
+// import { CloudUpsellDialog } from "@src/components/cloud/CloudUpsellDialog" // meowcode_change: unused
 
 import TelemetryBanner from "../common/TelemetryBanner"
 import HistoryPreview from "../history/HistoryPreview"
@@ -42,21 +42,21 @@ import BrowserActionRow from "./BrowserActionRow"
 import BrowserSessionStatusRow from "./BrowserSessionStatusRow"
 import ChatRow from "./ChatRow"
 import { ChatTextArea } from "./ChatTextArea"
-// import TaskHeader from "./TaskHeader"// kilocode_change
-import KiloTaskHeader from "../kilocode/KiloTaskHeader" // kilocode_change
+// import TaskHeader from "./TaskHeader"// meowcode_change
+import KiloTaskHeader from "../meowcode/KiloTaskHeader" // meowcode_change
 import AutoApproveMenu from "./AutoApproveMenu"
-import BottomControls from "../kilocode/BottomControls" // kilocode_change
+import BottomControls from "../meowcode/BottomControls" // meowcode_change
 import SystemPromptWarning from "./SystemPromptWarning"
-// import ProfileViolationWarning from "./ProfileViolationWarning" kilocode_change: unused
+// import ProfileViolationWarning from "./ProfileViolationWarning" meowcode_change: unused
 import { CheckpointWarning } from "./CheckpointWarning"
-import { IdeaSuggestionsBox } from "../kilocode/chat/IdeaSuggestionsBox" // kilocode_change
-import { KilocodeNotifications } from "../kilocode/KilocodeNotifications" // kilocode_change
+import { IdeaSuggestionsBox } from "../meowcode/chat/IdeaSuggestionsBox" // meowcode_change
+// Removed meowcodeNotifications component - file does not exist
 import { QueuedMessages } from "./QueuedMessages"
-import { ReviewScopeSelector, type ReviewScopeInfo } from "./ReviewScopeSelector" // kilocode_change: Review mode
+import { ReviewScopeSelector, type ReviewScopeInfo } from "./ReviewScopeSelector" // meowcode_change: Review mode
 import { buildDocLink } from "@/utils/docLinks"
-// import DismissibleUpsell from "../common/DismissibleUpsell" // kilocode_change: unused
-// import { useCloudUpsell } from "@src/hooks/useCloudUpsell" // kilocode_change: unused
-// import { Cloud } from "lucide-react" // kilocode_change: unused
+// import DismissibleUpsell from "../common/DismissibleUpsell" // meowcode_change: unused
+// import { useCloudUpsell } from "@src/hooks/useCloudUpsell" // meowcode_change: unused
+// import { Cloud } from "lucide-react" // meowcode_change: unused
 
 export interface ChatViewProps {
 	isHidden: boolean
@@ -66,14 +66,14 @@ export interface ChatViewProps {
 
 export interface ChatViewRef {
 	acceptInput: () => void
-	focusInput: () => void // kilocode_change
+	focusInput: () => void // meowcode_change
 }
 
 export const MAX_IMAGES_PER_MESSAGE = 20 // This is the Anthropic limit.
 
 const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0
 
-// kilocode_change start: KiloLogo component
+// meowcode_change start: KiloLogo component
 const KiloLogo = () => {
 	const iconsBaseUri = (window as any).ICONS_BASE_URI || ""
 	const isLightTheme =
@@ -84,14 +84,14 @@ const KiloLogo = () => {
 		<div className="flex items-center justify-center" style={{ width: "56px", height: "56px", margin: "0 auto" }}>
 			<img
 				src={`${iconsBaseUri}/${iconFile}`}
-				alt="Kilo Code"
+				alt="Meow Code"
 				className="w-full h-full object-contain"
 				style={{ opacity: 0.85 }}
 			/>
 		</div>
 	)
 }
-// kilocode_change end
+// meowcode_change end
 
 const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewProps> = (
 	{ isHidden, showAnnouncement, hideAnnouncement },
@@ -111,24 +111,24 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		clineMessages: messages,
 		currentTaskItem,
 		currentTaskTodos,
-		taskHistoryFullLength, // kilocode_change
-		taskHistoryVersion, // kilocode_change
+		taskHistoryFullLength, // meowcode_change
+		taskHistoryVersion, // meowcode_change
 		apiConfiguration,
 		organizationAllowList,
 		mode,
 		setMode,
 		alwaysAllowModeSwitch,
-		showAutoApproveMenu, // kilocode_change
-		enableCheckpoints, // kilocode_change
+		showAutoApproveMenu, // meowcode_change
+		enableCheckpoints, // meowcode_change
 		customModes,
 		telemetrySetting,
 		hasSystemPromptOverride,
-		historyPreviewCollapsed, // kilocode_change
+		historyPreviewCollapsed, // meowcode_change
 		soundEnabled,
 		soundVolume,
-		// cloudIsAuthenticated, // kilocode_change
+		// cloudIsAuthenticated, // meowcode_change
 		messageQueue = [],
-		sendMessageOnEnter, // kilocode_change
+		sendMessageOnEnter, // meowcode_change
 		isBrowserSessionActive,
 	} = useExtensionState()
 
@@ -143,7 +143,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	// Cline.abort).
 	const task = useMemo(() => messages.at(0), [messages])
 
-	// kilocode_change start
+	// meowcode_change start
 	// Initialize expanded state based on the persisted setting (default to expanded if undefined)
 	const [isExpanded, setIsExpanded] = useState(
 		historyPreviewCollapsed === undefined ? true : !historyPreviewCollapsed,
@@ -155,7 +155,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		// Send message to extension to persist the new collapsed state
 		vscode.postMessage({ type: "setHistoryPreviewCollapsed", bool: !newState })
 	}, [isExpanded])
-	// kilocode_change end
+	// meowcode_change end
 
 	const latestTodos = useMemo(() => {
 		// First check if we have initial todos from the state (for new subtasks)
@@ -216,7 +216,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	const autoApproveTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 	const userRespondedRef = useRef<boolean>(false)
 	const [currentFollowUpTs, setCurrentFollowUpTs] = useState<number | null>(null)
-	// kilocode_change: keep map for `taskWithAggregatedCosts` updates (even if not currently displayed)
+	// meowcode_change: keep map for `taskWithAggregatedCosts` updates (even if not currently displayed)
 	const [_aggregatedCostsMap, setAggregatedCostsMap] = useState<
 		Map<
 			string,
@@ -228,17 +228,17 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		>
 	>(new Map())
 
-	// kilocode_change start: Review mode state
+	// meowcode_change start: Review mode state
 	const [showReviewScopeSelector, setShowReviewScopeSelector] = useState(false)
 	const [reviewScopeInfo, setReviewScopeInfo] = useState<ReviewScopeInfo | null>(null)
-	// kilocode_change end: Review mode state
+	// meowcode_change end: Review mode state
 
 	const clineAskRef = useRef(clineAsk)
 	useEffect(() => {
 		clineAskRef.current = clineAsk
 	}, [clineAsk])
 
-	// kilocode_change start: unused
+	// meowcode_change start: unused
 	// const {
 	// 	isOpen: isUpsellOpen,
 	// 	openUpsell,
@@ -247,7 +247,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	// } = useCloudUpsell({
 	// 	autoOpenOnAuth: false,
 	// })
-	// kilocode_change end
+	// meowcode_change end
 
 	// Keep inputValueRef in sync with inputValue state
 	useEffect(() => {
@@ -459,7 +459,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							setSecondaryButtonText(undefined)
 							setDidClickCancel(false)
 							break
-						// kilocode_change begin
+						// meowcode_change begin
 						case "report_bug":
 							if (!isPartial) {
 								playSound("notification")
@@ -473,10 +473,10 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							setSendingDisabled(isPartial)
 							setClineAsk("condense")
 							setEnableButtons(!isPartial)
-							setPrimaryButtonText(t("kilocode:chat.condense.condenseConversation"))
+							setPrimaryButtonText(t("meowcode:chat.condense.condenseConversation"))
 							setSecondaryButtonText(undefined)
 							break
-						// kilocode_change end
+						// meowcode_change end
 					}
 					break
 				case "say":
@@ -829,14 +829,14 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				case "command_output":
 					vscode.postMessage({ type: "terminalOperation", terminalOperation: "continue" })
 					break
-				// kilocode_change start
+				// meowcode_change start
 				case "condense":
 					vscode.postMessage({
 						type: "condense",
 						text: lastMessage?.text,
 					})
 					break
-				// kilocode_change end
+				// meowcode_change end
 			}
 
 			setSendingDisabled(true)
@@ -845,7 +845,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			setPrimaryButtonText(undefined)
 			setSecondaryButtonText(undefined)
 		},
-		[clineAsk, startNewTask, currentTaskItem?.parentTaskId, lastMessage?.text], // kilocode_change: add lastMessage?.text
+		[clineAsk, startNewTask, currentTaskItem?.parentTaskId, lastMessage?.text], // meowcode_change: add lastMessage?.text
 	)
 
 	const handleSecondaryButtonClick = useCallback(
@@ -898,7 +898,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		[clineAsk, startNewTask, isStreaming],
 	)
 
-	const handleTaskCloseButtonClick = useCallback(() => startNewTask(), [startNewTask]) // kilocode_change
+	const handleTaskCloseButtonClick = useCallback(() => startNewTask(), [startNewTask]) // meowcode_change
 
 	const { info: model } = useSelectedModel(apiConfiguration)
 
@@ -989,14 +989,14 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						)
 					}
 					break
-				// kilocode_change start: Review mode
+				// meowcode_change start: Review mode
 				case "askReviewScope":
 					if (message.reviewScopeInfo) {
 						setReviewScopeInfo(message.reviewScopeInfo)
 						setShowReviewScopeSelector(true)
 					}
 					break
-				// kilocode_change end: Review mode
+				// meowcode_change end: Review mode
 			}
 			// textAreaRef.current is not explicitly required here since React
 			// guarantees that ref will be stable across re-renders, and we're
@@ -1149,7 +1149,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				typeof lastMessage.text === "string" && // has text (must be string for startsWith)
 				(lastMessage.say === "text" || lastMessage.say === "completion_result") && // is a text message
 				!lastMessage.partial && // not a partial message
-				typeof lastMessage.text === "string" && // kilocode_change: is a string
+				typeof lastMessage.text === "string" && // meowcode_change: is a string
 				!lastMessage.text.startsWith("{") // not a json object
 			) {
 				let text = lastMessage?.text || ""
@@ -1249,7 +1249,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		})
 	}, [])
 
-	// kilocode_change start
+	// meowcode_change start
 	// Animated "blink" to highlight a specific message. Used by the TaskTimeline
 	const highlightClearTimerRef = useRef<NodeJS.Timeout | undefined>()
 	const [highlightedMessageIndex, setHighlightedMessageIndex] = useState<number | null>(null)
@@ -1275,7 +1275,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			}
 		}
 	}, [])
-	// kilocode_change end
+	// meowcode_change end
 
 	const handleSetExpandedRow = useCallback(
 		(ts: number, expand?: boolean) => {
@@ -1336,7 +1336,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		return () => el.removeEventListener("scroll", onScroll)
 	}, [])
 
-	//kilocode_change
+	//meowcode_change
 	// Effect to clear checkpoint warning when messages appear or task changes
 	useEffect(() => {
 		if (isHidden || !task) {
@@ -1446,8 +1446,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					isStreaming={isStreaming}
 					onSuggestionClick={handleSuggestionClickInRow} // This was already stabilized
 					onBatchFileResponse={handleBatchFileResponse}
-					highlighted={highlightedMessageIndex === index} // kilocode_change: add highlight prop
-					enableCheckpoints={enableCheckpoints} // kilocode_change
+					highlighted={highlightedMessageIndex === index} // meowcode_change: add highlight prop
+					enableCheckpoints={enableCheckpoints} // meowcode_change
 					isFollowUpAnswered={messageOrGroup.isAnswered === true || messageOrGroup.ts === currentFollowUpTs}
 					isFollowUpAutoApprovalPaused={isFollowUpAutoApprovalPaused}
 					editable={
@@ -1478,8 +1478,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			isStreaming,
 			handleSuggestionClickInRow,
 			handleBatchFileResponse,
-			highlightedMessageIndex, // kilocode_change: add highlightedMessageIndex
-			enableCheckpoints, // kilocode_change
+			highlightedMessageIndex, // meowcode_change: add highlightedMessageIndex
+			enableCheckpoints, // meowcode_change
 			currentFollowUpTs,
 			isFollowUpAutoApprovalPaused,
 			enableButtons,
@@ -1527,12 +1527,12 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 
 	useEffect(() => {
 		window.addEventListener("keydown", handleKeyDown)
-		window.addEventListener("wheel", handleWheel, { passive: true }) // kilocode_change
+		window.addEventListener("wheel", handleWheel, { passive: true }) // meowcode_change
 		return () => {
 			window.removeEventListener("keydown", handleKeyDown)
-			window.removeEventListener("wheel", handleWheel) // kilocode_change
+			window.removeEventListener("wheel", handleWheel) // meowcode_change
 		}
-	}, [handleKeyDown, handleWheel]) // kilocode_change
+	}, [handleKeyDown, handleWheel]) // meowcode_change
 
 	useImperativeHandle(ref, () => ({
 		acceptInput: () => {
@@ -1542,13 +1542,13 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				handleSendMessage(inputValue, selectedImages)
 			}
 		},
-		// kilocode_change start
+		// meowcode_change start
 		focusInput: () => {
 			if (textAreaRef.current) {
 				textAreaRef.current.focus()
 			}
 		},
-		// kilocode_change end
+		// meowcode_change end
 	}))
 
 	const handleCondenseContext = (taskId: string) => {
@@ -1562,7 +1562,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 
 	const areButtonsVisible = showScrollToBottom || primaryButtonText || secondaryButtonText || isStreaming
 
-	const showTelemetryBanner = telemetrySetting === "unset" // kilocode_change
+	const showTelemetryBanner = telemetrySetting === "unset" // meowcode_change
 
 	return (
 		<div
@@ -1570,7 +1570,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			className={
 				isHidden
 					? "hidden"
-					: "fixed top-0 left-0 right-0 max-w-5xl mx-auto bottom-0 flex flex-col overflow-hidden" // kilocode_change; add max-w-5xl
+					: "fixed top-0 left-0 right-0 max-w-5xl mx-auto bottom-0 flex flex-col overflow-hidden" // meowcode_change; add max-w-5xl
 			}>
 			{(showAnnouncement || showAnnouncementModal) && (
 				<Announcement
@@ -1586,7 +1586,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			)}
 			{task ? (
 				<>
-					{/* kilocode_change start */}
+					{/* meowcode_change start */}
 					{/* <TaskHeader
 						task={task}
 						tokensIn={apiMetrics.totalTokensIn}
@@ -1635,7 +1635,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						isTaskActive={sendingDisabled}
 						todos={latestTodos}
 					/>
-					{/* kilocode_change start */}
+					{/* meowcode_change start */}
 
 					{hasSystemPromptOverride && (
 						<div className="px-3">
@@ -1669,11 +1669,11 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							<OrganizationSelector className="absolute top-2 right-3" />
 						</div>
 					)}
-					{/* kilocode_change start: changed the classes to support notifications */}
+					{/* meowcode_change start: changed the classes to support notifications */}
 					<div className="w-full h-full flex flex-col gap-4 px-3.5 transition-all duration-300">
-						{/* kilocode_change end */}
+						{/* meowcode_change end */}
 						{/* Version indicator in top-right corner - only on welcome screen */}
-						{/* kilocode_change: do not show */}
+						{/* meowcode_change: do not show */}
 						{/* <VersionIndicator
 							onClick={() => setShowAnnouncementModal(true)}
 							className="absolute top-2 right-3 z-10"
@@ -1681,16 +1681,16 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 
 						<RooHero /> */}
 
-						{/* kilocode_change start: KilocodeNotifications + Layout fixes */}
+						{/* meowcode_change start: Layout fixes */}
 						{showTelemetryBanner && <TelemetryBanner />}
 						{!showTelemetryBanner && (
 							<div className={taskHistoryFullLength === 0 ? "mt-10" : undefined}>
-								<KilocodeNotifications />
+								{/* meowcodeNotifications component removed - file does not exist */}
 							</div>
 						)}
 						<div className="flex flex-grow flex-col justify-center gap-2">
 							<KiloLogo />
-							{/* kilocode_change end */}
+							{/* meowcode_change end */}
 							<p className="text-vscode-editor-foreground leading-normal font-vscode-font-family text-center text-balance max-w-[380px] mx-auto my-0">
 								<Trans
 									i18nKey="chat:about"
@@ -1706,17 +1706,17 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 									}}
 								/>
 							</p>
-							<IdeaSuggestionsBox /> {/* kilocode_change */}
+							<IdeaSuggestionsBox /> {/* meowcode_change */}
 							{/*<div className="mb-2.5">
 								{cloudIsAuthenticated || taskHistory.length < 4 ? <RooTips /> : <RooCloudCTA />}
-							</div> kilocode_change: do not show */}
+							</div> meowcode_change: do not show */}
 							{/* Show the task history preview if expanded and tasks exist */}
 							{taskHistoryFullLength > 0 && isExpanded && (
 								<HistoryPreview taskHistoryVersion={taskHistoryVersion} />
 							)}
-							{/* kilocode_change start: KilocodeNotifications + Layout fixes */}
+							{/* meowcode_change start: meowcodeNotifications + Layout fixes */}
 						</div>
-						{/* kilocode_change end */}
+						{/* meowcode_change end */}
 					</div>
 				</div>
 			)}
@@ -1736,7 +1736,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 			//    This ensures it takes its natural height when there's space
 			//    but becomes scrollable when the viewport is too small
 			*/}
-			{/* kilocode_change: added settings toggle for this */}
+			{/* meowcode_change: added settings toggle for this */}
 			{!task && showAutoApproveMenu && (
 				<div className="mb-1 flex-initial min-h-0">
 					<AutoApproveMenu />
@@ -1751,7 +1751,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 								ref={virtuosoRef}
 								key={task.ts}
 								className="scrollable grow overflow-y-scroll mb-1"
-								increaseViewportBy={{ top: 400, bottom: 400 }} // kilocode_change: use more modest numbers to see if they reduce gray screen incidence
+								increaseViewportBy={{ top: 400, bottom: 400 }} // meowcode_change: use more modest numbers to see if they reduce gray screen incidence
 								data={groupedMessages}
 								itemContent={itemContent}
 								followOutput={(isAtBottom: boolean) => isAtBottom || stickyFollowRef.current}
@@ -1766,7 +1766,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						</div>
 					</div>
 					<div className={`flex-initial min-h-0 ${!areButtonsVisible ? "mb-1" : ""}`}>
-						{/* kilocode_change: added settings toggle for this */}
+						{/* meowcode_change: added settings toggle for this */}
 						{showAutoApproveMenu && <AutoApproveMenu />}
 					</div>
 					{areButtonsVisible && (
@@ -1774,7 +1774,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 							className={`flex h-9 items-center mb-1 px-[15px] ${
 								showScrollToBottom
 									? "opacity-100"
-									: enableButtons || (isStreaming && !didClickCancel) // kilocode_change
+									: enableButtons || (isStreaming && !didClickCancel) // meowcode_change
 										? "opacity-100"
 										: "opacity-50"
 							}`}>
@@ -1826,7 +1826,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 											</Button>
 										</StandardTooltip>
 									)}
-									{/* kilocode_change start */}
+									{/* meowcode_change start */}
 									{(secondaryButtonText || isStreaming) && (
 										<StandardTooltip
 											content={
@@ -1850,7 +1850,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 											</Button>
 										</StandardTooltip>
 									)}
-									{/* kilocode_change end */}
+									{/* meowcode_change end */}
 								</>
 							)}
 						</div>
@@ -1894,24 +1894,24 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				mode={mode}
 				setMode={setMode}
 				modeShortcutText={modeShortcutText}
-				sendMessageOnEnter={sendMessageOnEnter} // kilocode_change
+				sendMessageOnEnter={sendMessageOnEnter} // meowcode_change
 				showBrowserDockToggle={showBrowserDockToggle}
 			/>
-			{/* kilocode_change: added settings toggle the profile and model selection */}
+			{/* meowcode_change: added settings toggle the profile and model selection */}
 			<BottomControls showApiConfig />
-			{/* kilocode_change: end */}
+			{/* meowcode_change: end */}
 
-			{/* kilocode_change: disable {isProfileDisabled && (
+			{/* meowcode_change: disable {isProfileDisabled && (
 				<div className="px-3">
 					<ProfileViolationWarning />
 				</div>
 			)} */}
 
 			<div id="roo-portal" />
-			{/* kilocode_change: disable  */}
+			{/* meowcode_change: disable  */}
 			{/* <CloudUpsellDialog open={isUpsellOpen} onOpenChange={closeUpsell} onConnect={handleConnect} /> */}
 
-			{/* kilocode_change: Review mode scope selector */}
+			{/* meowcode_change: Review mode scope selector */}
 			<ReviewScopeSelector
 				open={showReviewScopeSelector}
 				onOpenChange={setShowReviewScopeSelector}

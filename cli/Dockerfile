@@ -20,14 +20,14 @@ RUN apk add --no-cache \
     curl
 
 # Create non-root user and set up directories
-RUN addgroup -S kilocode && \
-    adduser -S -G kilocode -G audio -G video kilocode && \
-    mkdir -p /home/kilocode/.kilocode /workspace && \
-    chown -R kilocode:kilocode /home/kilocode /workspace
+RUN addgroup -S meowcode && \
+    adduser -S -G meowcode -G audio -G video meowcode && \
+    mkdir -p /home/meowcode/.meowcode /workspace && \
+    chown -R meowcode:meowcode /home/meowcode /workspace
 
 # Set environment variables
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
-    HOME=/home/kilocode
+    HOME=/home/meowcode
 
 # ==========================================
 # 2. Debian Base
@@ -64,16 +64,16 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Create non-root user and set up directories
-RUN groupadd -r kilocode && useradd -r -g kilocode -G audio,video kilocode \
-    && mkdir -p /home/kilocode/.kilocode /workspace \
-    && chown -R kilocode:kilocode /home/kilocode /workspace
+RUN groupadd -r meowcode && useradd -r -g meowcode -G audio,video meowcode \
+    && mkdir -p /home/meowcode/.meowcode /workspace \
+    && chown -R meowcode:meowcode /home/meowcode /workspace
 
 # Set environment variables for Chromium
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium \
     CHROME_PATH=/usr/bin/chromium \
     CHROME_BIN=/usr/bin/chromium \
-    HOME=/home/kilocode
+    HOME=/home/meowcode
 
 # ==========================================
 # 3. Final Alpine Target
@@ -96,12 +96,12 @@ LABEL org.opencontainers.image.created="${BUILD_DATE}" \
     org.opencontainers.image.url="https://hub.docker.com/r/kiloai/cli"
 
 # Install App
-COPY dist/kilocode-cli-${VERSION}.tgz /tmp/kilocode-cli.tgz
-RUN npm install -g /tmp/kilocode-cli.tgz && rm /tmp/kilocode-cli.tgz
+COPY dist/meowcode-cli-${VERSION}.tgz /tmp/meowcode-cli.tgz
+RUN npm install -g /tmp/meowcode-cli.tgz && rm /tmp/meowcode-cli.tgz
 
-USER kilocode
+USER meowcode
 WORKDIR /workspace
-ENTRYPOINT ["/usr/local/bin/kilocode"]
+ENTRYPOINT ["/usr/local/bin/meowcode"]
 CMD []
 
 # ==========================================
@@ -125,10 +125,10 @@ LABEL org.opencontainers.image.created="${BUILD_DATE}" \
     org.opencontainers.image.url="https://hub.docker.com/r/kiloai/cli"
 
 # Install App
-COPY dist/kilocode-cli-${VERSION}.tgz /tmp/kilocode-cli.tgz
-RUN npm install -g /tmp/kilocode-cli.tgz && rm /tmp/kilocode-cli.tgz
+COPY dist/meowcode-cli-${VERSION}.tgz /tmp/meowcode-cli.tgz
+RUN npm install -g /tmp/meowcode-cli.tgz && rm /tmp/meowcode-cli.tgz
 
-USER kilocode
+USER meowcode
 WORKDIR /workspace
-ENTRYPOINT ["/usr/local/bin/kilocode"]
+ENTRYPOINT ["/usr/local/bin/meowcode"]
 CMD []

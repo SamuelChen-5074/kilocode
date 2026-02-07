@@ -23,7 +23,7 @@ describe("debugOS", () => {
 		await debugOS()
 
 		expect(consoleLogSpy).toHaveBeenCalled()
-		expect(consoleLogSpy).toHaveBeenCalledWith("Kilo Code - OS Debug Tool") // kilocode_change
+		expect(consoleLogSpy).toHaveBeenCalledWith("Meow Code - OS Debug Tool") // meowcode_change
 
 		// Check that various sections are logged
 		const allLogs = consoleLogSpy.mock.calls.map((call) => call[0]).join("\n")

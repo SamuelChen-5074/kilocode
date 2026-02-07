@@ -1,5 +1,5 @@
 {
-	"name": "@kilocode/core-schemas",
+	"name": "@meowcode/core-schemas",
 	"version": "0.0.2",
 	"type": "module",
 	"main": "./dist/index.cjs",

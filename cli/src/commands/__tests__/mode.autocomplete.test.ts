@@ -34,7 +34,7 @@ describe("Mode Command Autocomplete", () => {
 			config: {} as ArgumentProviderCommandContext["config"],
 			routerModels: null,
 			currentProvider: null,
-			kilocodeDefaultModel: "",
+			meowcodeDefaultModel: "",
 			profileData: null,
 			profileLoading: false,
 			taskHistoryData: null,

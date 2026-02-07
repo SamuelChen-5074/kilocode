@@ -5,17 +5,17 @@ const baseProviderSchema = z.object({
 	id: z.string(),
 })
 
-// Kilocode provider
-export const kilocodeProviderSchema = baseProviderSchema.extend({
-	provider: z.literal("kilocode"),
-	kilocodeModel: z.string().optional(),
-	kilocodeToken: z.string().optional(),
-	kilocodeOrganizationId: z.string().optional(),
+// meowcode provider
+export const meowcodeProviderSchema = baseProviderSchema.extend({
+	provider: z.literal("meowcode"),
+	meowcodeModel: z.string().optional(),
+	meowcodeToken: z.string().optional(),
+	meowcodeOrganizationId: z.string().optional(),
 	openRouterSpecificProvider: z.string().optional(),
 	openRouterProviderDataCollection: z.enum(["allow", "deny"]).optional(),
 	openRouterProviderSort: z.enum(["price", "throughput", "latency"]).optional(),
 	openRouterZdr: z.boolean().optional(),
-	kilocodeTesterWarningsDisabledUntil: z.number().optional(),
+	meowcodeTesterWarningsDisabledUntil: z.number().optional(),
 })
 
 // Anthropic provider
@@ -37,13 +37,13 @@ export const openAINativeProviderSchema = baseProviderSchema.extend({
 	openAiNativeServiceTier: z.enum(["auto", "default", "flex", "priority"]).optional(),
 })
 
-// kilocode_change start
+// meowcode_change start
 // OpenAI Codex provider (ChatGPT Plus/Pro)
 export const openAICodexProviderSchema = baseProviderSchema.extend({
 	provider: z.literal("openai-codex"),
 	apiModelId: z.string().optional(),
 })
-// kilocode_change end
+// meowcode_change end
 
 // OpenAI provider
 export const openAIProviderSchema = baseProviderSchema.extend({
@@ -59,7 +59,7 @@ export const openAIProviderSchema = baseProviderSchema.extend({
 	openAiHeaders: z.record(z.string(), z.string()).optional(),
 })
 
-// kilocode_change start
+// meowcode_change start
 // OpenAI Responses provider
 export const openAIResponsesProviderSchema = baseProviderSchema.extend({
 	provider: z.literal("openai-responses"),
@@ -73,7 +73,7 @@ export const openAIResponsesProviderSchema = baseProviderSchema.extend({
 	openAiStreamingEnabled: z.boolean().optional(),
 	openAiHeaders: z.record(z.string(), z.string()).optional(),
 })
-// kilocode_change end
+// meowcode_change end
 
 // OpenRouter provider
 export const openRouterProviderSchema = baseProviderSchema.extend({
@@ -400,12 +400,12 @@ export const fakeAIProviderSchema = baseProviderSchema.extend({
 
 // Discriminated union of all provider configs
 export const providerConfigSchema = z.discriminatedUnion("provider", [
-	kilocodeProviderSchema,
+	meowcodeProviderSchema,
 	anthropicProviderSchema,
 	openAINativeProviderSchema,
-	openAICodexProviderSchema, // kilocode_change
+	openAICodexProviderSchema, // meowcode_change
 	openAIProviderSchema,
-	openAIResponsesProviderSchema, // kilocode_change
+	openAIResponsesProviderSchema, // meowcode_change
 	openRouterProviderSchema,
 	ollamaProviderSchema,
 	lmStudioProviderSchema,
@@ -446,12 +446,12 @@ export const providerConfigSchema = z.discriminatedUnion("provider", [
 ])
 
 // Inferred types
-export type KilocodeProviderConfig = z.infer<typeof kilocodeProviderSchema>
+export type meowcodeProviderConfig = z.infer<typeof meowcodeProviderSchema>
 export type AnthropicProviderConfig = z.infer<typeof anthropicProviderSchema>
 export type OpenAINativeProviderConfig = z.infer<typeof openAINativeProviderSchema>
-export type OpenAICodexProviderConfig = z.infer<typeof openAICodexProviderSchema> // kilocode_change
+export type OpenAICodexProviderConfig = z.infer<typeof openAICodexProviderSchema> // meowcode_change
 export type OpenAIProviderConfig = z.infer<typeof openAIProviderSchema>
-export type OpenAIResponsesProviderConfig = z.infer<typeof openAIResponsesProviderSchema> // kilocode_change
+export type OpenAIResponsesProviderConfig = z.infer<typeof openAIResponsesProviderSchema> // meowcode_change
 export type OpenRouterProviderConfig = z.infer<typeof openRouterProviderSchema>
 export type OllamaProviderConfig = z.infer<typeof ollamaProviderSchema>
 export type LMStudioProviderConfig = z.infer<typeof lmStudioProviderSchema>

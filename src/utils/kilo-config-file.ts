@@ -1,21 +1,21 @@
-// kilocode_change - new file
+// meowcode_change - new file
 import * as vscode from "vscode"
 import * as path from "path"
 import { promises as fs } from "fs"
 import z from "zod"
 
-export type KilocodeConfigProject = z.infer<typeof KilocodeConfigProject>
-export const KilocodeConfigProject = z.object({
+export type meowcodeConfigProject = z.infer<typeof meowcodeConfigProject>
+export const meowcodeConfigProject = z.object({
 	id: z.string().optional(),
 	managedIndexingEnabled: z.boolean().optional(),
 	baseBranch: z.string().optional(),
 })
 
-export const KilocodeConfig = z.object({
-	project: KilocodeConfigProject.optional(),
+export const meowcodeConfig = z.object({
+	project: meowcodeConfigProject.optional(),
 })
 
-export type KilocodeConfig = z.infer<typeof KilocodeConfig>
+export type meowcodeConfig = z.infer<typeof meowcodeConfig>
 
 /**
  * Normalizes a project identifier for consistent tracking.
@@ -26,12 +26,12 @@ export type KilocodeConfig = z.infer<typeof KilocodeConfig>
  * @returns The normalized project ID
  *
  * @example
- * normalizeProjectId('https://github.com/Kilo-Org/handbook.git') // returns 'handbook'
- * normalizeProjectId('git@github.com:Kilo-Org/handbook.git') // returns 'handbook'
+ * normalizeProjectId('https://github.com/Meow-Org/handbook.git') // returns 'handbook'
+ * normalizeProjectId('git@github.com:Meow-Org/handbook.git') // returns 'handbook'
  * normalizeProjectId('my-project') // returns 'my-project'
  * normalizeProjectId(undefined) // returns undefined
  */
-export function normalizeProjectId(projectId?: KilocodeConfigProject["id"]): string | undefined {
+export function normalizeProjectId(projectId?: meowcodeConfigProject["id"]): string | undefined {
 	if (!projectId) {
 		return undefined
 	}
@@ -53,13 +53,13 @@ export function normalizeProjectId(projectId?: KilocodeConfigProject["id"]): str
 	return projectId.slice(-100)
 }
 
-export async function getKilocodeConfig(
+export async function getmeowcodeConfig(
 	workspaceRoot: string,
 	gitRepositoryUrl?: string,
-): Promise<KilocodeConfig | null> {
-	console.log("getKilocodeConfig", workspaceRoot, gitRepositoryUrl)
+): Promise<meowcodeConfig | null> {
+	console.log("getmeowcodeConfig", workspaceRoot, gitRepositoryUrl)
 
-	let config = await getKilocodeConfigFile(workspaceRoot)
+	let config = await getmeowcodeConfigFile(workspaceRoot)
 
 	if (config?.project?.id) {
 		const normalized = normalizeProjectId(config.project.id)
@@ -83,17 +83,17 @@ export async function getKilocodeConfig(
 }
 
 /**
- * Reads the project configuration from .kilocode/config.json
- * Note: .kilocode/config.jsonc is not supported to avoid bundling issues
+ * Reads the project configuration from .meowcode/config.json
+ * Note: .meowcode/config.jsonc is not supported to avoid bundling issues
  *
  * @param workspaceRoot The root path of the workspace
  * @returns The project configuration or undefined if not found or invalid
  */
-export async function getKilocodeConfigFile(workspaceRoot: string): Promise<KilocodeConfig | null> {
-	const configPath = path.join(workspaceRoot, ".kilocode", "config.json")
+export async function getmeowcodeConfigFile(workspaceRoot: string): Promise<meowcodeConfig | null> {
+	const configPath = path.join(workspaceRoot, ".meowcode", "config.json")
 	try {
 		const content = await fs.readFile(configPath, "utf8")
-		const config = KilocodeConfig.parse(JSON.parse(content))
+		const config = meowcodeConfig.parse(JSON.parse(content))
 		return config
 	} catch (error) {
 		// File doesn't exist or can't be read
@@ -104,7 +104,7 @@ export async function getKilocodeConfigFile(workspaceRoot: string): Promise<Kilo
 /**
  * Gets the project ID from configuration file or git repository
  * Priority:
- * 1. .kilocode/config.json (project.id) - normalized
+ * 1. .meowcode/config.json (project.id) - normalized
  * 2. Git repository URL (origin remote) - normalized to repo name
  * 3. undefined if neither exists
  *
@@ -114,7 +114,7 @@ export async function getKilocodeConfigFile(workspaceRoot: string): Promise<Kilo
  */
 export async function getProjectId(workspaceRoot: string, gitRepositoryUrl?: string): Promise<string | undefined> {
 	// First, try to get project ID from config file
-	const config = await getKilocodeConfigFile(workspaceRoot)
+	const config = await getmeowcodeConfigFile(workspaceRoot)
 	if (config?.project?.id) {
 		return normalizeProjectId(config.project.id)
 	}
@@ -126,7 +126,7 @@ export async function getProjectId(workspaceRoot: string, gitRepositoryUrl?: str
 /**
  * Gets the project ID for the current VSCode workspace
  * Priority:
- * 1. .kilocode/config.json (project.id) - normalized
+ * 1. .meowcode/config.json (project.id) - normalized
  * 2. Git repository URL (origin remote) - normalized to repo name
  * 3. undefined if neither exists
  * @returns The normalized project ID or undefined

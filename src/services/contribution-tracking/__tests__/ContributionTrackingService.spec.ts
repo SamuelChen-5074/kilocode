@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// meowcode_change - new file
 import { describe, it, expect, vi, beforeEach } from "vitest"
 import { ContributionTrackingService } from "../ContributionTrackingService"
 import type { TrackContributionParams } from "../contribution-tracking-types"
@@ -231,7 +231,7 @@ describe("ContributionTrackingService", () => {
 				originalContent: "const x = 1",
 				newContent: "const x = 1\nconst y = 2",
 				status: "accepted",
-				kilocodeToken: "token",
+				meowcodeToken: "token",
 				// organizationId is missing
 			}
 
@@ -268,7 +268,7 @@ describe("ContributionTrackingService", () => {
 				newContent: "const x = 1\nconst y = 2",
 				status: "accepted",
 				organizationId: "org-1",
-				kilocodeToken: "token",
+				meowcodeToken: "token",
 			}
 
 			await service.trackContribution(params)
@@ -323,7 +323,7 @@ describe("ContributionTrackingService", () => {
 				status: "accepted",
 				taskId: "task-123",
 				organizationId: "org-1",
-				kilocodeToken: "main-token",
+				meowcodeToken: "main-token",
 			}
 
 			await service.trackContribution(params)
@@ -376,7 +376,7 @@ describe("ContributionTrackingService", () => {
 				newContent: "const x = 1\nconst y = 2",
 				status: "accepted",
 				organizationId: "org-1",
-				kilocodeToken: "token",
+				meowcodeToken: "token",
 			}
 
 			// Should not throw

@@ -26,7 +26,7 @@ jest.*
 .vite-port
 .nvmrc
 .clinerules*
-.kilocodemodes
+.meowcodemodes
 cline_docs/**
 coverage/**
 locales/**

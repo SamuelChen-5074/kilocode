@@ -108,7 +108,7 @@ export const internationalZAiModels = {
 		description:
 			"GLM-4.6 is Zhipu's newest model with an extended context window of up to 200k tokens, providing enhanced capabilities for processing longer documents and conversations.",
 	},
-	// kilocode_change start
+	// meowcode_change start
 	"glm-4.6v": {
 		maxTokens: 98_304,
 		contextWindow: 131_072,
@@ -137,7 +137,7 @@ export const internationalZAiModels = {
 		description:
 			"GLM-4.6V-Flash is a free, high-speed multimodal model with visual reasoning capabilities, excellent for reasoning, coding, and agentic tasks.",
 	},
-	// kilocode_change end
+	// meowcode_change end
 	"glm-4.7": {
 		maxTokens: 16_384,
 		contextWindow: 200_000,
@@ -156,7 +156,7 @@ export const internationalZAiModels = {
 			"GLM-4.7 is Zhipu's latest model with built-in thinking capabilities enabled by default. It provides enhanced reasoning for complex tasks while maintaining fast response times.",
 		preferredIndex: 1,
 	},
-	// kilocode_change start
+	// meowcode_change start
 	"glm-4.7-flash": {
 		maxTokens: 16_384,
 		contextWindow: 200_000,
@@ -172,7 +172,7 @@ export const internationalZAiModels = {
 			"GLM-4.7-Flash is a free, high-speed model with built-in thinking capabilities, excellent for reasoning, coding, and agentic tasks.",
 		preferredIndex: 2,
 	},
-	// kilocode_change end
+	// meowcode_change end
 	"glm-4-32b-0414-128k": {
 		maxTokens: 16_384,
 		contextWindow: 131_072,
@@ -305,7 +305,7 @@ export const mainlandZAiModels = {
 			"GLM-4.7 is Zhipu's latest model with built-in thinking capabilities enabled by default. It provides enhanced reasoning for complex tasks while maintaining fast response times.",
 		preferredIndex: 1,
 	},
-	// kilocode_change start
+	// meowcode_change start
 	"glm-4.7-flash": {
 		maxTokens: 16_384,
 		contextWindow: 204_800,
@@ -321,7 +321,7 @@ export const mainlandZAiModels = {
 			"GLM-4.7-Flash is a free, high-speed model with built-in thinking capabilities, excellent for reasoning, coding, and agentic tasks.",
 		preferredIndex: 2,
 	},
-	// kilocode_change end
+	// meowcode_change end
 } as const satisfies Record<string, ModelInfo>
 
 export const ZAI_DEFAULT_TEMPERATURE = 0.6

@@ -1,11 +1,11 @@
 {
-	"name": "@kilocode/cli",
+	"name": "@meowcode/cli",
 	"version": "0.5.0",
 	"lockfileVersion": 3,
 	"requires": true,
 	"packages": {
 		"": {
-			"name": "@kilocode/cli",
+			"name": "@meowcode/cli",
 			"version": "0.5.0",
 			"license": "Apache-2.0",
 			"dependencies": {
@@ -116,7 +116,7 @@
 			},
 			"bin": {
 				"kilo": "index.js",
-				"kilocode": "index.js"
+				"meowcode": "index.js"
 			},
 			"engines": {
 				"node": ">=20.20.0"

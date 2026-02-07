@@ -9,7 +9,7 @@ import type { ContextProxy } from "../config/ContextProxy"
 import type { ClineRulesToggles } from "../../shared/cline-rules"
 import { t } from "../../i18n"
 import { GlobalFileNames } from "../../shared/globalFileNames"
-import { allowedExtensions } from "../../shared/kilocode/rules"
+import { allowedExtensions } from "../../shared/meowcode/rules"
 
 export interface RulesData {
 	globalRules: ClineRulesToggles
@@ -117,7 +117,7 @@ export async function createRuleFile(
 ): Promise<void> {
 	const workspacePath = getWorkspacePath()
 	if (!workspacePath && !isGlobal) {
-		vscode.window.showErrorMessage(t("kilocode:rules.errors.noWorkspaceFound"))
+		vscode.window.showErrorMessage(t("meowcode:rules.errors.noWorkspaceFound"))
 		return
 	}
 
@@ -130,7 +130,7 @@ export async function createRuleFile(
 	const filePath = path.join(rulesDir, filename)
 
 	if (await fileExistsAtPath(filePath)) {
-		vscode.window.showErrorMessage(t("kilocode:rules.errors.fileAlreadyExists", { filename }))
+		vscode.window.showErrorMessage(t("meowcode:rules.errors.fileAlreadyExists", { filename }))
 		return
 	}
 
@@ -144,38 +144,38 @@ export async function createRuleFile(
 function workflowTemplate(baseFileName: string) {
 	return `# ${baseFileName}
 
-${t("kilocode:rules.templates.workflow.description")}
+${t("meowcode:rules.templates.workflow.description")}
 
-${t("kilocode:rules.templates.workflow.stepsHeader")}
+${t("meowcode:rules.templates.workflow.stepsHeader")}
 
-1. ${t("kilocode:rules.templates.workflow.step1")}
-2. ${t("kilocode:rules.templates.workflow.step2")}
+1. ${t("meowcode:rules.templates.workflow.step1")}
+2. ${t("meowcode:rules.templates.workflow.step2")}
 `
 }
 
 function ruleTemplate(baseFileName: string) {
 	return `# ${baseFileName}
 
-${t("kilocode:rules.templates.rule.description")}
+${t("meowcode:rules.templates.rule.description")}
 
-${t("kilocode:rules.templates.rule.guidelinesHeader")}
+${t("meowcode:rules.templates.rule.guidelinesHeader")}
 
-- ${t("kilocode:rules.templates.rule.guideline1")}
-- ${t("kilocode:rules.templates.rule.guideline2")}
+- ${t("meowcode:rules.templates.rule.guideline1")}
+- ${t("meowcode:rules.templates.rule.guideline2")}
 `
 }
 
 export async function deleteRuleFile(rulePath: string): Promise<void> {
-	const deleteAction = t("kilocode:rules.actions.delete")
+	const deleteAction = t("meowcode:rules.actions.delete")
 	const filename = path.basename(rulePath)
 	const result = await vscode.window.showWarningMessage(
-		t("kilocode:rules.actions.confirmDelete", { filename }),
+		t("meowcode:rules.actions.confirmDelete", { filename }),
 		{ modal: true },
 		deleteAction,
 	)
 
 	if (result === deleteAction) {
 		await fs.unlink(rulePath)
-		vscode.window.showInformationMessage(t("kilocode:rules.actions.deleted", { filename }))
+		vscode.window.showInformationMessage(t("meowcode:rules.actions.deleted", { filename }))
 	}
 }

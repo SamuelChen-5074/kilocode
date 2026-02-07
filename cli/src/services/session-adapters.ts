@@ -1,16 +1,16 @@
-import { KiloCodePaths } from "@kilocode/agent-runtime"
+import { meowcodePaths } from "@meowcode/agent-runtime"
 import type { ExtensionService } from "./extension.js"
-import type { IPathProvider } from "../../../src/shared/kilocode/cli-sessions/types/IPathProvider"
-import type { IExtensionMessenger } from "../../../src/shared/kilocode/cli-sessions/types/IExtensionMessenger"
+import type { IPathProvider } from "../../../src/shared/meowcode/cli-sessions/types/IPathProvider"
+import type { IExtensionMessenger } from "../../../src/shared/meowcode/cli-sessions/types/IExtensionMessenger"
 import type { WebviewMessage } from "../../../src/shared/WebviewMessage"
 
-export class KiloCodePathProvider implements IPathProvider {
+export class meowcodePathProvider implements IPathProvider {
 	getTasksDir(): string {
-		return KiloCodePaths.getTasksDir()
+		return meowcodePaths.getTasksDir()
 	}
 
 	getSessionFilePath(workspaceDir: string): string {
-		return KiloCodePaths.getSessionFilePath(workspaceDir)
+		return meowcodePaths.getSessionFilePath(workspaceDir)
 	}
 }
 

@@ -129,9 +129,9 @@ describe("clipboard utility", () => {
 	describe("getClipboardDir", () => {
 		it("should return clipboard directory in system temp", () => {
 			const result = getClipboardDir()
-			expect(result).toContain("kilocode-clipboard")
+			expect(result).toContain("meowcode-clipboard")
 			// Should be in temp directory, not a project directory
-			expect(result).not.toContain(".kilocode-clipboard")
+			expect(result).not.toContain(".meowcode-clipboard")
 		})
 	})
 

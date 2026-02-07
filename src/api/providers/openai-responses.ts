@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// meowcode_change - new file
 import { Anthropic } from "@anthropic-ai/sdk"
 import OpenAI, { AzureOpenAI } from "openai"
 
@@ -20,7 +20,7 @@ import { BaseProvider } from "./base-provider"
 import type { SingleCompletionHandler, ApiHandlerCreateMessageMetadata } from "../index"
 import { getApiRequestTimeout } from "./utils/timeout-config"
 import { handleOpenAIError } from "./utils/openai-error-handler"
-import { normalizeObjectAdditionalPropertiesFalse } from "./kilocode/openai-strict-schema" // kilocode_change
+import { normalizeObjectAdditionalPropertiesFalse } from "./meowcode/openai-strict-schema" // meowcode_change
 import { isMcpTool } from "../../utils/mcp-name"
 
 export type OpenAiResponsesModel = ReturnType<OpenAiCompatibleResponsesHandler["getModel"]>

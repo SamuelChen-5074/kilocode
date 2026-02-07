@@ -79,7 +79,7 @@ export {
 
 /**
  * Map of image reference numbers to file paths for current message
- * e.g., { 1: "/tmp/kilocode-clipboard/clipboard-xxx.png", 2: "/tmp/..." }
+ * e.g., { 1: "/tmp/meowcode-clipboard/clipboard-xxx.png", 2: "/tmp/..." }
  */
 export const imageReferencesAtom = atom<Map<number, string>>(new Map())
 

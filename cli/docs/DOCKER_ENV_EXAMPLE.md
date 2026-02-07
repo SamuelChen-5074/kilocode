@@ -1,6 +1,6 @@
 # Docker Environment Variable Example
 
-This document demonstrates how to run Kilo Code CLI in a Docker container using only environment variables, without requiring a config.json file.
+This document demonstrates how to run Meow Code CLI in a Docker container using only environment variables, without requiring a config.json file.
 
 ## Dockerfile Example
 
@@ -10,8 +10,8 @@ FROM node:20-alpine
 # Install dependencies
 RUN apk add --no-cache git
 
-# Install Kilo Code CLI globally
-RUN npm install -g @kilocode/cli
+# Install Meow Code CLI globally
+RUN npm install -g @meowcode/cli
 
 # Set working directory
 WORKDIR /workspace
@@ -20,7 +20,7 @@ WORKDIR /workspace
 # No config.json needed!
 
 # Default command
-CMD ["kilocode"]
+CMD ["meowcode"]
 ```
 
 ## Docker Compose Example
@@ -29,7 +29,7 @@ CMD ["kilocode"]
 version: "3.8"
 
 services:
-    kilocode:
+    meowcode:
         build: .
         environment:
             # Core settings
@@ -37,10 +37,10 @@ services:
             KILO_TELEMETRY: "false"
             KILO_THEME: dark
 
-            # Provider configuration (Kilocode)
-            KILO_PROVIDER_TYPE: kilocode
-            KILOCODE_TOKEN: ${KILOCODE_TOKEN}
-            KILOCODE_MODEL: x-ai/grok-code-fast-1
+            # Provider configuration (meowcode)
+            KILO_PROVIDER_TYPE: meowcode
+            meowcode_TOKEN: ${meowcode_TOKEN}
+            meowcode_MODEL: x-ai/grok-code-fast-1
 
             # Auto-approval settings for CI/CD
             KILO_AUTO_APPROVAL_ENABLED: "true"
@@ -61,26 +61,26 @@ services:
 
 ```bash
 docker run -it \
-  -e KILO_PROVIDER_TYPE=kilocode \
-  -e KILOCODE_TOKEN=your-api-token \
-  -e KILOCODE_MODEL=your-model-name \
+  -e KILO_PROVIDER_TYPE=meowcode \
+  -e meowcode_TOKEN=your-api-token \
+  -e meowcode_MODEL=your-model-name \
   -e KILO_MODE=code \
   -e KILO_TELEMETRY=false \
   -v $(pwd):/workspace \
-  kilocode/cli
+  meowcode/cli
 ```
 
 ### Option 2: Using docker-compose
 
 ```bash
 # Set your token in .env file
-echo "KILOCODE_TOKEN=your-api-token" > .env
+echo "meowcode_TOKEN=your-api-token" > .env
 
 # Start the container
 docker-compose up -d
 
 # Execute commands
-docker-compose exec kilocode kilocode "Create a hello world app"
+docker-compose exec meowcode meowcode "Create a hello world app"
 ```
 
 ### Option 3: Kubernetes ConfigMap
@@ -89,13 +89,13 @@ docker-compose exec kilocode kilocode "Create a hello world app"
 apiVersion: v1
 kind: ConfigMap
 metadata:
-    name: kilocode-config
+    name: meowcode-config
 data:
     KILO_MODE: "code"
     KILO_TELEMETRY: "false"
     KILO_THEME: "dark"
-    KILO_PROVIDER_TYPE: "kilocode"
-    KILOCODE_MODEL: "x-ai/grok-code-fast-1"
+    KILO_PROVIDER_TYPE: "meowcode"
+    meowcode_MODEL: "x-ai/grok-code-fast-1"
     KILO_AUTO_APPROVAL_ENABLED: "true"
     KILO_AUTO_APPROVAL_READ_ENABLED: "true"
     KILO_AUTO_APPROVAL_WRITE_ENABLED: "true"
@@ -104,24 +104,24 @@ data:
 apiVersion: v1
 kind: Secret
 metadata:
-    name: kilocode-secrets
+    name: meowcode-secrets
 type: Opaque
 stringData:
-    KILOCODE_TOKEN: your-api-token-here
+    meowcode_TOKEN: your-api-token-here
 ---
 apiVersion: v1
 kind: Pod
 metadata:
-    name: kilocode
+    name: meowcode
 spec:
     containers:
-        - name: kilocode
-          image: kilocode/cli:latest
+        - name: meowcode
+          image: meowcode/cli:latest
           envFrom:
               - configMapRef:
-                    name: kilocode-config
+                    name: meowcode-config
               - secretRef:
-                    name: kilocode-secrets
+                    name: meowcode-secrets
           volumeMounts:
               - name: workspace
                 mountPath: /workspace
@@ -135,7 +135,7 @@ spec:
 ### GitHub Actions
 
 ```yaml
-name: Kilo Code CI
+name: Meow Code CI
 
 on: [push]
 
@@ -150,35 +150,35 @@ jobs:
               with:
                   node-version: "20"
 
-            - name: Install Kilo Code CLI
-              run: npm install -g @kilocode/cli
+            - name: Install Meow Code CLI
+              run: npm install -g @meowcode/cli
 
-            - name: Run Kilo Code
+            - name: Run Meow Code
               env:
-                  KILO_PROVIDER_TYPE: kilocode
-                  KILOCODE_TOKEN: ${{ secrets.KILOCODE_TOKEN }}
-                  KILOCODE_MODEL: x-ai/grok-code-fast-1
+                  KILO_PROVIDER_TYPE: meowcode
+                  meowcode_TOKEN: ${{ secrets.meowcode_TOKEN }}
+                  meowcode_MODEL: x-ai/grok-code-fast-1
                   KILO_MODE: code
                   KILO_TELEMETRY: false
                   KILO_AUTO_APPROVAL_ENABLED: true
                   KILO_AUTO_APPROVAL_READ_ENABLED: true
                   KILO_AUTO_APPROVAL_WRITE_ENABLED: true
               run: |
-                  kilocode --auto "Review the code changes in this PR"
+                  meowcode --auto "Review the code changes in this PR"
 ```
 
 ### GitLab CI
 
 ```yaml
-kilocode-review:
+meowcode-review:
     image: node:20-alpine
     before_script:
-        - npm install -g @kilocode/cli
+        - npm install -g @meowcode/cli
     script:
-        - kilocode --auto "Review the code changes"
+        - meowcode --auto "Review the code changes"
     variables:
-        KILO_PROVIDER_TYPE: "kilocode"
-        KILOCODE_TOKEN: $KILOCODE_TOKEN
+        KILO_PROVIDER_TYPE: "meowcode"
+        meowcode_TOKEN: $meowcode_TOKEN
         KILO_MODE: "code"
         KILO_TELEMETRY: "false"
         KILO_AUTO_APPROVAL_ENABLED: "true"
@@ -197,9 +197,9 @@ pipeline {
     }
 
     environment {
-        KILO_PROVIDER_TYPE = 'kilocode'
-        KILOCODE_TOKEN = credentials('kilocode-token')
-        KILOCODE_MODEL = 'x-ai/grok-code-fast-1'
+        KILO_PROVIDER_TYPE = 'meowcode'
+        meowcode_TOKEN = credentials('meowcode-token')
+        meowcode_MODEL = 'x-ai/grok-code-fast-1'
         KILO_MODE = 'code'
         KILO_TELEMETRY = 'false'
         KILO_AUTO_APPROVAL_ENABLED = 'true'
@@ -210,13 +210,13 @@ pipeline {
     stages {
         stage('Setup') {
             steps {
-                sh 'npm install -g @kilocode/cli'
+                sh 'npm install -g @meowcode/cli'
             }
         }
 
         stage('Code Review') {
             steps {
-                sh 'kilocode --auto "Review the code changes"'
+                sh 'meowcode --auto "Review the code changes"'
             }
         }
     }
@@ -229,19 +229,19 @@ To test that the CLI works without config.json:
 
 ```bash
 # 1. Remove any existing config
-rm -rf ~/.kilocode/cli/config.json
+rm -rf ~/.meowcode/cli/config.json
 
 # 2. Set environment variables
-export KILO_PROVIDER_TYPE=kilocode
-export KILOCODE_TOKEN=your-token-here
-export KILOCODE_MODEL=your-model-name
+export KILO_PROVIDER_TYPE=meowcode
+export meowcode_TOKEN=your-token-here
+export meowcode_MODEL=your-model-name
 export KILO_MODE=code
 
 # 3. Run the CLI
-kilocode --help
+meowcode --help
 
 # 4. Verify it works without creating config.json
-ls ~/.kilocode/cli/config.json  # Should not exist in ephemeral mode
+ls ~/.meowcode/cli/config.json  # Should not exist in ephemeral mode
 ```
 
 ## Security Best Practices
@@ -264,7 +264,7 @@ ls ~/.kilocode/cli/config.json  # Should not exist in ephemeral mode
 
 ```bash
 # Check what's missing
-export KILO_PROVIDER_TYPE=kilocode
+export KILO_PROVIDER_TYPE=meowcode
 # CLI will tell you what environment variables are missing
 ```
 
@@ -278,7 +278,7 @@ env | grep KILO
 
 # Check specific variables
 echo $KILO_PROVIDER_TYPE
-echo $KILOCODE_TOKEN
+echo $meowcode_TOKEN
 ```
 
 ### Issue: Config file being created in ephemeral mode
@@ -297,13 +297,13 @@ Here's a complete working example for a Docker container:
 #!/bin/bash
 
 # Build the Docker image
-docker build -t kilocode-ephemeral .
+docker build -t meowcode-ephemeral .
 
 # Run with environment variables only
 docker run -it --rm \
-  -e KILO_PROVIDER_TYPE=kilocode \
-  -e KILOCODE_TOKEN=${KILOCODE_TOKEN} \
-  -e KILOCODE_MODEL=your-model-name \
+  -e KILO_PROVIDER_TYPE=meowcode \
+  -e meowcode_TOKEN=${meowcode_TOKEN} \
+  -e meowcode_MODEL=your-model-name \
   -e KILO_MODE=code \
   -e KILO_TELEMETRY=false \
   -e KILO_THEME=dark \
@@ -313,8 +313,8 @@ docker run -it --rm \
   -e KILO_AUTO_APPROVAL_EXECUTE_ENABLED=true \
   -e KILO_AUTO_APPROVAL_EXECUTE_ALLOWED="ls,cat,echo,pwd,npm,git" \
   -v $(pwd):/workspace \
-  kilocode-ephemeral \
-  kilocode --auto "Create a simple Node.js hello world app"
+  meowcode-ephemeral \
+  meowcode --auto "Create a simple Node.js hello world app"
 ```
 
-This will run Kilo Code CLI in a completely ephemeral environment without any persistent configuration files.
+This will run Meow Code CLI in a completely ephemeral environment without any persistent configuration files.

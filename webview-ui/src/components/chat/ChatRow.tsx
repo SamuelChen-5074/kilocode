@@ -71,23 +71,23 @@ import {
 	Repeat2,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { SeeNewChangesButtons } from "./kilocode/SeeNewChangesButtons"
+import { SeeNewChangesButtons } from "./meowcode/SeeNewChangesButtons"
 import { PathTooltip } from "../ui/PathTooltip"
 import { OpenMarkdownPreviewButton } from "./OpenMarkdownPreviewButton"
 
-// kilocode_change start
-import { LowCreditWarning } from "../kilocode/chat/LowCreditWarning"
-import { NewTaskPreview } from "../kilocode/chat/NewTaskPreview"
-import { KiloChatRowGutterBar } from "../kilocode/chat/KiloChatRowGutterBar"
+// meowcode_change start
+import { LowCreditWarning } from "../meowcode/chat/LowCreditWarning"
+import { NewTaskPreview } from "../meowcode/chat/NewTaskPreview"
+import { KiloChatRowGutterBar } from "../meowcode/chat/KiloChatRowGutterBar"
 import { StandardTooltip } from "../ui"
-import { FastApplyChatDisplay } from "./kilocode/FastApplyChatDisplay"
-import { InvalidModelWarning } from "../kilocode/chat/InvalidModelWarning"
-import { UnauthorizedWarning } from "../kilocode/chat/UnauthorizedWarning"
+import { FastApplyChatDisplay } from "./meowcode/FastApplyChatDisplay"
+import { InvalidModelWarning } from "../meowcode/chat/InvalidModelWarning"
+import { UnauthorizedWarning } from "../meowcode/chat/UnauthorizedWarning"
 import { formatFileSize } from "@/lib/formatting-utils"
 import ChatTimestamps from "./ChatTimestamps"
 import { removeLeadingNonAlphanumeric } from "@/utils/removeLeadingNonAlphanumeric"
-import { KILOCODE_TOKEN_REQUIRED_ERROR } from "@roo/kilocode/errorUtils"
-// kilocode_change end
+import { meowcode_TOKEN_REQUIRED_ERROR } from "@roo/meowcode/errorUtils"
+// meowcode_change end
 
 // Helper function to get previous todos before a specific message
 function getPreviousTodos(messages: ClineMessage[], currentMessageTs: number): any[] {
@@ -132,8 +132,8 @@ interface ChatRowProps {
 	onHeightChange: (isTaller: boolean) => void
 	onSuggestionClick?: (suggestion: SuggestionItem, event?: React.MouseEvent) => void
 	onBatchFileResponse?: (response: { [key: string]: boolean }) => void
-	highlighted?: boolean // kilocode_change: Add highlighted prop
-	enableCheckpoints?: boolean // kilocode_change
+	highlighted?: boolean // meowcode_change: Add highlighted prop
+	enableCheckpoints?: boolean // meowcode_change
 	onFollowUpUnmount?: () => void
 	isFollowUpAnswered?: boolean
 	isFollowUpAutoApprovalPaused?: boolean
@@ -146,8 +146,8 @@ interface ChatRowContentProps extends Omit<ChatRowProps, "onHeightChange"> {}
 
 const ChatRow = memo(
 	(props: ChatRowProps) => {
-		const { highlighted } = props // kilocode_change: Add highlighted prop
-		const { showTaskTimeline } = useExtensionState() // kilocode_change: Used by KiloChatRowGutterBar
+		const { highlighted } = props // meowcode_change: Add highlighted prop
+		const { showTaskTimeline } = useExtensionState() // meowcode_change: Used by KiloChatRowGutterBar
 		const { isLast, onHeightChange, message } = props
 		// Store the previous height to compare with the current height
 		// This allows us to detect changes without causing re-renders
@@ -155,7 +155,7 @@ const ChatRow = memo(
 
 		const [chatrow, { height }] = useSize(
 			<div
-				// kilocode_change: add highlighted className
+				// meowcode_change: add highlighted className
 				className={cn(
 					`px-[15px] py-[10px] pr-[6px] relative ${highlighted ? "animate-message-highlight" : ""}`,
 				)}>
@@ -196,13 +196,13 @@ export const ChatRowContent = ({
 	onSuggestionClick,
 	onFollowUpUnmount,
 	onBatchFileResponse,
-	enableCheckpoints, // kilocode_change
+	enableCheckpoints, // meowcode_change
 	isFollowUpAnswered,
 	isFollowUpAutoApprovalPaused,
 }: ChatRowContentProps) => {
 	const { t, i18n } = useTranslation()
 
-	// kilocode_change: add showTimestamps
+	// meowcode_change: add showTimestamps
 	const { mcpServers, alwaysAllowMcp, currentCheckpoint, mode, apiConfiguration, clineMessages, showTimestamps } =
 		useExtensionState()
 	const { info: model } = useSelectedModel(apiConfiguration)
@@ -264,7 +264,7 @@ export const ChatRowContent = ({
 		vscode.postMessage({ type: "selectImages", context: "edit", messageTs: message.ts })
 	}, [message.ts])
 
-	// kilocode_change: usageMissing, inferenceProvider
+	// meowcode_change: usageMissing, inferenceProvider
 	const [cost, usageMissing, inferenceProvider, apiReqCancelReason, apiReqStreamingFailedMessage] = useMemo(() => {
 		if (message.text !== null && message.text !== undefined && message.say === "api_req_started") {
 			const info = safeJsonParse<ClineApiReqInfo>(message.text)
@@ -280,7 +280,7 @@ export const ChatRowContent = ({
 		return [undefined, undefined, undefined]
 	}, [message.text, message.say])
 
-	// kilocode_change start: hide cost display check
+	// meowcode_change start: hide cost display check
 	const { hideCostBelowThreshold } = useExtensionState()
 	const shouldShowCost = useMemo(() => {
 		if (cost === undefined || cost === null || cost <= 0) return false
@@ -288,7 +288,7 @@ export const ChatRowContent = ({
 		const threshold = hideCostBelowThreshold ?? 0
 		return cost >= threshold
 	}, [cost, isExpanded, hideCostBelowThreshold])
-	// kilocode_change end: hide cost display check
+	// meowcode_change end: hide cost display check
 
 	// When resuming task, last wont be api_req_failed but a resume_task
 	// message, so api_req_started will show loading spinner. That's why we just
@@ -399,11 +399,11 @@ export const ChatRowContent = ({
 							</span>
 						)
 					) : cost !== null && cost !== undefined ? (
-						// kilocode_change start: tooltip
+						// meowcode_change start: tooltip
 						<StandardTooltip content={inferenceProvider && `Inference Provider: ${inferenceProvider}`}>
 							<span style={{ color: normalColor }}>{t("chat:apiRequest.title")}</span>
 						</StandardTooltip>
-					) : // kilocode_change end
+					) : // meowcode_change end
 					apiRequestFailedMessage ? (
 						<span style={{ color: errorColor }}>{t("chat:apiRequest.failed")}</span>
 					) : (
@@ -427,7 +427,7 @@ export const ChatRowContent = ({
 		cost,
 		apiRequestFailedMessage,
 		t,
-		inferenceProvider, // kilocode_change
+		inferenceProvider, // meowcode_change
 		isLast,
 	])
 
@@ -435,7 +435,7 @@ export const ChatRowContent = ({
 		display: "flex",
 		alignItems: "center",
 		gap: "10px",
-		marginBottom: "4px", // kilocode_change
+		marginBottom: "4px", // meowcode_change
 		wordBreak: "break-word",
 	}
 
@@ -514,9 +514,9 @@ export const ChatRowContent = ({
 								diffStats={tool.diffStats}
 							/>
 							{
-								// kilocode_change start
+								// meowcode_change start
 								tool.fastApplyResult && <FastApplyChatDisplay fastApplyResult={tool.fastApplyResult} />
-								// kilocode_change end
+								// meowcode_change end
 							}
 						</div>
 					</>
@@ -652,14 +652,14 @@ export const ChatRowContent = ({
 								diffStats={tool.diffStats}
 							/>
 							{
-								// kilocode_change start
+								// meowcode_change start
 								tool.fastApplyResult && <FastApplyChatDisplay fastApplyResult={tool.fastApplyResult} />
-								// kilocode_change end
+								// meowcode_change end
 							}
 						</div>
 					</>
 				)
-			// kilocode_change start
+			// meowcode_change start
 			case "deleteFile":
 				return (
 					<>
@@ -705,7 +705,7 @@ export const ChatRowContent = ({
 						</div>
 					</>
 				)
-			// kilocode_change end
+			// meowcode_change end
 			case "readFile":
 				// Check if this is a batch file permission request
 				const isBatchRequest = message.type === "ask" && tool.batchFiles && Array.isArray(tool.batchFiles)
@@ -1193,12 +1193,12 @@ export const ChatRowContent = ({
 								}}>
 								<div style={{ display: "flex", alignItems: "center", gap: "10px", flexGrow: 1 }}>
 									{icon}
-									{/* kilocode_change start */}
+									{/* meowcode_change start */}
 									<div style={{ display: "flex", alignItems: "center", gap: "8px", flexGrow: 1 }}>
 										{title}
 										{showTimestamps && <ChatTimestamps ts={message.ts} />}
 									</div>
-									{/* kilocode_change end */}
+									{/* meowcode_change end */}
 								</div>
 								<div
 									className="text-xs text-vscode-dropdown-foreground border-vscode-dropdown-border/50 border px-1.5 py-0.5 rounded-lg"
@@ -1206,16 +1206,16 @@ export const ChatRowContent = ({
 									${Number(cost || 0)?.toFixed(4)}
 								</div>
 								{
-									// kilocode_change start
+									// meowcode_change start
 									!cost && usageMissing && (
-										<StandardTooltip content={t("kilocode:pricing.costUnknownDescription")}>
+										<StandardTooltip content={t("meowcode:pricing.costUnknownDescription")}>
 											<div className="flex items-center text-xs text-vscode-dropdown-foreground border-vscode-dropdown-border/50 border px-1.5 py-0.5 rounded-lg whitespace-nowrap">
 												<span className="codicon codicon-warning pr-1"></span>
-												{t("kilocode:pricing.costUnknown")}
+												{t("meowcode:pricing.costUnknown")}
 											</div>
 										</StandardTooltip>
 									)
-									// kilocode_change end
+									// meowcode_change end
 								}
 							</div>
 							{(((cost === null || cost === undefined) && apiRequestFailedMessage) ||
@@ -1266,7 +1266,7 @@ export const ChatRowContent = ({
 							} else {
 								// Non-HTTP-status-code error message - store full text as errorDetails
 								body = t("chat:apiRequest.errorMessage.unknown")
-								docsURL = "https://kilo.ai/support"
+								docsURL = "https://meow.ai/support"
 							}
 						}
 
@@ -1359,10 +1359,10 @@ export const ChatRowContent = ({
 							<div
 								className={cn(
 									"ml-6 border rounded-sm whitespace-pre-wrap",
-									isEditing ? "overflow-visible" : "overflow-hidden", // kilocode_change
+									isEditing ? "overflow-visible" : "overflow-hidden", // meowcode_change
 									isEditing
 										? "bg-vscode-editor-background text-vscode-editor-foreground"
-										: "cursor-text p-1 bg-vscode-sideBar-background text-vscode-foreground", // kilocode_change
+										: "cursor-text p-1 bg-vscode-sideBar-background text-vscode-foreground", // meowcode_change
 								)}>
 								{isEditing ? (
 									<div className="flex flex-col gap-2">
@@ -1439,18 +1439,18 @@ export const ChatRowContent = ({
 						</div>
 					)
 				case "error":
-					// kilocode_change start: Show login button for KiloCode auth errors
-					const isKiloCodeAuthError =
-						apiConfiguration?.apiProvider === "kilocode" &&
-						message.text?.includes(KILOCODE_TOKEN_REQUIRED_ERROR)
+					// meowcode_change start: Show login button for meowcode auth errors
+					const ismeowcodeAuthError =
+						apiConfiguration?.apiProvider === "meowcode" &&
+						message.text?.includes(meowcode_TOKEN_REQUIRED_ERROR)
 					return (
 						<ErrorRow
 							type="error"
 							message={t("chat:error")}
 							errorDetails={message.text || undefined}
-							showLoginButton={isKiloCodeAuthError}
+							showLoginButton={ismeowcodeAuthError}
 							onLoginClick={
-								isKiloCodeAuthError
+								ismeowcodeAuthError
 									? () => {
 											vscode.postMessage({
 												type: "switchTab",
@@ -1462,7 +1462,7 @@ export const ChatRowContent = ({
 							}
 						/>
 					)
-					// kilocode_change end
+					// meowcode_change end
 					// Check if this is a model response error based on marker strings from backend
 					const isNoToolsUsedError = message.text === "MODEL_NO_TOOLS_USED"
 					const isNoAssistantMessagesError = message.text === "MODEL_NO_ASSISTANT_MESSAGES"
@@ -1494,30 +1494,30 @@ export const ChatRowContent = ({
 						<ErrorRow type="error" message={message.text || t("chat:error")} errorDetails={message.text} />
 					)
 				case "completion_result":
-					const commitRange = message.metadata?.kiloCode?.commitRange
+					const commitRange = message.metadata?.meowcode?.commitRange
 					return (
 						<div className="group">
 							<div style={headerStyle}>
 								{icon}
-								{/* kilocode_change start */}
+								{/* meowcode_change start */}
 								<div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
 									{title}
 									{showTimestamps && <ChatTimestamps ts={message.ts} />}
 									<OpenMarkdownPreviewButton markdown={message.text} />
 								</div>
-								{/* kilocode_change end */}
+								{/* meowcode_change end */}
 							</div>
 							<div className="border-l border-green-600/30 ml-2 pl-4 pb-1">
 								<Markdown markdown={message.text} />
 							</div>
 							{
-								// kilocode_change start
+								// meowcode_change start
 								!message.partial && enableCheckpoints !== false && commitRange ? (
 									<SeeNewChangesButtons commitRange={commitRange} />
 								) : (
 									<></>
 								)
-								// kilocode_change end
+								// meowcode_change end
 							}
 						</div>
 					)
@@ -1676,7 +1676,7 @@ export const ChatRowContent = ({
 							<ImageBlock imageUri={imageInfo.imageUri} imagePath={imageInfo.imagePath} />
 						</div>
 					)
-				// kilocode_change start: upstream pr https://github.com/RooCodeInc/Roo-Code/pull/5452
+				// meowcode_change start: upstream pr https://github.com/RooCodeInc/Roo-Code/pull/5452
 				case "browser_action":
 					return null
 				case "browser_action_result":
@@ -1710,19 +1710,19 @@ export const ChatRowContent = ({
 							</div>
 						</>
 					)
-				// kilocode_change end
+				// meowcode_change end
 				default:
 					return (
 						<>
 							{title && (
 								<div style={headerStyle}>
 									{icon}
-									{/* kilocode_change start */}
+									{/* meowcode_change start */}
 									<div style={{ display: "flex", alignItems: "center", gap: "8px", flexGrow: 1 }}>
 										{title}
 										{showTimestamps && <ChatTimestamps ts={message.ts} />}
 									</div>
-									{/* kilocode_change end */}
+									{/* meowcode_change end */}
 								</div>
 							)}
 							<div style={{ paddingTop: 10 }}>
@@ -1827,12 +1827,12 @@ export const ChatRowContent = ({
 							{title && (
 								<div style={headerStyle}>
 									{icon}
-									{/* kilocode_change start */}
+									{/* meowcode_change start */}
 									<div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
 										{title}
 										{showTimestamps && <ChatTimestamps ts={message.ts} />}
 									</div>
-									{/* kilocode_change start */}
+									{/* meowcode_change start */}
 								</div>
 							)}
 							<div className="flex flex-col gap-2 ml-6">
@@ -1851,7 +1851,7 @@ export const ChatRowContent = ({
 						</>
 					)
 
-				// kilocode_change begin
+				// meowcode_change begin
 				case "condense":
 					return (
 						<>
@@ -1863,7 +1863,7 @@ export const ChatRowContent = ({
 										marginBottom: "-1.5px",
 									}}></span>
 								<span style={{ color: normalColor, fontWeight: "bold" }}>
-									{t("kilocode:chat.condense.wantsToCondense")}
+									{t("meowcode:chat.condense.wantsToCondense")}
 								</span>
 							</div>
 							<NewTaskPreview context={message.text || ""} />
@@ -1890,13 +1890,13 @@ export const ChatRowContent = ({
 										marginBottom: "-1.5px",
 									}}></span>
 								<span style={{ color: normalColor, fontWeight: "bold" }}>
-									KiloCode wants to create a Github issue:
+									meowcode wants to create a Github issue:
 								</span>
 							</div>
 							<ReportBugPreview data={message.text || ""} />
 						</>
 					)
-				// kilocode_change end
+				// meowcode_change end
 				case "auto_approval_max_req_reached": {
 					return <AutoApprovedRequestLimitWarning message={message} />
 				}

@@ -36,7 +36,7 @@ vi.mock("fs/promises", async () => {
 })
 
 // Define test paths
-const TEST_CONFIG_DIR = path.join(homedir(), ".kilocode", "cli-test-default")
+const TEST_CONFIG_DIR = path.join(homedir(), ".meowcode", "cli-test-default")
 const TEST_CONFIG_FILE = path.join(TEST_CONFIG_DIR, "config.json")
 
 describe("Default Config Creation", () => {
@@ -68,7 +68,7 @@ describe("Default Config Creation", () => {
 		// Ensure directory exists
 		await ensureConfigDir()
 
-		// Save default config with skipValidation=true (simulating 'kilocode config' command)
+		// Save default config with skipValidation=true (simulating 'meowcode config' command)
 		// This should succeed even though DEFAULT_CONFIG has empty tokens
 		await expect(saveConfig(DEFAULT_CONFIG, true)).resolves.not.toThrow()
 

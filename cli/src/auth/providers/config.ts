@@ -3,7 +3,7 @@
  * These have custom authentication flows that require special handling
  */
 export const CUSTOM_AUTH_PROVIDERS: Set<string> = new Set([
-	"kilocode", // Has device auth and token auth variants
+	"meowcode", // Has device auth and token auth variants
 	"other", // Opens config file manually (not a ProviderName, but an auth provider value)
 	"vscode-lm", // Uses VSCode's built-in auth
 	"fake-ai", // No auth needed - testing only

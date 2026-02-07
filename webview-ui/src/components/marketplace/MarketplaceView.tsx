@@ -7,7 +7,7 @@ import { useStateManager } from "./useStateManager"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { vscode } from "@/utils/vscode"
 import { MarketplaceListView } from "./MarketplaceListView"
-import { SkillsMarketplace } from "./SkillsMarketplace" // kilocode_change
+import { SkillsMarketplace } from "./SkillsMarketplace" // meowcode_change
 import { cn } from "@/lib/utils"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { ExtensionStateContext } from "@/context/ExtensionStateContext"
@@ -15,8 +15,8 @@ import { ExtensionStateContext } from "@/context/ExtensionStateContext"
 interface MarketplaceViewProps {
 	onDone?: () => void
 	stateManager: MarketplaceViewStateManager
-	targetTab?: "mcp" | "mode" | "skills" // kilocode_change - Added skills tab
-	hideHeader?: boolean // kilocode_change
+	targetTab?: "mcp" | "mode" | "skills" // meowcode_change - Added skills tab
+	hideHeader?: boolean // meowcode_change
 }
 export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = false }: MarketplaceViewProps) {
 	const { t } = useAppTranslation()
@@ -98,10 +98,10 @@ export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = 
 	// Memoize filtered tags
 	const filteredTags = useMemo(() => allTags, [allTags])
 
-	// kilocode_change start - Header messages for each tab
+	// meowcode_change start - Header messages for each tab
 	const modesHeaderMessage = useMemo(
 		() => ({
-			translationKey: "kilocode:marketplace.modes.description",
+			translationKey: "meowcode:marketplace.modes.description",
 			onLinkClick: () => {
 				vscode.postMessage({ type: "switchTab", tab: "modes" })
 			},
@@ -110,23 +110,23 @@ export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = 
 	)
 	const mcpHeaderMessage = useMemo(
 		() => ({
-			translationKey: "kilocode:marketplace.mcp.description",
+			translationKey: "meowcode:marketplace.mcp.description",
 			onLinkClick: () => {
 				vscode.postMessage({ type: "switchTab", tab: "mcp" })
 			},
 		}),
 		[],
 	)
-	// kilocode_change end - Header messages for each tab
+	// meowcode_change end - Header messages for each tab
 
-	// kilocode_change - Skills are now fetched as part of fetchMarketplaceData
+	// meowcode_change - Skills are now fetched as part of fetchMarketplaceData
 	// No separate fetch needed - skills come with the unified marketplace data
 
 	return (
 		<TooltipProvider delayDuration={300}>
-			{/* kilocode_change: header conditionally className relative or fixed */}
+			{/* meowcode_change: header conditionally className relative or fixed */}
 			<Tab className={cn(hideHeader ? "relative" : "fixed")}>
-				{/*  kilocode_change: display header conditionally */}
+				{/*  meowcode_change: display header conditionally */}
 				<TabHeader
 					style={{ display: hideHeader ? "none" : "flex" }}
 					className="flex flex-col sticky top-0 z-10 px-3 py-2 bg-vscode-sideBar-background">
@@ -148,7 +148,7 @@ export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = 
 					<div className="w-full mt-2">
 						<div className="flex relative py-1">
 							<div className="absolute w-full h-[2px] -bottom-[2px] bg-vscode-input-border">
-								{/* kilocode_change start - Tab indicator with fixed 33.33% width */}
+								{/* meowcode_change start - Tab indicator with fixed 33.33% width */}
 								<div
 									className={cn(
 										"absolute h-[2px] bottom-0 bg-vscode-button-background transition-all duration-300 ease-in-out w-1/3",
@@ -162,7 +162,7 @@ export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = 
 													: "66.66%",
 									}}
 								/>
-								{/* kilocode_change end */}
+								{/* meowcode_change end */}
 							</div>
 							<button
 								className="cursor-pointer flex items-center justify-center gap-2 flex-1 text-sm font-medium rounded-sm transition-colors duration-300 relative z-10 text-vscode-foreground"
@@ -176,7 +176,7 @@ export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = 
 								}>
 								Modes
 							</button>
-							{/* kilocode_change start - Skills tab button */}
+							{/* meowcode_change start - Skills tab button */}
 							<button
 								className="flex items-center justify-center gap-2 flex-1 text-sm font-medium rounded-sm transition-colors duration-300 relative z-10 text-vscode-foreground"
 								onClick={() =>
@@ -184,7 +184,7 @@ export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = 
 								}>
 								Skills
 							</button>
-							{/* kilocode_change end */}
+							{/* meowcode_change end */}
 						</div>
 					</div>
 				</TabHeader>
@@ -196,7 +196,7 @@ export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = 
 							allTags={allTags}
 							filteredTags={filteredTags}
 							filterByType="mcp"
-							headerMessage={mcpHeaderMessage} // kilocode_change
+							headerMessage={mcpHeaderMessage} // meowcode_change
 						/>
 					)}
 					{state.activeTab === "mode" && (
@@ -205,14 +205,14 @@ export function MarketplaceView({ stateManager, onDone, targetTab, hideHeader = 
 							allTags={allTags}
 							filteredTags={filteredTags}
 							filterByType="mode"
-							headerMessage={modesHeaderMessage} // kilocode_change
+							headerMessage={modesHeaderMessage} // meowcode_change
 						/>
 					)}
-					{/* kilocode_change start - Skills marketplace tab content */}
+					{/* meowcode_change start - Skills marketplace tab content */}
 					{state.activeTab === "skills" && (
 						<SkillsMarketplace skills={stateManager.getSkills()} isLoading={state.isFetching} />
 					)}
-					{/* kilocode_change end */}
+					{/* meowcode_change end */}
 				</TabContent>
 			</Tab>
 		</TooltipProvider>

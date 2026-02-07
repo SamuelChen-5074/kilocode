@@ -2,7 +2,7 @@ import React, { memo, useCallback, useEffect, useMemo, useState } from "react"
 import { convertHeadersToObject } from "./utils/headers"
 import { useDebounce } from "react-use"
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
-// import { ExternalLinkIcon } from "@radix-ui/react-icons" // kilocode_change
+// import { ExternalLinkIcon } from "@radix-ui/react-icons" // meowcode_change
 
 import {
 	type ProviderName,
@@ -10,7 +10,7 @@ import {
 	DEFAULT_CONSECUTIVE_MISTAKE_LIMIT,
 	openRouterDefaultModelId,
 	requestyDefaultModelId,
-	glamaDefaultModelId, // kilocode_change
+	glamaDefaultModelId, // meowcode_change
 	unboundDefaultModelId,
 	litellmDefaultModelId,
 	openAiNativeDefaultModelId,
@@ -22,12 +22,12 @@ import {
 	geminiDefaultModelId,
 	deepSeekDefaultModelId,
 	moonshotDefaultModelId,
-	// kilocode_change start
+	// meowcode_change start
 	syntheticDefaultModelId,
 	ovhCloudAiEndpointsDefaultModelId,
 	inceptionDefaultModelId,
 	MODEL_SELECTION_ENABLED,
-	// kilocode_change end
+	// meowcode_change end
 	mistralDefaultModelId,
 	xaiDefaultModelId,
 	groqDefaultModelId,
@@ -46,7 +46,7 @@ import {
 	vercelAiGatewayDefaultModelId,
 	deepInfraDefaultModelId,
 	minimaxDefaultModelId,
-	nanoGptDefaultModelId, //kilocode_change
+	nanoGptDefaultModelId, //meowcode_change
 } from "@roo-code/types"
 
 import { vscode } from "@src/utils/vscode"
@@ -55,12 +55,12 @@ import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useRouterModels } from "@src/components/ui/hooks/useRouterModels"
 import { useSelectedModel } from "@src/components/ui/hooks/useSelectedModel"
 import { useExtensionState } from "@src/context/ExtensionStateContext"
-// kilocode_change start
+// meowcode_change start
 //import {
 //	useOpenRouterModelProviders,
 //	OPENROUTER_DEFAULT_PROVIDER_NAME,
 //} from "@src/components/ui/hooks/useOpenRouterModelProviders"
-// kilocode_change start
+// meowcode_change start
 import { filterModels } from "./utils/organizationFilters"
 import {
 	Select,
@@ -84,7 +84,7 @@ import {
 	DeepSeek,
 	Doubao,
 	Gemini,
-	Glama, // kilocode_change
+	Glama, // meowcode_change
 	Groq,
 	HuggingFace,
 	IOIntelligence,
@@ -92,7 +92,7 @@ import {
 	LiteLLM,
 	Mistral,
 	Moonshot,
-	NanoGpt, // kilocode_change
+	NanoGpt, // meowcode_change
 	Ollama,
 	OpenAI,
 	OpenAICompatible,
@@ -106,13 +106,13 @@ import {
 	Vertex,
 	VSCodeLM,
 	XAI,
-	// kilocode_change start
+	// meowcode_change start
 	VirtualQuotaFallbackProvider,
 	Synthetic,
 	OvhCloudAiEndpoints,
 	Inception,
 	SapAiCore,
-	// kilocode_change end
+	// meowcode_change end
 	ZAi,
 	Fireworks,
 	Featherless,
@@ -123,7 +123,7 @@ import {
 
 import { MODELS_BY_PROVIDER, PROVIDERS } from "./constants"
 import { inputEventTransform, noTransform } from "./transforms"
-// import { ModelPicker } from "./ModelPicker" // kilocode_change
+// import { ModelPicker } from "./ModelPicker" // meowcode_change
 import { ModelInfoView } from "./ModelInfoView"
 import { ApiErrorMessage } from "./ApiErrorMessage"
 import { ThinkingBudget } from "./ThinkingBudget"
@@ -134,11 +134,9 @@ import { TemperatureControl } from "./TemperatureControl"
 import { RateLimitSecondsControl } from "./RateLimitSecondsControl"
 import { ConsecutiveMistakeLimitControl } from "./ConsecutiveMistakeLimitControl"
 import { BedrockCustomArn } from "./providers/BedrockCustomArn"
-import { KiloCode } from "../kilocode/settings/providers/KiloCode" // kilocode_change
 import { RooBalanceDisplay } from "./providers/RooBalanceDisplay"
 import { buildDocLink } from "@src/utils/docLinks"
-import { KiloProviderRouting, KiloProviderRoutingManagedByOrganization } from "./providers/KiloProviderRouting"
-import { RateLimitAfterControl } from "./RateLimitAfterSettings" // kilocode_change
+import { RateLimitAfterControl } from "./RateLimitAfterSettings"
 import { BookOpenText } from "lucide-react"
 
 export interface ApiOptionsProps {
@@ -152,8 +150,6 @@ export interface ApiOptionsProps {
 	fromWelcomeView?: boolean
 	errorMessage: string | undefined
 	setErrorMessage: React.Dispatch<React.SetStateAction<string | undefined>>
-	hideKiloCodeButton?: boolean // kilocode_change
-	currentApiConfigName?: string // kilocode_change
 }
 
 const ApiOptions = ({
@@ -163,17 +159,10 @@ const ApiOptions = ({
 	fromWelcomeView,
 	errorMessage,
 	setErrorMessage,
-	hideKiloCodeButton = false,
-	currentApiConfigName, // kilocode_change
 }: ApiOptionsProps) => {
 	const { t } = useAppTranslation()
-	const {
-		organizationAllowList,
-		kilocodeDefaultModel,
-		cloudIsAuthenticated,
-		claudeCodeIsAuthenticated,
-		openAiCodexIsAuthenticated,
-	} = useExtensionState()
+	const { organizationAllowList, cloudIsAuthenticated, claudeCodeIsAuthenticated, openAiCodexIsAuthenticated } =
+		useExtensionState()
 
 	const [customHeaders, setCustomHeaders] = useState<[string, string][]>(() => {
 		const headers = apiConfiguration?.openAiHeaders || {}
@@ -226,11 +215,10 @@ const ApiOptions = ({
 		info: selectedModelInfo,
 	} = useSelectedModel(apiConfiguration)
 
-	// kilocode_change start: queryKey, chutesApiKey, gemini
+	// meowcode_change start: queryKey, chutesApiKey, gemini
 	const { data: routerModels, refetch: refetchRouterModels } = useRouterModels({
 		openRouterBaseUrl: apiConfiguration?.openRouterBaseUrl,
 		openRouterApiKey: apiConfiguration?.openRouterApiKey,
-		kilocodeOrganizationId: apiConfiguration?.kilocodeOrganizationId ?? "personal",
 		deepInfraApiKey: apiConfiguration?.deepInfraApiKey,
 		geminiApiKey: apiConfiguration?.geminiApiKey,
 		googleGeminiBaseUrl: apiConfiguration?.googleGeminiBaseUrl,
@@ -250,7 +238,7 @@ const ApiOptions = ({
 	//			apiConfiguration.openRouterModelId in routerModels.openrouter,
 	//	},
 	//)
-	// kilocode_change end
+	// meowcode_change end
 
 	// Update `apiModelId` whenever `selectedModelId` changes.
 	useEffect(() => {
@@ -267,7 +255,7 @@ const ApiOptions = ({
 		() => {
 			if (
 				selectedProvider === "openai" ||
-				selectedProvider === "openai-responses" // kilocode_change
+				selectedProvider === "openai-responses" // meowcode_change
 			) {
 				// Use our custom headers state to build the headers object.
 				const headerObject = convertHeadersToObject(customHeaders)
@@ -290,8 +278,8 @@ const ApiOptions = ({
 			} else if (
 				selectedProvider === "litellm" ||
 				selectedProvider === "deepinfra" ||
-				selectedProvider === "chutes" || // kilocode_change
-				selectedProvider === "synthetic" || // kilocode_change
+				selectedProvider === "chutes" || // meowcode_change
+				selectedProvider === "synthetic" || // meowcode_change
 				selectedProvider === "roo"
 			) {
 				vscode.postMessage({ type: "requestRouterModels" })
@@ -309,8 +297,8 @@ const ApiOptions = ({
 			apiConfiguration?.litellmApiKey,
 			apiConfiguration?.deepInfraApiKey,
 			apiConfiguration?.deepInfraBaseUrl,
-			apiConfiguration?.chutesApiKey, // kilocode_change
-			apiConfiguration?.ovhCloudAiEndpointsBaseUrl, // kilocode_change
+			apiConfiguration?.chutesApiKey, // meowcode_change
+			apiConfiguration?.ovhCloudAiEndpointsBaseUrl, // meowcode_change
 			customHeaders,
 		],
 	)
@@ -412,11 +400,11 @@ const ApiOptions = ({
 			> = {
 				deepinfra: { field: "deepInfraModelId", default: deepInfraDefaultModelId },
 				openrouter: { field: "openRouterModelId", default: openRouterDefaultModelId },
-				glama: { field: "glamaModelId", default: glamaDefaultModelId }, // kilocode_change
+				glama: { field: "glamaModelId", default: glamaDefaultModelId }, // meowcode_change
 				unbound: { field: "unboundModelId", default: unboundDefaultModelId },
 				requesty: { field: "requestyModelId", default: requestyDefaultModelId },
 				litellm: { field: "litellmModelId", default: litellmDefaultModelId },
-				"nano-gpt": { field: "nanoGptModelId", default: nanoGptDefaultModelId }, // kilocode_change
+				"nano-gpt": { field: "nanoGptModelId", default: nanoGptDefaultModelId }, // meowcode_change
 				anthropic: { field: "apiModelId", default: anthropicDefaultModelId },
 				cerebras: { field: "apiModelId", default: cerebrasDefaultModelId },
 				"claude-code": { field: "apiModelId", default: claudeCodeDefaultModelId },
@@ -451,12 +439,9 @@ const ApiOptions = ({
 				openai: { field: "openAiModelId" },
 				ollama: { field: "ollamaModelId" },
 				lmstudio: { field: "lmStudioModelId" },
-				// kilocode_change start
-				kilocode: { field: "kilocodeModel", default: kilocodeDefaultModel },
 				synthetic: { field: "apiModelId", default: syntheticDefaultModelId },
 				ovhcloud: { field: "ovhCloudAiEndpointsModelId", default: ovhCloudAiEndpointsDefaultModelId },
 				inception: { field: "inceptionLabsModelId", default: inceptionDefaultModelId },
-				// kilocode_change end
 			}
 
 			const config = PROVIDER_MODEL_CONFIG[value]
@@ -469,7 +454,7 @@ const ApiOptions = ({
 				)
 			}
 		},
-		[setApiConfigurationField, apiConfiguration, organizationAllowList, kilocodeDefaultModel],
+		[setApiConfigurationField, apiConfiguration, organizationAllowList],
 	)
 
 	const modelValidationError = useMemo(() => {
@@ -484,7 +469,7 @@ const ApiOptions = ({
 			return undefined
 		}
 
-		// kilocode_change start
+		// meowcode_change start
 		// Providers that don't have documentation pages yet
 		const excludedProviders = ["moonshot", "chutes", "cerebras", "litellm", "zai", "qwen-code", "minimax"]
 
@@ -492,13 +477,13 @@ const ApiOptions = ({
 		if (excludedProviders.includes(selectedProvider)) {
 			return undefined
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		// Get the URL slug - use custom mapping if available, otherwise use the provider key.
 		const slugs: Record<string, string> = {
 			"openai-native": "openai",
 			openai: "openai-compatible",
-			"openai-responses": "openai-compatible", // kilocode_change
+			"openai-responses": "openai-compatible", // meowcode_change
 		}
 
 		const slug = slugs[selectedProvider] || selectedProvider
@@ -509,7 +494,7 @@ const ApiOptions = ({
 	}, [selectedProvider])
 
 	// Convert providers to SearchableSelect options
-	// kilocode_change start: no organizationAllowList
+	// meowcode_change start: no organizationAllowList
 	const providerOptions = useMemo(
 		() =>
 			PROVIDERS.map(({ value, label }) => {
@@ -517,11 +502,11 @@ const ApiOptions = ({
 			}),
 		[],
 	)
-	// kilocode_change end
+	// meowcode_change end
 
 	return (
 		<div className="flex flex-col gap-3">
-			{/* kilocode_change start - autocomplete profile type system */}
+			{/* meowcode_change start - autocomplete profile type system */}
 			{/* Profile Type Display (read-only for existing profiles) */}
 			{MODEL_SELECTION_ENABLED && (
 				<div className="flex flex-col gap-1">
@@ -541,7 +526,7 @@ const ApiOptions = ({
 					</div>
 				</div>
 			)}
-			{/* kilocode_change end */}
+			{/* meowcode_change end */}
 
 			<div className="flex flex-col gap-1 relative">
 				<div className="flex justify-between items-center">
@@ -571,20 +556,6 @@ const ApiOptions = ({
 
 			{errorMessage && <ApiErrorMessage errorMessage={errorMessage} />}
 
-			{/* kilocode_change start */}
-			{selectedProvider === "kilocode" && (
-				<KiloCode
-					apiConfiguration={apiConfiguration}
-					setApiConfigurationField={setApiConfigurationField}
-					hideKiloCodeButton={hideKiloCodeButton}
-					currentApiConfigName={currentApiConfigName}
-					routerModels={routerModels}
-					organizationAllowList={organizationAllowList}
-					kilocodeDefaultModel={kilocodeDefaultModel}
-				/>
-			)}
-			{/* kilocode_change end */}
-
 			{selectedProvider === "openrouter" && (
 				<OpenRouter
 					apiConfiguration={apiConfiguration}
@@ -612,7 +583,7 @@ const ApiOptions = ({
 			)}
 
 			{
-				/* kilocode_change start */
+				/* meowcode_change start */
 				selectedProvider === "glama" && (
 					<Glama
 						apiConfiguration={apiConfiguration}
@@ -624,7 +595,7 @@ const ApiOptions = ({
 						simplifySettings={fromWelcomeView}
 					/>
 				)
-				/* kilocode_change end */
+				/* meowcode_change end */
 			}
 
 			{selectedProvider === "unbound" && (
@@ -650,7 +621,7 @@ const ApiOptions = ({
 				/>
 			)}
 
-			{/* kilocode_change start */}
+			{/* meowcode_change start */}
 			{selectedProvider === "inception" && (
 				<Inception
 					apiConfiguration={apiConfiguration}
@@ -661,7 +632,7 @@ const ApiOptions = ({
 					modelValidationError={modelValidationError}
 				/>
 			)}
-			{/* kilocode_change end */}
+			{/* meowcode_change end */}
 
 			{selectedProvider === "anthropic" && (
 				<Anthropic
@@ -698,7 +669,7 @@ const ApiOptions = ({
 				/>
 			)}
 
-			{/* kilocode_change start */}
+			{/* meowcode_change start */}
 			{selectedProvider === "ovhcloud" && (
 				<OvhCloudAiEndpoints
 					apiConfiguration={apiConfiguration}
@@ -708,7 +679,7 @@ const ApiOptions = ({
 					modelValidationError={modelValidationError}
 				/>
 			)}
-			{/* kilocode_change end */}
+			{/* meowcode_change end */}
 
 			{selectedProvider === "mistral" && (
 				<Mistral
@@ -744,7 +715,7 @@ const ApiOptions = ({
 			)}
 
 			{selectedProvider === "gemini" && (
-				// kilocode_change: added props
+				// meowcode_change: added props
 				<Gemini
 					apiConfiguration={apiConfiguration}
 					setApiConfigurationField={setApiConfigurationField}
@@ -755,7 +726,7 @@ const ApiOptions = ({
 				/>
 			)}
 
-			{(selectedProvider === "openai" || selectedProvider === "openai-responses") /* kilocode_change */ && (
+			{(selectedProvider === "openai" || selectedProvider === "openai-responses") /* meowcode_change */ && (
 				<OpenAICompatible
 					apiConfiguration={apiConfiguration}
 					setApiConfigurationField={setApiConfigurationField}
@@ -809,7 +780,7 @@ const ApiOptions = ({
 				<MiniMax apiConfiguration={apiConfiguration} setApiConfigurationField={setApiConfigurationField} />
 			)}
 
-			{/* kilocode_change start */}
+			{/* meowcode_change start */}
 			{selectedProvider === "nano-gpt" && (
 				<NanoGpt
 					apiConfiguration={apiConfiguration}
@@ -819,7 +790,7 @@ const ApiOptions = ({
 					modelValidationError={modelValidationError}
 				/>
 			)}
-			{/* kilocode_change end */}
+			{/* meowcode_change end */}
 
 			{selectedProvider === "vscode-lm" && (
 				<VSCodeLM apiConfiguration={apiConfiguration} setApiConfigurationField={setApiConfigurationField} />
@@ -856,14 +827,14 @@ const ApiOptions = ({
 				/>
 			)}
 
-			{/* kilocode_change start */}
+			{/* meowcode_change start */}
 			{selectedProvider === "virtual-quota-fallback" && (
 				<VirtualQuotaFallbackProvider
 					apiConfiguration={apiConfiguration}
 					setApiConfigurationField={setApiConfigurationField}
 				/>
 			)}
-			{/* kilocode_change end */}
+			{/* meowcode_change end */}
 
 			{selectedProvider === "litellm" && (
 				<LiteLLM
@@ -929,7 +900,7 @@ const ApiOptions = ({
 						modelValidationError={modelValidationError}
 					/>
 				)
-				// kilocode_change end
+				// meowcode_change end
 			}
 
 			{selectedProvider === "roo" && (
@@ -948,11 +919,11 @@ const ApiOptions = ({
 				<Featherless apiConfiguration={apiConfiguration} setApiConfigurationField={setApiConfigurationField} />
 			)}
 
-			{/* kilocode_change start */}
+			{/* meowcode_change start */}
 			{selectedProvider === "sap-ai-core" && (
 				<SapAiCore apiConfiguration={apiConfiguration} setApiConfigurationField={setApiConfigurationField} />
 			)}
-			{/* kilocode_change end */}
+			{/* meowcode_change end */}
 
 			{/* Skip generic model picker for claude-code/openai-codex since they have their own model pickers */}
 			{selectedProviderModels.length > 0 &&
@@ -1036,24 +1007,7 @@ const ApiOptions = ({
 				/>
 			)}
 
-			{
-				// kilocode_change start
-				(selectedProvider === "kilocode" || selectedProvider === "openrouter") &&
-					(apiConfiguration.kilocodeOrganizationId ? (
-						<KiloProviderRoutingManagedByOrganization
-							organizationId={apiConfiguration.kilocodeOrganizationId}
-						/>
-					) : (
-						<KiloProviderRouting
-							apiConfiguration={apiConfiguration}
-							setApiConfigurationField={setApiConfigurationField}
-							kilocodeDefaultModel={kilocodeDefaultModel}
-						/>
-					))
-				// kilocode_change end
-			}
-
-			{!fromWelcomeView && selectedProvider !== "virtual-quota-fallback" /*kilocode_change*/ && (
+			{!fromWelcomeView && selectedProvider !== "virtual-quota-fallback" /*meowcode_change*/ && (
 				<Collapsible open={isAdvancedSettingsOpen} onOpenChange={setIsAdvancedSettingsOpen}>
 					<CollapsibleTrigger className="flex items-center gap-1 w-full cursor-pointer hover:opacity-80 mb-2">
 						<span className={`codicon codicon-chevron-${isAdvancedSettingsOpen ? "down" : "right"}`}></span>
@@ -1078,12 +1032,12 @@ const ApiOptions = ({
 							/>
 						)}
 						{
-							// kilocode_change start
+							// meowcode_change start
 							<RateLimitAfterControl
 								rateLimitAfterEnabled={apiConfiguration.rateLimitAfter}
 								onChange={(field, value) => setApiConfigurationField(field, value)}
 							/>
-							// kilocode_change end
+							// meowcode_change end
 						}
 						<RateLimitSecondsControl
 							value={apiConfiguration.rateLimitSeconds || 0}
@@ -1097,7 +1051,7 @@ const ApiOptions = ({
 							}
 							onChange={(value) => setApiConfigurationField("consecutiveMistakeLimit", value)}
 						/>
-						{/* kilocode_change start
+						{/* meowcode_change start
 						selectedProvider === "openrouter" &&
 							openRouterModelProviders &&
 							Object.keys(openRouterModelProviders).length > 0 && (
@@ -1140,7 +1094,7 @@ const ApiOptions = ({
 									</div>
 								</div>
 							)
-							kilocode_change end */}
+							meowcode_change end */}
 					</CollapsibleContent>
 				</Collapsible>
 			)}

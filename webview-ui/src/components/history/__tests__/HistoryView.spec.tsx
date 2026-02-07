@@ -13,8 +13,8 @@ vi.mock("@src/i18n/TranslationContext", () => ({
 	}),
 }))
 
-vi.mock("@/kilocode/hooks/useTaskHistory")
-import { useTaskHistory } from "@/kilocode/hooks/useTaskHistory"
+vi.mock("@/meowcode/hooks/useTaskHistory")
+import { useTaskHistory } from "@/meowcode/hooks/useTaskHistory"
 
 const mockTaskHistory = [
 	{
@@ -45,7 +45,7 @@ describe("HistoryView", () => {
 			cwd: "/test/workspace",
 		})
 
-		// kilocode_code start
+		// meowcode_code start
 		;(useTaskHistory as ReturnType<typeof vi.fn>).mockReturnValue({
 			data: {
 				requestId: "",
@@ -54,7 +54,7 @@ describe("HistoryView", () => {
 				pageCount: 1,
 			},
 		})
-		// kilocode_code end
+		// meowcode_code end
 	})
 
 	it("renders the history interface", () => {

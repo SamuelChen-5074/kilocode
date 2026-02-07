@@ -91,7 +91,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 		const enabledR1Format = this.options.openAiR1FormatEnabled ?? false
 		const isAzureAiInference = this._isAzureAiInference(modelUrl)
 		const deepseekReasoner = modelId.includes("deepseek-reasoner") || enabledR1Format
-		// kilocode_change removed const ark = modelUrl.includes(".volces.com")
+		// meowcode_change removed const ark = modelUrl.includes(".volces.com")
 
 		if (modelId.includes("o1") || modelId.includes("o3") || modelId.includes("o4")) {
 			yield* this.handleO3FamilyMessage(modelId, systemPrompt, messages, metadata)
@@ -204,7 +204,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 					}
 				}
 
-				// kilocode_change start: reasoning
+				// meowcode_change start: reasoning
 				const reasoningText =
 					"reasoning_content" in delta && typeof delta.reasoning_content === "string"
 						? delta.reasoning_content
@@ -217,7 +217,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 						text: reasoningText,
 					}
 				}
-				// kilocode_change end
+				// meowcode_change end
 
 				yield* this.processToolCalls(delta, finishReason, activeToolCallIds)
 
@@ -260,7 +260,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 				throw handleOpenAIError(error, this.providerName)
 			}
 
-			// kilocode_change start: reasoning
+			// meowcode_change start: reasoning
 			const message = response.choices[0]?.message
 			if (message) {
 				if ("reasoning" in message && typeof message.reasoning === "string") {
@@ -276,7 +276,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 					}
 				}
 			}
-			// kilocode_change end
+			// meowcode_change end
 
 			if (message?.tool_calls) {
 				for (const toolCall of message.tool_calls) {

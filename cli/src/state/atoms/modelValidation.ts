@@ -1,10 +1,10 @@
 /**
- * Model validation atoms for Kilocode provider
+ * Model validation atoms for meowcode provider
  * Validates model availability when router models are updated
  */
 
 import { atom } from "jotai"
-import { validateModelAvailability } from "../../services/kilocode/modelValidation.js"
+import { validateModelAvailability } from "../../services/meowcode/modelValidation.js"
 import { extensionStateAtom, routerModelsAtom } from "./extension.js"
 import { providerAtom, updateProviderAtom } from "./config.js"
 import { addMessageAtom } from "./ui.js"
@@ -21,19 +21,19 @@ export const validateModelOnRouterModelsUpdateAtom = atom(null, async (get, set)
 	const currentProvider = get(providerAtom)
 	const extensionState = get(extensionStateAtom)
 
-	// Only validate for Kilocode provider
-	if (!currentProvider || currentProvider.provider !== "kilocode") {
+	// Only validate for meowcode provider
+	if (!currentProvider || currentProvider.provider !== "meowcode") {
 		return
 	}
 
 	// Skip if no router models available yet
-	if (!routerModels?.kilocode) {
+	if (!routerModels?.meowcode) {
 		logs.debug("No router models available for validation", "modelValidation")
 		return
 	}
 
-	const currentModel = currentProvider.kilocodeModel
-	const availableModels = routerModels.kilocode
+	const currentModel = currentProvider.meowcodeModel
+	const availableModels = routerModels.meowcode
 
 	// Skip if no current model set
 	if (!currentModel) {
@@ -51,7 +51,7 @@ export const validateModelOnRouterModelsUpdateAtom = atom(null, async (get, set)
 	logs.warn(`Model ${currentModel} not available for current organization`, "modelValidation")
 
 	// Get default fallback model
-	const fallbackModel = (extensionState?.kilocodeDefaultModel as string) || Object.keys(availableModels)[0] || ""
+	const fallbackModel = (extensionState?.meowcodeDefaultModel as string) || Object.keys(availableModels)[0] || ""
 
 	if (!fallbackModel) {
 		logs.error("No models available for fallback", "modelValidation")
@@ -59,13 +59,13 @@ export const validateModelOnRouterModelsUpdateAtom = atom(null, async (get, set)
 	}
 
 	// Update to fallback model
-	const modelIdKey = "kilocodeModel"
+	const modelIdKey = "meowcodeModel"
 	await set(updateProviderAtom, currentProvider.id, {
 		[modelIdKey]: fallbackModel,
 	})
 
 	// Get organization name for message
-	const orgName = currentProvider.kilocodeOrganizationId ? "this organization" : "Personal"
+	const orgName = currentProvider.meowcodeOrganizationId ? "this organization" : "Personal"
 
 	const cliMessage: CliMessage = generateModelFallbackMessage({
 		previousModel: currentModel,

@@ -5,9 +5,9 @@ import type { ProviderName } from "../types/messages.js"
 
 describe("Provider and Model CLI Options", () => {
 	describe("getModelIdKey", () => {
-		it("should return correct model field for kilocode provider", () => {
-			const field = getModelIdKey("kilocode")
-			expect(field).toBe("kilocodeModel")
+		it("should return correct model field for meowcode provider", () => {
+			const field = getModelIdKey("meowcode")
+			expect(field).toBe("meowcodeModel")
 		})
 
 		it("should return correct model field for anthropic provider", () => {
@@ -38,7 +38,7 @@ describe("Provider and Model CLI Options", () => {
 
 	describe("getModelFieldForProvider (router support)", () => {
 		it("should return model field for router-supported providers", () => {
-			expect(getModelFieldForProvider("kilocode")).toBe("kilocodeModel")
+			expect(getModelFieldForProvider("meowcode")).toBe("meowcodeModel")
 			expect(getModelFieldForProvider("openrouter")).toBe("openRouterModelId")
 			expect(getModelFieldForProvider("ollama")).toBe("ollamaModelId")
 		})
@@ -55,13 +55,13 @@ describe("Provider and Model CLI Options", () => {
 			version: "1.0.0",
 			mode: "code",
 			telemetry: false,
-			provider: "kilocode-1",
+			provider: "meowcode-1",
 			providers: [
 				{
-					id: "kilocode-1",
-					provider: "kilocode",
-					kilocodeModel: "claude-sonnet-3.5",
-					kilocodeToken: "test-token",
+					id: "meowcode-1",
+					provider: "meowcode",
+					meowcodeModel: "claude-sonnet-3.5",
+					meowcodeToken: "test-token",
 				},
 				{
 					id: "anthropic-main",
@@ -90,15 +90,15 @@ describe("Provider and Model CLI Options", () => {
 				provider: "anthropic-main",
 			}
 			expect(updatedConfig.provider).toBe("anthropic-main")
-			expect(mockConfig.provider).toBe("kilocode-1") // Original unchanged
+			expect(mockConfig.provider).toBe("meowcode-1") // Original unchanged
 		})
 
-		it("should update model for kilocode provider", () => {
-			const providerIndex = mockConfig.providers.findIndex((p) => p.id === "kilocode-1")
+		it("should update model for meowcode provider", () => {
+			const providerIndex = mockConfig.providers.findIndex((p) => p.id === "meowcode-1")
 			const provider = mockConfig.providers[providerIndex]
-			const modelField = getModelIdKey("kilocode")
+			const modelField = getModelIdKey("meowcode")
 
-			expect(modelField).toBe("kilocodeModel")
+			expect(modelField).toBe("meowcodeModel")
 			expect(provider).toBeDefined()
 
 			if (provider && modelField) {
@@ -106,7 +106,7 @@ describe("Provider and Model CLI Options", () => {
 					...provider,
 					[modelField]: "claude-opus-4",
 				}
-				expect(updatedProvider.kilocodeModel).toBe("claude-opus-4")
+				expect(updatedProvider.meowcodeModel).toBe("claude-opus-4")
 			}
 		})
 
@@ -152,11 +152,11 @@ describe("Provider and Model CLI Options", () => {
 	describe("Config Validation", () => {
 		it("should validate provider exists in config", () => {
 			const providers = [
-				{ id: "kilocode-1", provider: "kilocode" },
+				{ id: "meowcode-1", provider: "meowcode" },
 				{ id: "anthropic-main", provider: "anthropic" },
 			]
 
-			const validProvider = providers.some((p) => p.id === "kilocode-1")
+			const validProvider = providers.some((p) => p.id === "meowcode-1")
 			expect(validProvider).toBe(true)
 
 			const invalidProvider = providers.some((p) => p.id === "nonexistent")
@@ -165,20 +165,20 @@ describe("Provider and Model CLI Options", () => {
 
 		it("should get list of available provider IDs", () => {
 			const providers = [
-				{ id: "kilocode-1", provider: "kilocode" },
+				{ id: "meowcode-1", provider: "meowcode" },
 				{ id: "anthropic-main", provider: "anthropic" },
 				{ id: "openai-1", provider: "openai" },
 			]
 
 			const availableIds = providers.map((p) => p.id)
-			expect(availableIds).toEqual(["kilocode-1", "anthropic-main", "openai-1"])
+			expect(availableIds).toEqual(["meowcode-1", "anthropic-main", "openai-1"])
 		})
 	})
 
 	describe("Model Field Mapping", () => {
 		it("should handle all major providers with getModelIdKey", () => {
 			const providers: Array<{ name: ProviderName; expectedField: string }> = [
-				{ name: "kilocode", expectedField: "kilocodeModel" },
+				{ name: "meowcode", expectedField: "meowcodeModel" },
 				{ name: "anthropic", expectedField: "apiModelId" },
 				{ name: "openai", expectedField: "openAiModelId" },
 				{ name: "openai-responses", expectedField: "openAiModelId" },

@@ -1,0 +1,7 @@
+export const X_meowcode_VERSION = "X-meowcode-Version"
+export const X_meowcode_ORGANIZATIONID = "X-meowcode-OrganizationId"
+export const X_meowcode_TASKID = "X-meowcode-TaskId"
+export const X_meowcode_PROJECTID = "X-meowcode-ProjectId"
+export const X_meowcode_EDITORNAME = "X-meowcode-EditorName"
+export const X_meowcode_MODE = "X-meowcode-Mode"
+export const X_meowcode_TESTER = "X-meowcode-TESTER"

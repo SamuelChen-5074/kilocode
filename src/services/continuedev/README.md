@@ -1,6 +1,6 @@
 # Continue: Autocomplete & NextEdit Library
 
-A focused TypeScript library extracted from [Continue](https://github.com/continuedev/continue) containing only the AI-powered autocomplete and NextEdit features. This library is integrated into the [Kilocode](https://github.com/kilocode/kilocode) monorepo as a service component.
+A focused TypeScript library extracted from [Continue](https://github.com/continuedev/continue) containing only the AI-powered autocomplete and NextEdit features. This library is integrated into the [meowcode](https://github.com/meowcode/meowcode) monorepo as a service component.
 
 ## Overview
 
@@ -13,12 +13,12 @@ All other Continue functionality (GUI, chat, agents, tools, etc.) has been remov
 
 ## Integration Context
 
-This library is part of the **Kilocode monorepo** at `src/services/continuedev/`. It contains pure TypeScript source code without independent build configuration:
+This library is part of the **meowcode monorepo** at `src/services/continuedev/`. It contains pure TypeScript source code without independent build configuration:
 
-- **No package.json** - Dependencies managed by Kilocode's pnpm workspace
-- **No build config** - Uses Kilocode's TypeScript and build tooling
-- **Testing** - Integrated into Kilocode's vitest test suite
-- **Purpose** - Provides autocomplete and edit prediction capabilities to Kilocode
+- **No package.json** - Dependencies managed by meowcode's pnpm workspace
+- **No build config** - Uses meowcode's TypeScript and build tooling
+- **Testing** - Integrated into meowcode's vitest test suite
+- **Purpose** - Provides autocomplete and edit prediction capabilities to meowcode
 
 For integration details, see [`INTEGRATION.md`](INTEGRATION.md).
 
@@ -81,7 +81,7 @@ src/services/continuedev/
 ├── API_REFERENCE.md          # Complete API documentation
 ├── ARCHITECTURE.md           # Technical architecture
 ├── EXAMPLES.md               # Usage examples
-├── INTEGRATION.md            # Integration with Kilocode
+├── INTEGRATION.md            # Integration with meowcode
 └── LICENSE                   # Apache 2.0 license
 ```
 
@@ -126,7 +126,7 @@ For detailed usage and API information:
 - **[`API_REFERENCE.md`](API_REFERENCE.md)** - Complete API documentation with method signatures and parameters
 - **[`EXAMPLES.md`](EXAMPLES.md)** - Practical code examples for common use cases
 - **[`ARCHITECTURE.md`](ARCHITECTURE.md)** - Technical architecture and design decisions
-- **[`INTEGRATION.md`](INTEGRATION.md)** - Integration with Kilocode monorepo
+- **[`INTEGRATION.md`](INTEGRATION.md)** - Integration with meowcode monorepo
 
 The VSCode test harness at [`core/vscode-test-harness/`](core/vscode-test-harness/) provides a complete working integration example with 86 tests.
 
@@ -164,7 +164,7 @@ The VSCode test harness at [`core/vscode-test-harness/`](core/vscode-test-harnes
 
 ## Testing
 
-Tests for this library are integrated into Kilocode's test suite. See [`INTEGRATION.md`](INTEGRATION.md) for details on running tests within the Kilocode project.
+Tests for this library are integrated into meowcode's test suite. See [`INTEGRATION.md`](INTEGRATION.md) for details on running tests within the meowcode project.
 
 The library includes comprehensive test coverage:
 
@@ -216,7 +216,7 @@ This version removes everything except autocomplete and NextEdit:
 ## Documentation
 
 - **[`README.md`](README.md)** - This file - Overview and integration
-- **[`INTEGRATION.md`](INTEGRATION.md)** - Integration with Kilocode monorepo
+- **[`INTEGRATION.md`](INTEGRATION.md)** - Integration with meowcode monorepo
 - **[`ARCHITECTURE.md`](ARCHITECTURE.md)** - Technical architecture details
 - **[`API_REFERENCE.md`](API_REFERENCE.md)** - Complete API documentation
 - **[`EXAMPLES.md`](EXAMPLES.md)** - Comprehensive usage examples
@@ -224,7 +224,7 @@ This version removes everything except autocomplete and NextEdit:
 
 ## Links
 
-- **Kilocode Project**: https://github.com/kilocode/kilocode
+- **meowcode Project**: https://github.com/meowcode/meowcode
 - **Original Continue Project**: https://github.com/continuedev/continue
 - **Continue Documentation**: https://docs.continue.dev
 - **Continue Discord**: https://discord.gg/continue
@@ -236,7 +236,7 @@ For questions about this library:
 - Check the [`ARCHITECTURE.md`](ARCHITECTURE.md) for technical details
 - Review [`EXAMPLES.md`](EXAMPLES.md) for usage patterns
 - Examine the test harness in [`core/vscode-test-harness/`](core/vscode-test-harness/)
-- See [`INTEGRATION.md`](INTEGRATION.md) for Kilocode integration details
+- See [`INTEGRATION.md`](INTEGRATION.md) for meowcode integration details
 
 For questions about the original Continue project:
 

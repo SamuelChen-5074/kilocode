@@ -137,7 +137,7 @@ export interface GhostStatusBarStateProps {
 	model?: string
 	provider?: string
 	profileName?: string | null
-	hasKilocodeProfileWithNoBalance?: boolean
+	hasmeowcodeProfileWithNoBalance?: boolean
 	hasNoUsableProvider?: boolean
 	totalSessionCost: number
 	completionCount: number

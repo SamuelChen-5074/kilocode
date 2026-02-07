@@ -53,7 +53,7 @@ export {
 	// Extension message types (also exported for backward compat)
 	type OrganizationAllowList,
 	type Mode,
-} from "@kilocode/core-schemas"
+} from "@meowcode/core-schemas"
 
 // ============================================
 // CLI-SPECIFIC TYPES (Interface definitions for complex types
@@ -90,7 +90,7 @@ export interface ExtensionState {
 	telemetrySetting: string
 	renderContext: "sidebar" | "editor" | "cli"
 	cwd?: string
-	organizationAllowList?: import("@kilocode/core-schemas").OrganizationAllowList
+	organizationAllowList?: import("@meowcode/core-schemas").OrganizationAllowList
 	routerModels?: RouterModels
 	appendSystemPrompt?: string // Custom text to append to system prompt (CLI only)
 	[key: string]: unknown

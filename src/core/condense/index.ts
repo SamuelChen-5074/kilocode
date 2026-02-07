@@ -266,9 +266,9 @@ export async function summarizeConversation(
 	const messagesBeforeKeep = summarySliceEnd > 0 ? messages.slice(0, summarySliceEnd) : []
 
 	// Get messages to summarize, including the first message and excluding the last N messages
-	let messagesToSummarize = getMessagesSinceLastSummary(messagesBeforeKeep) // kilocode_change: const=>let
+	let messagesToSummarize = getMessagesSinceLastSummary(messagesBeforeKeep) // meowcode_change: const=>let
 
-	// kilocode_change start
+	// meowcode_change start
 	// discard tool_use, because it won't have a result
 	const lastMessageToSummarizeContent = messagesToSummarize.at(-1)?.content
 	if (
@@ -278,10 +278,10 @@ export async function summarizeConversation(
 		console.debug("[summarizeConversation] discarding tool_use", lastMessageToSummarizeContent)
 		messagesToSummarize = messagesToSummarize.slice(0, -1)
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	if (messagesToSummarize.length <= 1) {
-		// kilocode_change start
+		// meowcode_change start
 		const error =
 			messages.length <= N_MESSAGES_TO_KEEP + 1
 				? t("common:errors.condense_not_enough_messages", {
@@ -290,7 +290,7 @@ export async function summarizeConversation(
 						minimumMessageCount: N_MESSAGES_TO_KEEP + 2,
 					})
 				: t("common:errors.condensed_recently")
-		// kilocode_change end
+		// meowcode_change end
 		return { ...response, error }
 	}
 
@@ -456,7 +456,7 @@ export async function summarizeConversation(
 
 	const newContextTokens = outputTokens + (await apiHandler.countTokens(contextBlocks))
 	if (newContextTokens >= prevContextTokens) {
-		// kilocode_change add numbers
+		// meowcode_change add numbers
 		const error = t("common:errors.condense_context_grew", { prevContextTokens, newContextTokens })
 		return { ...response, cost, error }
 	}

@@ -22,7 +22,7 @@ describe("History Persistence", () => {
 
 	beforeEach(async () => {
 		// Create temporary test directory
-		testDir = path.join(os.tmpdir(), `kilocode-test-${Date.now()}`)
+		testDir = path.join(os.tmpdir(), `meowcode-test-${Date.now()}`)
 		testFile = path.join(testDir, "history.json")
 		await fs.mkdir(testDir, { recursive: true })
 

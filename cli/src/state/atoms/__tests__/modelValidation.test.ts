@@ -56,10 +56,10 @@ describe("modelValidation atom", () => {
 		providers: [
 			{
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeModel: model,
-				kilocodeToken: token,
-				kilocodeOrganizationId: orgId,
+				provider: "meowcode",
+				meowcodeModel: model,
+				meowcodeToken: token,
+				meowcodeOrganizationId: orgId,
 			},
 		],
 	})
@@ -73,7 +73,7 @@ describe("modelValidation atom", () => {
 			}
 		})
 		return {
-			kilocode: modelRecord,
+			meowcode: modelRecord,
 		} as RouterModels
 	}
 
@@ -87,7 +87,7 @@ describe("modelValidation atom", () => {
 		taskHistoryVersion: 0,
 		renderContext: "cli",
 		telemetrySetting: "disabled",
-		kilocodeDefaultModel: defaultModel,
+		meowcodeDefaultModel: defaultModel,
 	})
 
 	describe("when model is valid", () => {
@@ -102,7 +102,7 @@ describe("modelValidation atom", () => {
 
 			// Model should remain unchanged
 			const updatedConfig = store.get(configAtom)
-			expect(updatedConfig.providers[0].kilocodeModel).toBe("claude-sonnet-4")
+			expect(updatedConfig.providers[0].meowcodeModel).toBe("claude-sonnet-4")
 		})
 	})
 
@@ -120,7 +120,7 @@ describe("modelValidation atom", () => {
 
 			// Model should be updated to extension state default
 			const updatedConfig = store.get(configAtom)
-			expect(updatedConfig.providers[0].kilocodeModel).toBe("claude-haiku")
+			expect(updatedConfig.providers[0].meowcodeModel).toBe("claude-haiku")
 		})
 
 		it("should fall back to first available model when extension state default is not set", async () => {
@@ -136,7 +136,7 @@ describe("modelValidation atom", () => {
 
 			// Model should fall back to first available
 			const updatedConfig = store.get(configAtom)
-			expect(updatedConfig.providers[0].kilocodeModel).toBe("claude-sonnet-4")
+			expect(updatedConfig.providers[0].meowcodeModel).toBe("claude-sonnet-4")
 		})
 
 		it("should use extension state default model even if not in router models", async () => {
@@ -153,12 +153,12 @@ describe("modelValidation atom", () => {
 			// Model uses extension state default even if not in router models
 			// Note: This may be a bug - the model should be validated against available models
 			const updatedConfig = store.get(configAtom)
-			expect(updatedConfig.providers[0].kilocodeModel).toBe("gpt-4-turbo")
+			expect(updatedConfig.providers[0].meowcodeModel).toBe("gpt-4-turbo")
 		})
 	})
 
 	describe("edge cases", () => {
-		it("should skip validation for non-kilocode providers", async () => {
+		it("should skip validation for non-meowcode providers", async () => {
 			const config: CLIConfig = {
 				version: "1.0.0",
 				mode: "code",
@@ -178,7 +178,7 @@ describe("modelValidation atom", () => {
 
 			await store.set(validateModelOnRouterModelsUpdateAtom)
 
-			// Config should remain unchanged for non-kilocode provider
+			// Config should remain unchanged for non-meowcode provider
 			const updatedConfig = store.get(configAtom)
 			expect(updatedConfig.providers[0].provider).toBe("anthropic")
 		})
@@ -193,7 +193,7 @@ describe("modelValidation atom", () => {
 
 			// Config should remain unchanged without router models
 			const updatedConfig = store.get(configAtom)
-			expect(updatedConfig.providers[0].kilocodeModel).toBe("claude-sonnet-4")
+			expect(updatedConfig.providers[0].meowcodeModel).toBe("claude-sonnet-4")
 		})
 
 		it("should skip validation when no current model set", async () => {
@@ -205,8 +205,8 @@ describe("modelValidation atom", () => {
 				providers: [
 					{
 						id: "test-provider",
-						provider: "kilocode",
-						kilocodeToken: "test-token",
+						provider: "meowcode",
+						meowcodeToken: "test-token",
 					},
 				],
 			}
@@ -218,7 +218,7 @@ describe("modelValidation atom", () => {
 
 			// Config should remain unchanged without current model
 			const updatedConfig = store.get(configAtom)
-			expect(updatedConfig.providers[0].kilocodeModel).toBeUndefined()
+			expect(updatedConfig.providers[0].meowcodeModel).toBeUndefined()
 		})
 	})
 })

@@ -477,7 +477,7 @@ function createProviderContext(
 			config: commandContext.config,
 			routerModels: commandContext.routerModels || null,
 			currentProvider: commandContext.currentProvider || null,
-			kilocodeDefaultModel: commandContext.kilocodeDefaultModel || "",
+			meowcodeDefaultModel: commandContext.meowcodeDefaultModel || "",
 			profileData: commandContext.profileData || null,
 			profileLoading: commandContext.profileLoading || false,
 			updateProviderModel: commandContext.updateProviderModel,

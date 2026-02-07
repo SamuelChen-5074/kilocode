@@ -36,7 +36,7 @@ logs
 # Vite development
 .vite-port
 
-# kilocode_change
+# meowcode_change
 .history/
 .aider*
 .docker-cache/

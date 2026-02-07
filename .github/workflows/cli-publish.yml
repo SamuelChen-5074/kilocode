@@ -39,7 +39,7 @@ jobs:
               working-directory: cli
               run: |
                   version=$(node -p "require('./package.json').version")
-                  published_version=$(npm view @kilocode/cli version 2>/dev/null || echo "0.0.0")
+                  published_version=$(npm view @meowcode/cli version 2>/dev/null || echo "0.0.0")
                   if npx semver "$version" -r "> $published_version"; then
                     echo "publish=true" >> $GITHUB_OUTPUT
                   else
@@ -76,17 +76,17 @@ jobs:
               run: pnpm install
             - name: Create .env file
               working-directory: cli
-              run: echo "KILOCODE_POSTHOG_API_KEY=${{ secrets.POSTHOG_API_KEY }}" >> .env
+              run: echo "MEOWCODE_POSTHOG_API_KEY=${{ secrets.POSTHOG_API_KEY }}" >> .env
             - name: Build CLI
               shell: bash
               run: pnpm run cli:bundle
             - name: Run integration tests
               shell: bash
-              run: pnpm --filter @kilocode/cli test:integration
+              run: pnpm --filter @meowcode/cli test:integration
               env:
                   CI: true
-                  KILOCODE_TOKEN: ${{ secrets.KILOCODE_INTEGRATION_TOKEN }}
-                  KILOCODE_ORGANIZATION_ID: ${{ secrets.KILOCODE_INTEGRATION_ORGANIZATION_ID }}
+                  MEOWCODE_TOKEN: ${{ secrets.MEOWCODE_INTEGRATION_TOKEN }}
+                  MEOWCODE_ORGANIZATION_ID: ${{ secrets.MEOWCODE_INTEGRATION_ORGANIZATION_ID }}
             - name: Pack CLI
               working-directory: cli/dist
               run: npm pack
@@ -124,7 +124,7 @@ jobs:
               working-directory: cli/dist
               run: |
                 version=${{ needs.check-version.outputs.version }}
-                npm publish --access public --provenance kilocode-cli-${version}.tgz
+                npm publish --access public --provenance meowcode-cli-${version}.tgz
     
     publish-docker-debian:
         needs: [check-version, build-and-test]
@@ -246,5 +246,5 @@ jobs:
                     --title "Release CLI - v${version}" \
                     --notes "$changelog_content" \
                     --target main \
-                    cli/dist/kilocode-cli-${version}.tgz                  
+                    cli/dist/meowcode-cli-${version}.tgz                  
                   echo "Successfully created CLI GitHub Release v${version}"

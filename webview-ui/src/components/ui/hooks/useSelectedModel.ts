@@ -12,11 +12,11 @@ import {
 	minimaxModels,
 	geminiModels,
 	geminiDefaultModelId,
-	// kilocode_change start
+	// meowcode_change start
 	syntheticDefaultModelId,
 	ovhCloudAiEndpointsDefaultModelId,
 	inceptionDefaultModelId,
-	// kilocode_change end
+	// meowcode_change end
 	mistralModels,
 	openAiModelInfoSaneDefaults,
 	openAiNativeModels,
@@ -49,23 +49,23 @@ import {
 import { useRouterModels } from "./useRouterModels"
 import { useOpenRouterModelProviders } from "./useOpenRouterModelProviders"
 import { useLmStudioModels } from "./useLmStudioModels"
-import { useExtensionState } from "@/context/ExtensionStateContext" // kilocode_change
+import { useExtensionState } from "@/context/ExtensionStateContext" // meowcode_change
 
-// kilocode_change start
-export const useModelProviders = (kilocodeDefaultModel: string, apiConfiguration?: ProviderSettings) => {
+// meowcode_change start
+export const useModelProviders = (meowcodeDefaultModel: string, apiConfiguration?: ProviderSettings) => {
 	const provider = apiConfiguration?.apiProvider
 	return useOpenRouterModelProviders(
-		provider === "kilocode"
-			? (apiConfiguration?.kilocodeModel ?? kilocodeDefaultModel)
+		provider === "meowcode"
+			? (apiConfiguration?.meowcodeModel ?? meowcodeDefaultModel)
 			: provider === "openrouter"
 				? (apiConfiguration?.openRouterModelId ?? openRouterDefaultModelId)
 				: undefined,
 		provider === "openrouter" ? apiConfiguration?.openRouterBaseUrl : undefined,
 		apiConfiguration?.apiKey,
-		apiConfiguration?.kilocodeOrganizationId ?? "personal",
+		apiConfiguration?.meowcodeOrganizationId ?? "personal",
 	)
 }
-// kilocode_change end
+// meowcode_change end
 import { useOllamaModels } from "./useOllamaModels"
 
 /**
@@ -82,32 +82,32 @@ function getValidatedModelId(
 
 export const useSelectedModel = (apiConfiguration?: ProviderSettings) => {
 	const provider = apiConfiguration?.apiProvider || "anthropic"
-	// kilocode_change start
-	const { kilocodeDefaultModel, virtualQuotaActiveModel } = useExtensionState()
+	// meowcode_change start
+	const { meowcodeDefaultModel, virtualQuotaActiveModel } = useExtensionState()
 	const lmStudioModelId = provider === "lmstudio" ? apiConfiguration?.lmStudioModelId : undefined
 	const ollamaModelId = provider === "ollama" ? apiConfiguration?.ollamaModelId : undefined
-	// kilocode_change end
+	// meowcode_change end
 
 	// Only fetch router models for dynamic providers
 	const shouldFetchRouterModels = isDynamicProvider(provider)
 	const routerModels = useRouterModels(
-		//kilocode_change start
+		//meowcode_change start
 		{
 			openRouterBaseUrl: apiConfiguration?.openRouterBaseUrl,
 			openRouterApiKey: apiConfiguration?.apiKey,
-			kilocodeOrganizationId: apiConfiguration?.kilocodeOrganizationId,
+			meowcodeOrganizationId: apiConfiguration?.meowcodeOrganizationId,
 			geminiApiKey: apiConfiguration?.geminiApiKey,
 			googleGeminiBaseUrl: apiConfiguration?.googleGeminiBaseUrl,
 			syntheticApiKey: apiConfiguration?.syntheticApiKey,
 		},
-		// kilocode_change end
+		// meowcode_change end
 		{
 			provider: shouldFetchRouterModels ? provider : undefined,
 			enabled: shouldFetchRouterModels,
 		},
 	)
 
-	const openRouterModelProviders = useModelProviders(kilocodeDefaultModel, apiConfiguration) // kilocode_change
+	const openRouterModelProviders = useModelProviders(meowcodeDefaultModel, apiConfiguration) // meowcode_change
 	const lmStudioModels = useLmStudioModels(lmStudioModelId)
 	const ollamaModels = useOllamaModels(ollamaModelId)
 
@@ -138,9 +138,9 @@ export const useSelectedModel = (apiConfiguration?: ProviderSettings) => {
 					routerModels: (routerModels.data || {}) as RouterModels,
 					openRouterModelProviders: (openRouterModelProviders.data || {}) as Record<string, ModelInfo>,
 					lmStudioModels: (lmStudioModels.data || undefined) as ModelRecord | undefined,
-					kilocodeDefaultModel,
+					meowcodeDefaultModel,
 					ollamaModels: (ollamaModels.data || undefined) as ModelRecord | undefined,
-					virtualQuotaActiveModel, // kilocode_change: Pass virtual quota active model
+					virtualQuotaActiveModel, // meowcode_change: Pass virtual quota active model
 				})
 			: { id: getProviderDefaultModelId(provider), info: undefined }
 
@@ -167,18 +167,18 @@ function getSelectedModel({
 	routerModels,
 	openRouterModelProviders,
 	lmStudioModels,
-	kilocodeDefaultModel,
+	meowcodeDefaultModel,
 	ollamaModels,
-	virtualQuotaActiveModel, //kilocode_change
+	virtualQuotaActiveModel, //meowcode_change
 }: {
 	provider: ProviderName
 	apiConfiguration: ProviderSettings
 	routerModels: RouterModels
 	openRouterModelProviders: Record<string, ModelInfo>
 	lmStudioModels: ModelRecord | undefined
-	kilocodeDefaultModel: string
+	meowcodeDefaultModel: string
 	ollamaModels: ModelRecord | undefined
-	virtualQuotaActiveModel?: { id: string; info: ModelInfo } //kilocode_change
+	virtualQuotaActiveModel?: { id: string; info: ModelInfo } //meowcode_change
 }): { id: string; info: ModelInfo | undefined } {
 	// the `undefined` case are used to show the invalid selection to prevent
 	// users from seeing the default model if their selection is invalid
@@ -208,13 +208,13 @@ function getSelectedModel({
 			const info = routerInfo ? { ...NATIVE_TOOL_DEFAULTS, ...routerInfo } : undefined
 			return { id, info }
 		}
-		// kilocode_change start
+		// meowcode_change start
 		case "glama": {
 			const id = getValidatedModelId(apiConfiguration.glamaModelId, routerModels.glama, defaultModelId)
 			const info = routerModels.glama?.[id]
 			return { id, info }
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "unbound": {
 			const id = getValidatedModelId(apiConfiguration.unboundModelId, routerModels.unbound, defaultModelId)
 			const routerInfo = routerModels.unbound?.[id]
@@ -288,14 +288,14 @@ function getSelectedModel({
 			const info = vertexModels[id as keyof typeof vertexModels]
 			return { id, info }
 		}
-		// kilocode_change start
+		// meowcode_change start
 		case "gemini": {
 			const id = apiConfiguration.apiModelId ?? geminiDefaultModelId
 			const remoteInfo = routerModels.gemini?.[id]
 			const staticInfo = geminiModels[id as keyof typeof geminiModels]
 			return { id, info: remoteInfo ?? staticInfo }
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "deepseek": {
 			const id = apiConfiguration.apiModelId ?? defaultModelId
 			const info = deepSeekModels[id as keyof typeof deepSeekModels]
@@ -345,7 +345,7 @@ function getSelectedModel({
 			const info = customInfo ? { ...nativeToolDefaults, ...customInfo } : openAiModelInfoSaneDefaults
 			return { id, info }
 		}
-		// kilocode_change start
+		// meowcode_change start
 		case "openai-responses": {
 			const id = apiConfiguration.openAiModelId ?? ""
 			const customInfo = apiConfiguration?.openAiCustomModelInfo
@@ -356,8 +356,8 @@ function getSelectedModel({
 			const info = customInfo ? { ...nativeToolDefaults, ...customInfo } : openAiModelInfoSaneDefaults
 			return { id, info }
 		}
-		// kilocode_change end
-		// kilocode_change start - improved context window handling
+		// meowcode_change end
+		// meowcode_change start - improved context window handling
 		case "ollama": {
 			const id = apiConfiguration.ollamaModelId ?? ""
 			const info = ollamaModels && ollamaModels[apiConfiguration.ollamaModelId!]
@@ -384,7 +384,7 @@ function getSelectedModel({
 				info: adjustedInfo || undefined,
 			}
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "lmstudio": {
 			const id = apiConfiguration.lmStudioModelId ?? ""
 			const modelInfo = lmStudioModels && lmStudioModels[apiConfiguration.lmStudioModelId!]
@@ -412,14 +412,14 @@ function getSelectedModel({
 			const info = vscodeLlmModels[modelFamily as keyof typeof vscodeLlmModels]
 			return { id, info: { ...openAiModelInfoSaneDefaults, ...info, supportsImages: false } } // VSCode LM API currently doesn't support images.
 		}
-		// kilocode_change begin
-		case "kilocode": {
+		// meowcode_change begin
+		case "meowcode": {
 			// Use the fetched models from routerModels
-			if (routerModels["kilocode"] && apiConfiguration.kilocodeModel) {
+			if (routerModels["meowcode"] && apiConfiguration.meowcodeModel) {
 				// Find the model in the fetched models
-				const modelEntries = Object.entries(routerModels["kilocode"])
+				const modelEntries = Object.entries(routerModels["meowcode"])
 
-				const selectedModelId = apiConfiguration.kilocodeModel.toLowerCase()
+				const selectedModelId = apiConfiguration.meowcodeModel.toLowerCase()
 
 				// Prefer exact match
 				const selectedModel =
@@ -440,10 +440,10 @@ function getSelectedModel({
 				}
 			}
 
-			const invalidOrDefaultModel = apiConfiguration.kilocodeModel ?? kilocodeDefaultModel
+			const invalidOrDefaultModel = apiConfiguration.meowcodeModel ?? meowcodeDefaultModel
 			return {
 				id: invalidOrDefaultModel,
-				info: routerModels["kilocode"][invalidOrDefaultModel],
+				info: routerModels["meowcode"][invalidOrDefaultModel],
 			}
 		}
 		case "virtual-quota-fallback": {
@@ -460,7 +460,7 @@ function getSelectedModel({
 				},
 			}
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		case "claude-code": {
 			// Claude Code models extend anthropic models but with images and prompt caching disabled
@@ -485,13 +485,13 @@ function getSelectedModel({
 			const info = fireworksModels[id as keyof typeof fireworksModels]
 			return { id, info }
 		}
-		// kilocode_change start
+		// meowcode_change start
 		case "synthetic": {
 			const id = apiConfiguration.apiModelId ?? syntheticDefaultModelId
 			const info = routerModels.synthetic[id]
 			return { id, info }
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "featherless": {
 			const id = apiConfiguration.apiModelId ?? defaultModelId
 			const info = featherlessModels[id as keyof typeof featherlessModels]
@@ -531,7 +531,7 @@ function getSelectedModel({
 			const info = routerModels["vercel-ai-gateway"]?.[id]
 			return { id, info }
 		}
-		//kilocode_change start
+		//meowcode_change start
 		case "nano-gpt": {
 			const id = apiConfiguration.nanoGptModelId ?? "chatgpt-4o-latest"
 			const info = routerModels["nano-gpt"]?.[id]
@@ -558,12 +558,12 @@ function getSelectedModel({
 			}
 			return { id, info }
 		}
-		// kilocode_change end
+		// meowcode_change end
 		// case "anthropic":
 		// case "human-relay":
 		// case "fake-ai":
 		default: {
-			provider satisfies "anthropic" | "fake-ai" | "human-relay" | "kilocode"
+			provider satisfies "anthropic" | "fake-ai" | "human-relay" | "meowcode"
 			const id = apiConfiguration.apiModelId ?? defaultModelId
 			const baseInfo = anthropicModels[id as keyof typeof anthropicModels]
 

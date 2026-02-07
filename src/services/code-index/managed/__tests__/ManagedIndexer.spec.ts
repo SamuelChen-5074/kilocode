@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// meowcode_change - new file
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import * as vscode from "vscode"
 import { ManagedIndexer } from "../ManagedIndexer"
@@ -70,12 +70,12 @@ describe("ManagedIndexer", () => {
 		// Setup mock ContextProxy
 		mockContextProxy = {
 			getSecret: vi.fn((key: string) => {
-				if (key === "kilocodeToken") return "test-token"
+				if (key === "meowcodeToken") return "test-token"
 				return null
 			}),
 			getValue: vi.fn((key: string) => {
-				if (key === "kilocodeOrganizationId") return "test-org-id"
-				if (key === "kilocodeTesterWarningsDisabledUntil") return null
+				if (key === "meowcodeOrganizationId") return "test-org-id"
+				if (key === "meowcodeTesterWarningsDisabledUntil") return null
 				return null
 			}),
 			getGlobalState: vi.fn((key: string) => {
@@ -100,7 +100,7 @@ describe("ManagedIndexer", () => {
 			repositoryUrl: "https://github.com/test/repo",
 			repositoryName: "repo",
 		})
-		vi.mocked(kiloConfigFile.getKilocodeConfig).mockResolvedValue({
+		vi.mocked(kiloConfigFile.getmeowcodeConfig).mockResolvedValue({
 			project: { id: "test-project-id" },
 		} as any)
 		vi.mocked(apiClient.getServerManifest).mockResolvedValue({
@@ -154,13 +154,13 @@ describe("ManagedIndexer", () => {
 		it("should fetch config from ContextProxy", async () => {
 			const config = await indexer.fetchConfig()
 
-			expect(mockContextProxy.getSecret).toHaveBeenCalledWith("kilocodeToken")
-			expect(mockContextProxy.getValue).toHaveBeenCalledWith("kilocodeOrganizationId")
-			expect(mockContextProxy.getValue).toHaveBeenCalledWith("kilocodeTesterWarningsDisabledUntil")
+			expect(mockContextProxy.getSecret).toHaveBeenCalledWith("meowcodeToken")
+			expect(mockContextProxy.getValue).toHaveBeenCalledWith("meowcodeOrganizationId")
+			expect(mockContextProxy.getValue).toHaveBeenCalledWith("meowcodeTesterWarningsDisabledUntil")
 			expect(config).toEqual({
-				kilocodeOrganizationId: "test-org-id",
-				kilocodeToken: "test-token",
-				kilocodeTesterWarningsDisabledUntil: null,
+				meowcodeOrganizationId: "test-org-id",
+				meowcodeToken: "test-token",
+				meowcodeTesterWarningsDisabledUntil: null,
 			})
 		})
 
@@ -168,9 +168,9 @@ describe("ManagedIndexer", () => {
 			await indexer.fetchConfig()
 
 			expect(indexer.config).toEqual({
-				kilocodeOrganizationId: "test-org-id",
-				kilocodeToken: "test-token",
-				kilocodeTesterWarningsDisabledUntil: null,
+				meowcodeOrganizationId: "test-org-id",
+				meowcodeToken: "test-token",
+				meowcodeTesterWarningsDisabledUntil: null,
 			})
 		})
 
@@ -181,9 +181,9 @@ describe("ManagedIndexer", () => {
 			const config = await indexer.fetchConfig()
 
 			expect(config).toEqual({
-				kilocodeOrganizationId: null,
-				kilocodeToken: null,
-				kilocodeTesterWarningsDisabledUntil: null,
+				meowcodeOrganizationId: null,
+				meowcodeToken: null,
+				meowcodeTesterWarningsDisabledUntil: null,
 			})
 		})
 	})
@@ -230,7 +230,7 @@ describe("ManagedIndexer", () => {
 		})
 
 		it("should skip folders without project ID", async () => {
-			vi.mocked(kiloConfigFile.getKilocodeConfig).mockResolvedValue(null)
+			vi.mocked(kiloConfigFile.getmeowcodeConfig).mockResolvedValue(null)
 
 			await indexer.start()
 
@@ -278,7 +278,7 @@ describe("ManagedIndexer", () => {
 
 			vi.mocked(vscode.workspace).workspaceFolders = [mockWorkspaceFolder, folder2]
 
-			vi.mocked(kiloConfigFile.getKilocodeConfig).mockImplementation(async (cwd) => {
+			vi.mocked(kiloConfigFile.getmeowcodeConfig).mockImplementation(async (cwd) => {
 				if (cwd === "/test/workspace") {
 					return { project: { id: "project-1" } } as any
 				}
@@ -506,7 +506,7 @@ describe("ManagedIndexer", () => {
 
 				await indexer.onEvent(event)
 
-				expect(kiloConfigFile.getKilocodeConfig).toHaveBeenCalledWith(
+				expect(kiloConfigFile.getmeowcodeConfig).toHaveBeenCalledWith(
 					"/test/workspace",
 					"https://github.com/test/repo",
 				)
@@ -1027,7 +1027,7 @@ describe("ManagedIndexer", () => {
 
 			vi.mocked(vscode.workspace).workspaceFolders = [folder1, folder2]
 
-			vi.mocked(kiloConfigFile.getKilocodeConfig).mockImplementation(async (cwd) => {
+			vi.mocked(kiloConfigFile.getmeowcodeConfig).mockImplementation(async (cwd) => {
 				if (cwd === "/test/workspace") {
 					return { project: { id: "project-1" } } as any
 				}
@@ -1067,7 +1067,7 @@ describe("ManagedIndexer", () => {
 
 			vi.mocked(vscode.workspace).workspaceFolders = [folder1, folder2]
 
-			vi.mocked(kiloConfigFile.getKilocodeConfig).mockImplementation(async (cwd) => {
+			vi.mocked(kiloConfigFile.getmeowcodeConfig).mockImplementation(async (cwd) => {
 				if (cwd === "/test/workspace") {
 					return { project: { id: "project-1" } } as any
 				}

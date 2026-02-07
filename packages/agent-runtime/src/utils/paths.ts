@@ -4,11 +4,11 @@ import * as fs from "fs"
 import { logs } from "./logger.js"
 
 /**
- * Centralized path management for Kilo Code agent runtime
- * All configuration and logs are stored in ~/.kilocode/
+ * Centralized path management for Meow Code agent runtime
+ * All configuration and logs are stored in ~/.meowcode/
  */
-export class KiloCodePaths {
-	private static readonly BASE_DIR_NAME = ".kilocode"
+export class meowcodePaths {
+	private static readonly BASE_DIR_NAME = ".meowcode"
 	private static readonly CLI_SUBDIR = "cli"
 	private static readonly WORKSPACE_MAP_FILE = "workspace-map.json"
 
@@ -20,9 +20,9 @@ export class KiloCodePaths {
 	}
 
 	/**
-	 * Get base .kilocode/cli directory in user home
+	 * Get base .meowcode/cli directory in user home
 	 */
-	static getKiloCodeDir(): string {
+	static getmeowcodeDir(): string {
 		return path.join(this.getHomeDir(), this.BASE_DIR_NAME, this.CLI_SUBDIR)
 	}
 
@@ -30,14 +30,14 @@ export class KiloCodePaths {
 	 * Get unified logs directory (shared across all workspaces)
 	 */
 	static getLogsDir(): string {
-		return path.join(this.getKiloCodeDir(), "logs")
+		return path.join(this.getmeowcodeDir(), "logs")
 	}
 
 	/**
 	 * Get global storage directory (shared across all workspaces)
 	 */
 	static getGlobalStorageDir(): string {
-		return path.join(this.getKiloCodeDir(), "global")
+		return path.join(this.getmeowcodeDir(), "global")
 	}
 
 	/**
@@ -60,7 +60,7 @@ export class KiloCodePaths {
 	 * Get workspaces base directory
 	 */
 	static getWorkspacesDir(): string {
-		return path.join(this.getKiloCodeDir(), "workspaces")
+		return path.join(this.getmeowcodeDir(), "workspaces")
 	}
 
 	/**
@@ -150,7 +150,7 @@ export class KiloCodePaths {
 			const content = fs.readFileSync(mapPath, "utf-8")
 			return JSON.parse(content)
 		} catch (error) {
-			logs.warn(`Failed to load workspace map: ${error}`, "KiloCodePaths")
+			logs.warn(`Failed to load workspace map: ${error}`, "meowcodePaths")
 			return {}
 		}
 	}
@@ -172,7 +172,7 @@ export class KiloCodePaths {
 			const mapPath = this.getWorkspaceMapPath()
 			fs.writeFileSync(mapPath, JSON.stringify(map, null, 2))
 		} catch (error) {
-			logs.warn(`Failed to update workspace map: ${error}`, "KiloCodePaths")
+			logs.warn(`Failed to update workspace map: ${error}`, "meowcodePaths")
 		}
 	}
 
@@ -181,7 +181,7 @@ export class KiloCodePaths {
 	 */
 	static initializeWorkspace(workspacePath: string): void {
 		// Ensure base directories exist
-		this.ensureDirectoryExists(this.getKiloCodeDir())
+		this.ensureDirectoryExists(this.getmeowcodeDir())
 		this.ensureDirectoryExists(this.getLogsDir())
 		this.ensureDirectoryExists(this.getGlobalStorageDir())
 		this.ensureDirectoryExists(this.getWorkspacesDir())

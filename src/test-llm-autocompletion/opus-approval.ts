@@ -14,9 +14,9 @@ export async function askOpusApproval(
 	previouslyApproved: string[],
 	previouslyRejected: string[],
 ): Promise<"APPROVED" | "REJECTED" | "UNCERTAIN"> {
-	const apiKey = process.env.KILOCODE_API_KEY
+	const apiKey = process.env.meowcode_API_KEY
 	if (!apiKey) {
-		throw new Error("KILOCODE_API_KEY is required for Opus auto-approval")
+		throw new Error("meowcode_API_KEY is required for Opus auto-approval")
 	}
 
 	const baseUrl = getKiloBaseUriFromToken(apiKey)
@@ -25,7 +25,7 @@ export async function askOpusApproval(
 		apiKey,
 		defaultHeaders: {
 			...DEFAULT_HEADERS,
-			"X-KILOCODE-TESTER": "SUPPRESS",
+			"X-meowcode-TESTER": "SUPPRESS",
 		},
 	})
 

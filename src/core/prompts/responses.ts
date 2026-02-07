@@ -8,7 +8,7 @@ import { ToolProtocol, isNativeProtocol, TOOL_PROTOCOL } from "@roo-code/types"
 import { Package } from "../../shared/package"
 
 export const formatResponse = {
-	// kilocode_change start
+	// meowcode_change start
 	duplicateFileReadNotice: () =>
 		`[[NOTE] This file read has been removed to save space in the context window. Refer to the latest file read for the most up to date version of this file.]`,
 
@@ -17,7 +17,7 @@ export const formatResponse = {
 
 	condense: () =>
 		`The user has accepted the condensed conversation summary you generated. This summary covers important details of the historical conversation with the user which has been truncated.\n<explicit_instructions type="condense_response">It's crucial that you respond by ONLY asking the user what you should work on next. You should NOT take any initiative or make any assumptions about continuing with work. For example you should NOT suggest file changes or attempt to read any files.\nWhen asking the user what you should work on next, you can reference information in the summary which was just generated. However, you should NOT reference information outside of what's contained in the summary for this response. Keep this response CONCISE.</explicit_instructions>`,
-	// kilocode_change end
+	// meowcode_change end
 	toolDenied: (protocol?: ToolProtocol) => {
 		if (isNativeProtocol(protocol ?? TOOL_PROTOCOL.XML)) {
 			return JSON.stringify({
@@ -66,12 +66,12 @@ export const formatResponse = {
 			return JSON.stringify({
 				status: "error",
 				type: "access_denied",
-				message: "Access blocked by .kilocodeignore",
+				message: "Access blocked by .meowcodeignore",
 				path: path,
-				suggestion: "Try to continue without this file, or ask the user to update the .kilocodeignore file",
+				suggestion: "Try to continue without this file, or ask the user to update the .meowcodeignore file",
 			})
 		}
-		return `Access to ${path} is blocked by the .kilocodeignore file settings. You must try to continue in the task without using this file, or ask the user to update the .kilocodeignore file.`
+		return `Access to ${path} is blocked by the .meowcodeignore file settings. You must try to continue in the task without using this file, or ask the user to update the .meowcodeignore file.`
 	},
 
 	noToolsUsed: (protocol?: ToolProtocol) => {

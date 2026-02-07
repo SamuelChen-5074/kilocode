@@ -155,7 +155,7 @@ export const UI: React.FC<UIAppProps> = ({ options, onExit }) => {
 		if (options.workspace) {
 			setWorkspacePath(options.workspace)
 		}
-		// Load custom commands from ~/.kilocode/commands/ and .kilocode/commands/
+		// Load custom commands from ~/.meowcode/commands/ and .meowcode/commands/
 		void initializeCustomCommands(workspace)
 	}, [options.workspace, setWorkspacePath])
 

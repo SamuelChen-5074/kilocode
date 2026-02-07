@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { authenticateWithDeviceAuth } from "../providers/kilocode/device-auth.js"
+import { authenticateWithDeviceAuth } from "../providers/meowcode/device-auth.js"
 import { poll } from "../utils/polling.js"
 
 // Mock dependencies
 vi.mock("@roo-code/types", () => ({
-	getApiUrl: (path: string) => `https://api.kilocode.com${path}`,
+	getApiUrl: (path: string) => `https://api.meowcode.com${path}`,
 	openRouterDefaultModelId: "anthropic/claude-sonnet-4",
 }))
 
@@ -25,12 +25,12 @@ vi.mock("../../../services/logs.js", () => ({
 	},
 }))
 
-vi.mock("../providers/kilocode/shared.js", () => ({
-	getKilocodeProfile: vi.fn().mockResolvedValue({
+vi.mock("../providers/meowcode/shared.js", () => ({
+	getmeowcodeProfile: vi.fn().mockResolvedValue({
 		user: { email: "test@example.com" },
 		organizations: [],
 	}),
-	getKilocodeDefaultModel: vi.fn().mockResolvedValue("anthropic/claude-sonnet-4"),
+	getmeowcodeDefaultModel: vi.fn().mockResolvedValue("anthropic/claude-sonnet-4"),
 	promptOrganizationSelection: vi.fn().mockResolvedValue(undefined),
 }))
 
@@ -60,7 +60,7 @@ describe("Device Auth Flow", () => {
 		// Mock fetch for initiate
 		const mockInitiateResponse = {
 			code: "ABC-123",
-			verificationUrl: "https://app.kilocode.com/device-auth?code=ABC-123",
+			verificationUrl: "https://app.meowcode.com/device-auth?code=ABC-123",
 			expiresIn: 600,
 		}
 
@@ -96,9 +96,9 @@ describe("Device Auth Flow", () => {
 
 		expect(result.providerConfig).toEqual({
 			id: "default",
-			provider: "kilocode",
-			kilocodeToken: "test-token-123",
-			kilocodeModel: "anthropic/claude-sonnet-4",
+			provider: "meowcode",
+			meowcodeToken: "test-token-123",
+			meowcodeModel: "anthropic/claude-sonnet-4",
 		})
 	})
 
@@ -125,7 +125,7 @@ describe("Device Auth Flow", () => {
 	it("should handle denied authorization", async () => {
 		const mockInitiateResponse = {
 			code: "ABC-123",
-			verificationUrl: "https://app.kilocode.com/device-auth?code=ABC-123",
+			verificationUrl: "https://app.meowcode.com/device-auth?code=ABC-123",
 			expiresIn: 600,
 		}
 
@@ -155,7 +155,7 @@ describe("Device Auth Flow", () => {
 	it("should handle expired authorization code", async () => {
 		const mockInitiateResponse = {
 			code: "ABC-123",
-			verificationUrl: "https://app.kilocode.com/device-auth?code=ABC-123",
+			verificationUrl: "https://app.meowcode.com/device-auth?code=ABC-123",
 			expiresIn: 600,
 		}
 

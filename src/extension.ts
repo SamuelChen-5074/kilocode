@@ -14,7 +14,7 @@ try {
 
 import type { CloudUserInfo, AuthState } from "@roo-code/types"
 import { CloudService, BridgeOrchestrator } from "@roo-code/cloud"
-import { TelemetryService, PostHogTelemetryClient, DebugTelemetryClient } from "@roo-code/telemetry" // kilocode_change: added DebugTelemetryClient
+import { TelemetryService, PostHogTelemetryClient, DebugTelemetryClient } from "@roo-code/telemetry" // meowcode_change: added DebugTelemetryClient
 import { customToolRegistry } from "@roo-code/core"
 
 import "./utils/path" // Necessary to have access to String.prototype.toPosix.
@@ -46,21 +46,21 @@ import {
 	CodeActionProvider,
 } from "./activate"
 import { initializeI18n } from "./i18n"
-import { registerGhostProvider } from "./services/ghost" // kilocode_change
-import { registerMainThreadForwardingLogger } from "./utils/fowardingLogger" // kilocode_change
-import { getKiloCodeWrapperProperties } from "./core/kilocode/wrapper" // kilocode_change
-import { checkAnthropicApiKeyConflict } from "./utils/anthropicApiKeyWarning" // kilocode_change
-import { SettingsSyncService } from "./services/settings-sync/SettingsSyncService" // kilocode_change
-import { ManagedIndexer } from "./services/code-index/managed/ManagedIndexer" // kilocode_change
+import { registerGhostProvider } from "./services/ghost" // meowcode_change
+import { registerMainThreadForwardingLogger } from "./utils/fowardingLogger" // meowcode_change
+import { getmeowcodeWrapperProperties } from "./core/meowcode/wrapper" // meowcode_change
+import { checkAnthropicApiKeyConflict } from "./utils/anthropicApiKeyWarning" // meowcode_change
+import { SettingsSyncService } from "./services/settings-sync/SettingsSyncService" // meowcode_change
+import { ManagedIndexer } from "./services/code-index/managed/ManagedIndexer" // meowcode_change
 import { flushModels, getModels, initializeModelCacheRefresh, refreshModels } from "./api/providers/fetchers/modelCache"
-import { kilo_initializeSessionManager } from "./shared/kilocode/cli-sessions/extension/session-manager-utils" // kilocode_change
-import { fetchKilocodeNotificationsOnStartup } from "./core/kilocode/webview/webviewMessageHandlerUtils" // kilocode_change
+import { kilo_initializeSessionManager } from "./shared/meowcode/cli-sessions/extension/session-manager-utils" // meowcode_change
+import { fetchmeowcodeNotificationsOnStartup } from "./core/meowcode/webview/webviewMessageHandlerUtils" // meowcode_change
 
-// kilocode_change start
-async function findKilocodeTokenFromAnyProfile(provider: ClineProvider): Promise<string | undefined> {
+// meowcode_change start
+async function findmeowcodeTokenFromAnyProfile(provider: ClineProvider): Promise<string | undefined> {
 	const { apiConfiguration } = await provider.getState()
-	if (apiConfiguration.kilocodeToken) {
-		return apiConfiguration.kilocodeToken
+	if (apiConfiguration.meowcodeToken) {
+		return apiConfiguration.meowcodeToken
 	}
 
 	const profiles = await provider.providerSettingsManager.listConfig()
@@ -68,8 +68,8 @@ async function findKilocodeTokenFromAnyProfile(provider: ClineProvider): Promise
 	for (const profile of profiles) {
 		try {
 			const fullProfile = await provider.providerSettingsManager.getProfile({ name: profile.name })
-			if (fullProfile.kilocodeToken) {
-				return fullProfile.kilocodeToken
+			if (fullProfile.meowcodeToken) {
+				return fullProfile.meowcodeToken
 			}
 		} catch {
 			continue
@@ -78,7 +78,7 @@ async function findKilocodeTokenFromAnyProfile(provider: ClineProvider): Promise
 
 	return undefined
 }
-// kilocode_change end
+// meowcode_change end
 
 /**
  * Built using https://github.com/microsoft/vscode-webview-ui-toolkit
@@ -100,7 +100,7 @@ let userInfoHandler: ((data: { userInfo: CloudUserInfo }) => Promise<void>) | un
 // Your extension is activated the very first time the command is executed.
 export async function activate(context: vscode.ExtensionContext) {
 	extensionContext = context
-	outputChannel = vscode.window.createOutputChannel("Kilo-Code")
+	outputChannel = vscode.window.createOutputChannel("meow-code")
 	context.subscriptions.push(outputChannel)
 	outputChannel.appendLine(`${Package.name} extension activated - ${JSON.stringify(Package)}`)
 
@@ -118,14 +118,14 @@ export async function activate(context: vscode.ExtensionContext) {
 	// Initialize telemetry service.
 	const telemetryService = TelemetryService.createInstance()
 
-	// kilocode_change start: use DebugTelemetryClient in development mode, optionally also PostHog if API key is present
+	// meowcode_change start: use DebugTelemetryClient in development mode, optionally also PostHog if API key is present
 	try {
 		if (process.env.NODE_ENV === "development") {
 			telemetryService.register(new DebugTelemetryClient())
 			console.info("[DebugTelemetry] Using DebugTelemetryClient for development")
 
 			// Also register PostHog if API key is present for local testing
-			if (process.env.KILOCODE_POSTHOG_API_KEY) {
+			if (process.env.meowcode_POSTHOG_API_KEY) {
 				telemetryService.register(new PostHogTelemetryClient())
 				console.info("[Telemetry] Also using PostHogTelemetryClient (API key present)")
 			}
@@ -135,12 +135,12 @@ export async function activate(context: vscode.ExtensionContext) {
 	} catch (error) {
 		console.warn("Failed to register TelemetryClient:", error.message)
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	// Create logger for cloud services.
 	const cloudLogger = createDualLogger(createOutputChannelLogger(outputChannel))
 
-	// kilocode_change start: no Roo cloud service
+	// meowcode_change start: no Roo cloud service
 	// Initialize Roo Code Cloud service.
 	// const cloudService = await CloudService.createInstance(context, cloudLogger)
 
@@ -164,7 +164,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
 	// // Add to subscriptions for proper cleanup on deactivate
 	// context.subscriptions.push(cloudService)
-	// kilocode_change end
+	// meowcode_change end
 
 	// Initialize MDM service
 	const mdmService = await MdmService.createInstance(cloudLogger)
@@ -217,10 +217,10 @@ export async function activate(context: vscode.ExtensionContext) {
 	// Initialize the provider *before* the Roo Code Cloud service.
 	const provider = new ClineProvider(context, outputChannel, "sidebar", contextProxy, mdmService)
 
-	// kilocode_change start: Initialize ManagedIndexer
+	// meowcode_change start: Initialize ManagedIndexer
 	const managedIndexer = new ManagedIndexer(contextProxy)
 	context.subscriptions.push(managedIndexer)
-	// kilocode_change end
+	// meowcode_change end
 
 	// Initialize Roo Code Cloud service.
 	const postStateListener = () => ClineProvider.getVisibleInstance()?.postStateToWebview()
@@ -263,7 +263,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		}
 
 		if (data.state === "active-session" || data.state === "logged-out") {
-			// kilocode_change start: disable
+			// meowcode_change start: disable
 			// await handleRooModelsCache()
 			// // Apply stored provider model to API configuration if present
 			// if (data.state === "active-session") {
@@ -289,7 +289,7 @@ export async function activate(context: vscode.ExtensionContext) {
 			// 		)
 			// 	}
 			// }
-			// kilocode_change end
+			// meowcode_change end
 		}
 	}
 
@@ -334,7 +334,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
 	try {
 		if (cloudService.telemetryClient) {
-			// TelemetryService.instance.register(cloudService.telemetryClient) kilocode_change
+			// TelemetryService.instance.register(cloudService.telemetryClient) meowcode_change
 		}
 	} catch (error) {
 		outputChannel.appendLine(
@@ -354,9 +354,9 @@ export async function activate(context: vscode.ExtensionContext) {
 		)
 	}
 
-	// kilocode_change start
+	// meowcode_change start
 	try {
-		const kiloToken = await findKilocodeTokenFromAnyProfile(provider)
+		const kiloToken = await findmeowcodeTokenFromAnyProfile(provider)
 
 		await kilo_initializeSessionManager({
 			context: context,
@@ -370,7 +370,7 @@ export async function activate(context: vscode.ExtensionContext) {
 			`[SessionManager] Failed to initialize SessionManager: ${error instanceof Error ? error.message : String(error)}`,
 		)
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	// Finish initializing the provider.
 	TelemetryService.instance.setProvider(provider)
@@ -381,29 +381,29 @@ export async function activate(context: vscode.ExtensionContext) {
 		}),
 	)
 
-	// kilocode_change start
+	// meowcode_change start
 	if (!context.globalState.get("firstInstallCompleted")) {
-		outputChannel.appendLine("First installation detected, opening Kilo Code sidebar!")
+		outputChannel.appendLine("First installation detected, opening Meow Code sidebar!")
 		try {
-			await vscode.commands.executeCommand("kilo-code.SidebarProvider.focus")
+			await vscode.commands.executeCommand("meow-code.SidebarProvider.focus")
 
-			outputChannel.appendLine("Opening Kilo Code walkthrough")
+			outputChannel.appendLine("Opening Meow Code walkthrough")
 
 			// this can crash, see:
 			// https://discord.com/channels/1349288496988160052/1395865796026040470
 			await vscode.commands.executeCommand(
 				"workbench.action.openWalkthrough",
-				"kilocode.kilo-code#kiloCodeWalkthrough",
+				"meowcode.meow-code#meowcodeWalkthrough",
 				false,
 			)
 
 			// Enable autocomplete by default for new installs, but not for JetBrains IDEs
 			// JetBrains users can manually enable it if they want to test the feature
-			const { kiloCodeWrapperJetbrains } = getKiloCodeWrapperProperties()
+			const { meowcodeWrapperJetbrains } = getmeowcodeWrapperProperties()
 			const currentGhostSettings = contextProxy.getValue("ghostServiceSettings")
 			await contextProxy.setValue("ghostServiceSettings", {
 				...currentGhostSettings,
-				enableAutoTrigger: !kiloCodeWrapperJetbrains,
+				enableAutoTrigger: !meowcodeWrapperJetbrains,
 				enableSmartInlineTaskKeybinding: true,
 			})
 		} catch (error) {
@@ -412,7 +412,7 @@ export async function activate(context: vscode.ExtensionContext) {
 			await context.globalState.update("firstInstallCompleted", true)
 		}
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	// Auto-import configuration if specified in settings
 	try {
@@ -427,17 +427,17 @@ export async function activate(context: vscode.ExtensionContext) {
 		)
 	}
 
-	// kilocode_change start: Fetch Kilo Code notifications on startup
+	// meowcode_change start: Fetch Meow Code notifications on startup
 	try {
-		void fetchKilocodeNotificationsOnStartup(contextProxy, outputChannel.appendLine.bind(outputChannel))
+		void fetchmeowcodeNotificationsOnStartup(contextProxy, outputChannel.appendLine.bind(outputChannel))
 	} catch (error) {
 		outputChannel.appendLine(
 			`[Notifications] Error fetching notifications on startup: ${error instanceof Error ? error.message : String(error)}`,
 		)
 	}
-	// kilocode_change end
+	// meowcode_change end
 
-	// kilocode_change start
+	// meowcode_change start
 	// Check for env var conflicts that might confuse users
 	try {
 		checkAnthropicApiKeyConflict()
@@ -469,7 +469,7 @@ export async function activate(context: vscode.ExtensionContext) {
 			`[SettingsSync] Error during settings sync initialization: ${error instanceof Error ? error.message : String(error)}`,
 		)
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	registerCommands({ context, outputChannel, provider })
 
@@ -508,27 +508,27 @@ export async function activate(context: vscode.ExtensionContext) {
 		}),
 	)
 
-	// kilocode_change start - Kilo Code specific registrations
-	const { kiloCodeWrapped, kiloCodeWrapperCode } = getKiloCodeWrapperProperties()
-	if (kiloCodeWrapped) {
+	// meowcode_change start - Meow Code specific registrations
+	const { meowcodeWrapped, meowcodeWrapperCode } = getmeowcodeWrapperProperties()
+	if (meowcodeWrapped) {
 		// Only foward logs in Jetbrains
 		registerMainThreadForwardingLogger(context)
 	}
 	// Don't register the ghost provider for the CLI
-	if (kiloCodeWrapperCode !== "cli") {
+	if (meowcodeWrapperCode !== "cli") {
 		registerGhostProvider(context, provider)
 	}
-	registerCommitMessageProvider(context, outputChannel) // kilocode_change
-	// kilocode_change end - Kilo Code specific registrations
+	registerCommitMessageProvider(context, outputChannel) // meowcode_change
+	// meowcode_change end - Meow Code specific registrations
 
 	registerCodeActions(context)
 	registerTerminalActions(context)
 
-	// Allows other extensions to activate once Kilo Code is ready.
+	// Allows other extensions to activate once Meow Code is ready.
 	vscode.commands.executeCommand(`${Package.name}.activationCompleted`)
 
 	// Implements the `RooCodeAPI` interface.
-	const socketPath = process.env.KILO_IPC_SOCKET_PATH ?? process.env.ROO_CODE_IPC_SOCKET_PATH // kilocode_change
+	const socketPath = process.env.KILO_IPC_SOCKET_PATH ?? process.env.ROO_CODE_IPC_SOCKET_PATH // meowcode_change
 	const enableLogging = typeof socketPath === "string"
 
 	// Watch the core files and automatically reload the extension host.
@@ -583,14 +583,14 @@ export async function activate(context: vscode.ExtensionContext) {
 		})
 	}
 
-	// kilocode_change start: Initialize ManagedIndexer
+	// meowcode_change start: Initialize ManagedIndexer
 	void managedIndexer.start().catch((error) => {
 		outputChannel.appendLine(
 			`Failed to start ManagedIndexer: ${error instanceof Error ? error.message : String(error)}`,
 		)
 	})
 	await checkAndRunAutoLaunchingTask(context)
-	// kilocode_change end
+	// meowcode_change end
 	// Initialize background model cache refresh
 	initializeModelCacheRefresh()
 

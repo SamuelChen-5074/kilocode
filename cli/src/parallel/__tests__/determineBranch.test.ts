@@ -170,13 +170,13 @@ describe("determineParallelBranch", () => {
 			const result = await determineParallelBranch(input)
 
 			expect(result.worktreeBranch).toBe(generatedBranch)
-			expect(result.worktreePath).toContain(`kilocode-worktree-${generatedBranch}`)
+			expect(result.worktreePath).toContain(`meowcode-worktree-${generatedBranch}`)
 			expect(capturedArgs).toEqual([
 				"worktree",
 				"add",
 				"-b",
 				generatedBranch,
-				expect.stringContaining(`kilocode-worktree-${generatedBranch}`),
+				expect.stringContaining(`meowcode-worktree-${generatedBranch}`),
 			])
 		})
 
@@ -199,11 +199,11 @@ describe("determineParallelBranch", () => {
 			const result = await determineParallelBranch(input)
 
 			expect(result.worktreeBranch).toBe(existingBranch)
-			expect(result.worktreePath).toContain(`kilocode-worktree-${existingBranch}`)
+			expect(result.worktreePath).toContain(`meowcode-worktree-${existingBranch}`)
 			expect(capturedArgs).toEqual([
 				"worktree",
 				"add",
-				expect.stringContaining(`kilocode-worktree-${existingBranch}`),
+				expect.stringContaining(`meowcode-worktree-${existingBranch}`),
 				existingBranch,
 			])
 			expect(capturedArgs).not.toContain("-b") // Should not have -b flag for existing branch
@@ -222,7 +222,7 @@ describe("determineParallelBranch", () => {
 			const result = await determineParallelBranch(input)
 
 			// Worktree path should be in temp directory
-			expect(result.worktreePath).toMatch(/^\/.*\/kilocode-worktree-/)
+			expect(result.worktreePath).toMatch(/^\/.*\/meowcode-worktree-/)
 			expect(result.worktreePath).toContain(generatedBranch)
 		})
 

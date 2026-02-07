@@ -43,19 +43,19 @@ describe("teams command - model validation", () => {
 			args: [],
 			currentProvider: {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeModel: "claude-sonnet-4",
-				kilocodeToken: "test-token",
-				kilocodeOrganizationId: undefined,
+				provider: "meowcode",
+				meowcodeModel: "claude-sonnet-4",
+				meowcodeToken: "test-token",
+				meowcodeOrganizationId: undefined,
 			},
 			config: {} as CLIConfig,
 			addMessage: addMessageMock,
 			updateProvider: updateProviderMock,
 			refreshRouterModels: refreshRouterModelsMock,
 			routerModels: {
-				kilocode: availableModels,
+				meowcode: availableModels,
 			} as Partial<RouterModels> as RouterModels,
-			kilocodeDefaultModel: "claude-sonnet-4",
+			meowcodeDefaultModel: "claude-sonnet-4",
 			profileData: {
 				organizations: [
 					{
@@ -82,7 +82,7 @@ describe("teams command - model validation", () => {
 	it("should handle personal account switch with model validation", async () => {
 		const { teamsCommand } = await import("../teams.js")
 
-		mockContext.currentProvider.kilocodeOrganizationId = "org-1"
+		mockContext.currentProvider.meowcodeOrganizationId = "org-1"
 		mockContext.args = ["select", "personal"]
 
 		await teamsCommand.handler(mockContext)
@@ -91,7 +91,7 @@ describe("teams command - model validation", () => {
 		expect(updateProviderMock).toHaveBeenCalledWith(
 			"test-provider",
 			expect.objectContaining({
-				kilocodeOrganizationId: undefined,
+				meowcodeOrganizationId: undefined,
 			}),
 		)
 

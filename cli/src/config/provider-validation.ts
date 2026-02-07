@@ -62,8 +62,8 @@ export function getRequiredEnvVars(providerType: string): string[] {
 	const required: string[] = []
 
 	switch (providerType) {
-		case "kilocode":
-			required.push("KILOCODE_TOKEN", "KILOCODE_MODEL")
+		case "meowcode":
+			required.push("meowcode_TOKEN", "meowcode_MODEL")
 			break
 		case "anthropic":
 			required.push("KILO_API_KEY", "KILO_API_MODEL_ID")

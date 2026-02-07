@@ -1,6 +1,6 @@
-# Kilo Code CLI - Docker
+# Meow Code CLI - Docker
 
-A containerized version of the Kilo Code CLI with full browser automation support.
+A containerized version of the Meow Code CLI with full browser automation support.
 
 ## Quick Start Examples
 
@@ -65,12 +65,12 @@ docker run --rm -v $(pwd):/workspace kiloai/cli --auto "Run tests and fix any is
 
 ### 4. With Local Configuration
 
-Mount your existing Kilo Code configuration to avoid setup prompts:
+Mount your existing Meow Code configuration to avoid setup prompts:
 
 ```bash
 docker run -it --rm \
   -v $(pwd):/workspace \
-  -v ~/.kilocode:/home/kilocode/.kilocode \
+  -v ~/.meowcode:/home/meowcode/.meowcode \
   kiloai/cli
 ```
 
@@ -91,8 +91,8 @@ For commit operations:
 ```bash
 docker run -it --rm \
   -v $(pwd):/workspace \
-  -v ~/.kilocode:/home/kilocode/.kilocode \
-  -v ~/.gitconfig:/home/kilocode/.gitconfig:ro \
+  -v ~/.meowcode:/home/meowcode/.meowcode \
+  -v ~/.gitconfig:/home/meowcode/.gitconfig:ro \
   kiloai/cli
 ```
 
@@ -101,7 +101,7 @@ docker run -it --rm \
 ```bash
 docker run -it --rm \
   -v $(pwd):/workspace \
-  -e KILOCODE_MODE=code \
+  -e meowcode_MODE=code \
   kiloai/cli
 ```
 
@@ -110,28 +110,28 @@ docker run -it --rm \
 ```bash
 docker run --rm \
   -v $(pwd):/workspace \
-  kiloai/cli /usr/local/bin/kilocode --timeout 300 --auto "Run tests"
+  kiloai/cli /usr/local/bin/meowcode --timeout 300 --auto "Run tests"
 ```
 
 ## Configuration
 
 ### Persistent Configuration
 
-The CLI stores configuration in `~/.kilocode/config.json`. You can:
+The CLI stores configuration in `~/.meowcode/config.json`. You can:
 
 **Option 1: Mount local config** (recommended)
 
 ```bash
--v ~/.kilocode:/home/kilocode/.kilocode
+-v ~/.meowcode:/home/meowcode/.meowcode
 ```
 
 **Option 2: Use Docker volume for isolated config**
 
 ```bash
-docker volume create kilocode-config
+docker volume create meowcode-config
 docker run -it --rm \
   -v $(pwd):/workspace \
-  -v kilocode-config:/home/kilocode/.kilocode \
+  -v meowcode-config:/home/meowcode/.meowcode \
   kiloai/cli
 ```
 
@@ -141,7 +141,7 @@ If you experience text visibility issues (text blending with background), you ca
 
 **Option 1: Set theme explicitly in config**
 
-Edit `~/.kilocode/config.json`:
+Edit `~/.meowcode/config.json`:
 
 ```json
 {

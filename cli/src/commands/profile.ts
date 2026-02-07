@@ -11,22 +11,22 @@ import type { UserOrganization } from "../state/atoms/profile.js"
 async function showProfile(context: CommandContext): Promise<void> {
 	const { currentProvider, addMessage, profileData, balanceData, profileLoading, balanceLoading } = context
 
-	// Check if user is authenticated with Kilocode
-	if (!currentProvider || currentProvider.provider !== "kilocode") {
+	// Check if user is authenticated with meowcode
+	if (!currentProvider || currentProvider.provider !== "meowcode") {
 		addMessage({
 			id: Date.now().toString(),
 			type: "error",
-			content: "Profile command requires Kilocode provider. Please configure Kilocode as your provider.",
+			content: "Profile command requires meowcode provider. Please configure meowcode as your provider.",
 			ts: Date.now(),
 		})
 		return
 	}
 
-	if (!currentProvider.kilocodeToken) {
+	if (!currentProvider.meowcodeToken) {
 		addMessage({
 			id: Date.now().toString(),
 			type: "error",
-			content: "Not authenticated. Please configure your Kilocode token first.",
+			content: "Not authenticated. Please configure your meowcode token first.",
 			ts: Date.now(),
 		})
 		return
@@ -82,7 +82,7 @@ async function showProfile(context: CommandContext): Promise<void> {
 	}
 
 	// Show current organization if set
-	const currentOrgId = currentProvider.kilocodeOrganizationId
+	const currentOrgId = currentProvider.meowcodeOrganizationId
 	if (currentOrgId && profileData?.organizations) {
 		const currentOrg = profileData.organizations.find((org: UserOrganization) => org.id === currentOrgId)
 		if (currentOrg) {
@@ -103,7 +103,7 @@ async function showProfile(context: CommandContext): Promise<void> {
 export const profileCommand: Command = {
 	name: "profile",
 	aliases: ["me", "whoami"],
-	description: "View your Kilocode profile information",
+	description: "View your meowcode profile information",
 	usage: "/profile",
 	examples: ["/profile"],
 	category: "settings",

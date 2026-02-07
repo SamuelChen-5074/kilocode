@@ -1,6 +1,6 @@
 import {
 	HTMLAttributes,
-	useState, // kilocode_change
+	useState, // meowcode_change
 } from "react"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { Trans } from "react-i18next"
@@ -17,24 +17,24 @@ import { Button } from "@/components/ui"
 
 import { SectionHeader } from "./SectionHeader"
 import { Section } from "./Section"
-import { getMemoryPercentage } from "@/kilocode/helpers"
+import { getMemoryPercentage } from "@/meowcode/helpers"
 
 type AboutProps = HTMLAttributes<HTMLDivElement> & {
 	telemetrySetting: TelemetrySetting
 	setTelemetrySetting: (setting: TelemetrySetting) => void
-	isVsCode: boolean // kilocode_change
+	isVsCode: boolean // meowcode_change
 }
 
 export const About = ({
 	telemetrySetting,
 	setTelemetrySetting,
 	className,
-	isVsCode, // kilocode_change
+	isVsCode, // meowcode_change
 	...props
 }: AboutProps) => {
 	const { t } = useAppTranslation()
 
-	const [kiloCodeBloat, setKiloCodeBloat] = useState<number[][]>([])
+	const [meowcodeBloat, setmeowcodeBloat] = useState<number[][]>([])
 
 	return (
 		<div className={cn("flex flex-col gap-2", className)} {...props}>
@@ -64,7 +64,7 @@ export const About = ({
 						<Trans
 							i18nKey="settings:footer.telemetry.description"
 							components={{
-								privacyLink: <VSCodeLink href="https://kilo.ai/privacy" />,
+								privacyLink: <VSCodeLink href="https://meow.ai/privacy" />,
 							}}
 						/>
 					</p>
@@ -74,23 +74,23 @@ export const About = ({
 					<Trans
 						i18nKey="settings:footer.feedback"
 						components={{
-							githubLink: <VSCodeLink href="https://github.com/Kilo-Org/kilocode" />,
-							redditLink: <VSCodeLink href="https://reddit.com/r/kilocode" />,
-							discordLink: <VSCodeLink href="https://kilo.ai/discord" />,
+							githubLink: <VSCodeLink href="https://github.com/Meow-Org/meowcode" />,
+							redditLink: <VSCodeLink href="https://reddit.com/r/meowcode" />,
+							discordLink: <VSCodeLink href="https://meow.ai/discord" />,
 						}}
 					/>
 				</div>
 
-				{/* kilocode_change start */}
+				{/* meowcode_change start */}
 				<div>
 					<Trans
 						i18nKey="settings:footer.support"
 						components={{
-							supportLink: <VSCodeLink href="https://kilo.ai/support" />,
+							supportLink: <VSCodeLink href="https://meow.ai/support" />,
 						}}
 					/>
 				</div>
-				{/* kilocode_change end */}
+				{/* meowcode_change end */}
 
 				<div className="flex flex-wrap items-center gap-2 mt-2">
 					<Button onClick={() => vscode.postMessage({ type: "exportSettings" })} className="w-28">
@@ -111,20 +111,20 @@ export const About = ({
 				</div>
 
 				{
-					// kilocode_change start
+					// meowcode_change start
 					process.env.NODE_ENV === "development" && (
 						<div className="flex flex-wrap items-center gap-2 mt-2">
 							<Button
 								variant="destructive"
 								onClick={() => {
-									setKiloCodeBloat([...kiloCodeBloat, new Array<number>(20_000_000).fill(0)])
+									setmeowcodeBloat([...meowcodeBloat, new Array<number>(20_000_000).fill(0)])
 									console.debug(`Memory percentage: ${getMemoryPercentage()}`)
 								}}>
 								Development: Allocate memory
 							</Button>
 						</div>
 					)
-					// kilocode_change end
+					// meowcode_change end
 				}
 			</Section>
 		</div>

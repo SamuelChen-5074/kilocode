@@ -1,51 +1,51 @@
 import { getApiUrl } from "@roo-code/types"
 import { logs } from "../services/logs.js"
-import type { KilocodeNotification } from "../state/atoms/notifications.js"
+import type { meowcodeNotification } from "../state/atoms/notifications.js"
 import type { ProviderConfig } from "../config/types.js"
 import { generateMessage } from "../ui/utils/messages.js"
 
 /**
- * Response from the Kilocode notifications API
+ * Response from the meowcode notifications API
  */
 interface NotificationsResponse {
-	notifications: KilocodeNotification[]
+	notifications: meowcodeNotification[]
 }
 
 /**
- * Fetch notifications from the Kilocode backend
+ * Fetch notifications from the meowcode backend
  *
- * @param provider - The provider configuration (must be a kilocode provider)
- * @returns Array of notifications, or empty array if fetch fails or provider is not kilocode
+ * @param provider - The provider configuration (must be a meowcode provider)
+ * @returns Array of notifications, or empty array if fetch fails or provider is not meowcode
  */
-export async function fetchKilocodeNotifications({
+export async function fetchmeowcodeNotifications({
 	provider,
-	kilocodeToken,
-}: ProviderConfig): Promise<KilocodeNotification[]> {
-	if (provider !== "kilocode") {
-		logs.debug("Provider is not kilocode, skipping notification fetch", "fetchKilocodeNotifications", {
+	meowcodeToken,
+}: ProviderConfig): Promise<meowcodeNotification[]> {
+	if (provider !== "meowcode") {
+		logs.debug("Provider is not meowcode, skipping notification fetch", "fetchmeowcodeNotifications", {
 			provider,
 		})
 		return []
 	}
 
-	if (!kilocodeToken || typeof kilocodeToken !== "string") {
-		logs.debug("No kilocode token found, skipping notification fetch", "fetchKilocodeNotifications")
+	if (!meowcodeToken || typeof meowcodeToken !== "string") {
+		logs.debug("No meowcode token found, skipping notification fetch", "fetchmeowcodeNotifications")
 		return []
 	}
 
 	const url = getApiUrl("/api/users/notifications")
 
-	logs.debug("Fetching Kilocode notifications", "NotificationsUtil", { url })
+	logs.debug("Fetching meowcode notifications", "NotificationsUtil", { url })
 
 	const response = await fetch(url, {
 		headers: {
-			Authorization: `Bearer ${kilocodeToken}`,
+			Authorization: `Bearer ${meowcodeToken}`,
 			"Content-Type": "application/json",
 		},
 	})
 
 	if (!response.ok) {
-		logs.error("Failed to fetch Kilocode notifications", "NotificationsUtil", {
+		logs.error("Failed to fetch meowcode notifications", "NotificationsUtil", {
 			status: response.status,
 		})
 		return []
@@ -63,16 +63,16 @@ export async function fetchKilocodeNotifications({
  * @returns true if the provider supports notifications
  */
 export function supportsNotifications(provider: ProviderConfig): boolean {
-	return provider.provider === "kilocode" && !!provider.kilocodeToken
+	return provider.provider === "meowcode" && !!provider.meowcodeToken
 }
 
 /**
- * Generate a CLI message from a Kilocode notification
+ * Generate a CLI message from a meowcode notification
  *
  * @param notification - The notification to convert to a CLI message
  * @returns A CLI message object
  */
-export function generateNotificationMessage(notification: KilocodeNotification) {
+export function generateNotificationMessage(notification: meowcodeNotification) {
 	let content = `## ${notification.title}\n\n${notification.message}`
 
 	if (notification.action) {

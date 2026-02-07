@@ -168,7 +168,7 @@ export class CodeIndexServiceFactory {
 			}
 		}
 
-		// kilocode_change - start
+		// meowcode_change - start
 		// Use LanceDB
 		if (config.vectorStoreProvider === "lancedb") {
 			const { workspacePath } = this
@@ -182,7 +182,7 @@ export class CodeIndexServiceFactory {
 				new LanceDBManager(globalStorageUri),
 			)
 		}
-		// kilocode_change - end
+		// meowcode_change - end
 
 		// Use Qdrant
 		if (!config.qdrantUrl) {
@@ -202,7 +202,7 @@ export class CodeIndexServiceFactory {
 		parser: ICodeParser,
 		ignoreInstance: Ignore,
 	): DirectoryScanner {
-		// kilocode_change start: Get the configurable batch size and max retries from config manager
+		// meowcode_change start: Get the configurable batch size and max retries from config manager
 		const config = this.configManager.getConfig()
 		const batchSize = config.embeddingBatchSize
 		const maxBatchRetries = config.scannerMaxBatchRetries
@@ -215,7 +215,7 @@ export class CodeIndexServiceFactory {
 			batchSize,
 			maxBatchRetries,
 		)
-		// kilocode_change end
+		// meowcode_change end
 	}
 
 	/**
@@ -229,7 +229,7 @@ export class CodeIndexServiceFactory {
 		ignoreInstance: Ignore,
 		rooIgnoreController?: RooIgnoreController,
 	): IFileWatcher {
-		// kilocode_change start: Get the configurable batch size from config manager
+		// meowcode_change start: Get the configurable batch size from config manager
 		const config = this.configManager.getConfig()
 		const batchSize = config.embeddingBatchSize
 		const maxBatchRetries = config.scannerMaxBatchRetries
@@ -245,7 +245,7 @@ export class CodeIndexServiceFactory {
 			batchSize,
 			maxBatchRetries,
 		)
-		// kilocode_change end
+		// meowcode_change end
 	}
 
 	/**

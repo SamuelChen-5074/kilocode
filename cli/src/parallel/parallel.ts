@@ -161,7 +161,7 @@ export async function finishParallelMode(cli: CLI, worktreePath: string, worktre
 			console.log(`  ${yellow}git diff ...${worktreeBranch}${reset}`)
 			console.log(`  ${yellow}git merge ${worktreeBranch}${reset}`)
 			console.log(`\n${bold}💡 Tip:${reset} Resume work with ${yellow}--existing-branch${reset}:`)
-			console.log(`  ${yellow}kilocode --parallel --existing-branch ${worktreeBranch} "<prompt>"${reset}`)
+			console.log(`  ${yellow}meowcode --parallel --existing-branch ${worktreeBranch} "<prompt>"${reset}`)
 			console.log(cyan + "─".repeat(113) + reset + "\n")
 		}
 

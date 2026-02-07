@@ -51,7 +51,7 @@ function getGlobalModesPath(): string {
 			"Code",
 			"User",
 			"globalStorage",
-			"kilocode.kilo-code",
+			"meowcode.meow-code",
 			"settings",
 			"custom_modes.yaml",
 		)
@@ -64,7 +64,7 @@ function getGlobalModesPath(): string {
 			"Code",
 			"User",
 			"globalStorage",
-			"kilocode.kilo-code",
+			"meowcode.meow-code",
 			"settings",
 			"custom_modes.yaml",
 		)
@@ -76,7 +76,7 @@ function getGlobalModesPath(): string {
 			"Code",
 			"User",
 			"globalStorage",
-			"kilocode.kilo-code",
+			"meowcode.meow-code",
 			"settings",
 			"custom_modes.yaml",
 		)
@@ -86,10 +86,10 @@ function getGlobalModesPath(): string {
 /**
  * Get the project custom modes file path
  * @param workspace - Workspace directory path
- * @returns Path to .kilocodemodes
+ * @returns Path to .meowcodemodes
  */
 function getProjectModesPath(workspace: string): string {
-	return join(workspace, ".kilocodemodes")
+	return join(workspace, ".meowcodemodes")
 }
 
 /**

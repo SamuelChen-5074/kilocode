@@ -19,12 +19,12 @@ export interface ExtensionHostOptions {
 
 // Extension module interface
 interface ExtensionModule {
-	activate: (context: unknown) => Promise<KiloCodeAPI> | KiloCodeAPI
+	activate: (context: unknown) => Promise<meowcodeAPI> | meowcodeAPI
 	deactivate?: () => Promise<void> | void
 }
 
-// KiloCode API interface returned by extension activation
-interface KiloCodeAPI {
+// meowcode API interface returned by extension activation
+interface meowcodeAPI {
 	startNewTask?: (task: string, images?: string[]) => Promise<void>
 	sendMessage?: (message: ExtensionMessage) => void
 	cancelTask?: () => Promise<void>
@@ -57,7 +57,7 @@ export class ExtensionHost extends EventEmitter {
 	private isActivated = false
 	private currentState: ExtensionState | null = null
 	private extensionModule: ExtensionModule | null = null
-	private extensionAPI: KiloCodeAPI | null = null
+	private extensionAPI: meowcodeAPI | null = null
 	private vscodeAPI: VSCodeAPIMock | null = null
 	private webviewProviders: Map<string, WebviewProvider> = new Map()
 	private webviewInitialized = false
@@ -343,7 +343,7 @@ export class ExtensionHost extends EventEmitter {
 
 			// Forward message directly to the webview provider instead of emitting event
 			// This prevents duplicate handling (event listener + direct call)
-			const webviewProvider = this.webviewProviders.get("kilo-code.SidebarProvider")
+			const webviewProvider = this.webviewProviders.get("meow-code.SidebarProvider")
 
 			if (webviewProvider && typeof webviewProvider.handleCLIMessage === "function") {
 				await webviewProvider.handleCLIMessage(message)
@@ -777,10 +777,10 @@ export class ExtensionHost extends EventEmitter {
 		const apiConfiguration = this.options.providerSettings
 			? (this.options.providerSettings as ExtensionState["apiConfiguration"])
 			: {
-					apiProvider: "kilocode" as const,
-					kilocodeToken: "",
-					kilocodeModel: "",
-					kilocodeOrganizationId: "",
+					apiProvider: "meowcode" as const,
+					meowcodeToken: "",
+					meowcodeModel: "",
+					meowcodeOrganizationId: "",
 				}
 
 		const customModes = this.options.customModes || []

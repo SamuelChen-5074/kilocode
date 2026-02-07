@@ -15,7 +15,7 @@ export interface ConfigLoadResult {
 	validation: ValidationResult
 }
 
-export const CONFIG_DIR = path.join(homedir(), ".kilocode", "cli")
+export const CONFIG_DIR = path.join(homedir(), ".meowcode", "cli")
 export const CONFIG_FILE = path.join(CONFIG_DIR, "config.json")
 
 // Allow overriding paths for testing
@@ -81,10 +81,10 @@ function deepMerge(target: any, source: any): any {
 }
 
 export function getKiloToken(config: CLIConfig) {
-	const kiloProvider = config.providers.find((p) => p.provider === "kilocode")
+	const kiloProvider = config.providers.find((p) => p.provider === "meowcode")
 
-	if (kiloProvider && "kilocodeToken" in kiloProvider) {
-		return kiloProvider.kilocodeToken
+	if (kiloProvider && "meowcodeToken" in kiloProvider) {
+		return kiloProvider.meowcodeToken
 	}
 
 	return null

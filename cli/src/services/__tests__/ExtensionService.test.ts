@@ -29,10 +29,10 @@ describe("ExtensionService", () => {
 							apiConfigs: {
 								default: {
 									id: "test-id",
-									apiProvider: "kilocode",
-									kilocodeToken: "test-token",
-									kilocodeModel: "test-model",
-									kilocodeOrganizationId: "",
+									apiProvider: "meowcode",
+									meowcodeToken: "test-token",
+									meowcodeModel: "test-model",
+									meowcodeOrganizationId: "",
 								},
 							},
 							modeApiConfigs: {},
@@ -105,7 +105,7 @@ describe("ExtensionService", () => {
 					const mockProvider = {
 						handleCLIMessage: vi.fn(async () => {}),
 					}
-					globalWithHost.__extensionHost.registerWebviewProvider("kilo-code.SidebarProvider", mockProvider)
+					globalWithHost.__extensionHost.registerWebviewProvider("meow-code.SidebarProvider", mockProvider)
 				}
 
 				// Return a mock API
@@ -113,10 +113,10 @@ describe("ExtensionService", () => {
 					getState: vi.fn(() => ({
 						version: "1.0.0",
 						apiConfiguration: {
-							apiProvider: "kilocode",
-							kilocodeToken: "test-token",
-							kilocodeModel: "test-model",
-							kilocodeOrganizationId: "",
+							apiProvider: "meowcode",
+							meowcodeToken: "test-token",
+							meowcodeModel: "test-model",
+							meowcodeOrganizationId: "",
 						},
 						chatMessages: [],
 						mode: "code",

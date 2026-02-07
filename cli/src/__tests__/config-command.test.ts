@@ -27,7 +27,7 @@ vi.mock("fs/promises", async () => {
 })
 
 // Mock environment variables to avoid ephemeral mode
-vi.stubEnv("KILOCODE_EPHEMERAL", "false")
+vi.stubEnv("meowcode_EPHEMERAL", "false")
 
 describe("Config Command", () => {
 	let testDir: string
@@ -36,7 +36,7 @@ describe("Config Command", () => {
 
 	beforeEach(() => {
 		// Create a temporary directory for testing
-		testDir = join(tmpdir(), `kilocode-test-${Date.now()}`)
+		testDir = join(tmpdir(), `meowcode-test-${Date.now()}`)
 		testConfigFile = join(testDir, "config.json")
 		mkdirSync(testDir, { recursive: true })
 		setConfigPaths(testDir, testConfigFile)
@@ -47,9 +47,9 @@ describe("Config Command", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "valid-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4.5",
+					provider: "meowcode",
+					meowcodeToken: "valid-token-1234567890",
+					meowcodeModel: "anthropic/claude-sonnet-4.5",
 				},
 			],
 		}
@@ -89,7 +89,7 @@ describe("Config Command", () => {
 		expect(config.provider).toBe("default")
 		expect(config.providers).toHaveLength(1)
 		expect(config.providers[0].id).toBe("default")
-		expect(config.providers[0].provider).toBe("kilocode")
+		expect(config.providers[0].provider).toBe("meowcode")
 	})
 
 	it("should return correct config path", async () => {

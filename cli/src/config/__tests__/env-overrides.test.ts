@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest"
-import { applyEnvOverrides, PROVIDER_ENV_VAR, KILOCODE_PREFIX, KILO_PREFIX } from "../env-config.js"
+import { applyEnvOverrides, PROVIDER_ENV_VAR, meowcode_PREFIX, KILO_PREFIX } from "../env-config.js"
 import type { CLIConfig } from "../types.js"
 
 describe("env-overrides", () => {
@@ -10,9 +10,9 @@ describe("env-overrides", () => {
 		// Reset environment variables before each test
 		process.env = { ...originalEnv }
 
-		// Clear any KILOCODE_* or KILO_* environment variables to ensure clean test state
+		// Clear any meowcode_* or KILO_* environment variables to ensure clean test state
 		for (const key of Object.keys(process.env)) {
-			if (key.startsWith(KILOCODE_PREFIX) || key.startsWith(KILO_PREFIX)) {
+			if (key.startsWith(meowcode_PREFIX) || key.startsWith(KILO_PREFIX)) {
 				delete process.env[key]
 			}
 		}
@@ -26,10 +26,10 @@ describe("env-overrides", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "test-token",
-					kilocodeModel: "anthropic/claude-sonnet-4.5",
-					kilocodeOrganizationId: "original-org-id",
+					provider: "meowcode",
+					meowcodeToken: "test-token",
+					meowcodeModel: "anthropic/claude-sonnet-4.5",
+					meowcodeOrganizationId: "original-org-id",
 				},
 				{
 					id: "anthropic-provider",
@@ -77,41 +77,41 @@ describe("env-overrides", () => {
 		})
 	})
 
-	describe("KILOCODE_* overrides for kilocode provider", () => {
-		it("should transform KILOCODE_MODEL to kilocodeModel", () => {
-			process.env[`${KILOCODE_PREFIX}MODEL`] = "anthropic/claude-opus-4.0"
+	describe("meowcode_* overrides for meowcode provider", () => {
+		it("should transform meowcode_MODEL to meowcodeModel", () => {
+			process.env[`${meowcode_PREFIX}MODEL`] = "anthropic/claude-opus-4.0"
 
 			const result = applyEnvOverrides(testConfig)
 
 			const provider = result.providers.find((p) => p.id === "default")
-			expect(provider?.kilocodeModel).toBe("anthropic/claude-opus-4.0")
+			expect(provider?.meowcodeModel).toBe("anthropic/claude-opus-4.0")
 		})
 
-		it("should transform KILOCODE_ORGANIZATION_ID to kilocodeOrganizationId", () => {
-			process.env[`${KILOCODE_PREFIX}ORGANIZATION_ID`] = "new-org-id"
+		it("should transform meowcode_ORGANIZATION_ID to meowcodeOrganizationId", () => {
+			process.env[`${meowcode_PREFIX}ORGANIZATION_ID`] = "new-org-id"
 
 			const result = applyEnvOverrides(testConfig)
 
 			const provider = result.providers.find((p) => p.id === "default")
-			expect(provider?.kilocodeOrganizationId).toBe("new-org-id")
+			expect(provider?.meowcodeOrganizationId).toBe("new-org-id")
 		})
 
-		it("should handle multiple KILOCODE_* overrides", () => {
-			process.env[`${KILOCODE_PREFIX}MODEL`] = "anthropic/claude-opus-4.0"
-			process.env[`${KILOCODE_PREFIX}ORGANIZATION_ID`] = "new-org-id"
-			process.env[`${KILOCODE_PREFIX}TOKEN`] = "new-token"
+		it("should handle multiple meowcode_* overrides", () => {
+			process.env[`${meowcode_PREFIX}MODEL`] = "anthropic/claude-opus-4.0"
+			process.env[`${meowcode_PREFIX}ORGANIZATION_ID`] = "new-org-id"
+			process.env[`${meowcode_PREFIX}TOKEN`] = "new-token"
 
 			const result = applyEnvOverrides(testConfig)
 
 			const provider = result.providers.find((p) => p.id === "default")
-			expect(provider?.kilocodeModel).toBe("anthropic/claude-opus-4.0")
-			expect(provider?.kilocodeOrganizationId).toBe("new-org-id")
-			expect(provider?.kilocodeToken).toBe("new-token")
+			expect(provider?.meowcodeModel).toBe("anthropic/claude-opus-4.0")
+			expect(provider?.meowcodeOrganizationId).toBe("new-org-id")
+			expect(provider?.meowcodeToken).toBe("new-token")
 		})
 	})
 
-	describe("KILO_* overrides for non-kilocode providers", () => {
-		it("should transform KILO_API_KEY to apiKey for non-kilocode provider", () => {
+	describe("KILO_* overrides for non-meowcode providers", () => {
+		it("should transform KILO_API_KEY to apiKey for non-meowcode provider", () => {
 			process.env[PROVIDER_ENV_VAR] = "anthropic-provider"
 			process.env[`${KILO_PREFIX}API_KEY`] = "new-key"
 
@@ -142,8 +142,8 @@ describe("env-overrides", () => {
 			expect(provider?.baseUrl).toBe("https://api.example.com")
 		})
 
-		it("should not apply KILO_* overrides to kilocode provider", () => {
-			process.env[PROVIDER_ENV_VAR] = "kilocode"
+		it("should not apply KILO_* overrides to meowcode provider", () => {
+			process.env[PROVIDER_ENV_VAR] = "meowcode"
 			process.env[`${KILO_PREFIX}API_KEY`] = "should-not-apply"
 
 			const result = applyEnvOverrides(testConfig)
@@ -152,19 +152,19 @@ describe("env-overrides", () => {
 			expect(provider?.apiKey).toBeUndefined()
 		})
 
-		it("should not apply KILOCODE_* overrides to non-kilocode provider", () => {
+		it("should not apply meowcode_* overrides to non-meowcode provider", () => {
 			process.env[PROVIDER_ENV_VAR] = "anthropic-provider"
-			process.env[`${KILOCODE_PREFIX}MODEL`] = "should-not-apply"
+			process.env[`${meowcode_PREFIX}MODEL`] = "should-not-apply"
 
 			const result = applyEnvOverrides(testConfig)
 
 			const provider = result.providers.find((p) => p.id === "anthropic-provider")
-			expect(provider?.kilocodeModel).toBeUndefined()
+			expect(provider?.meowcodeModel).toBeUndefined()
 		})
 	})
 
 	describe("Combined overrides", () => {
-		it("should apply both provider and field overrides together for non-kilocode provider", () => {
+		it("should apply both provider and field overrides together for non-meowcode provider", () => {
 			process.env[PROVIDER_ENV_VAR] = "anthropic-provider"
 			process.env[`${KILO_PREFIX}API_MODEL_ID`] = "claude-3-opus-20240229"
 			process.env[`${KILO_PREFIX}API_KEY`] = "new-key"
@@ -177,17 +177,17 @@ describe("env-overrides", () => {
 			expect(provider?.apiKey).toBe("new-key")
 		})
 
-		it("should apply both provider and field overrides together for kilocode provider", () => {
+		it("should apply both provider and field overrides together for meowcode provider", () => {
 			process.env[PROVIDER_ENV_VAR] = "default"
-			process.env[`${KILOCODE_PREFIX}MODEL`] = "anthropic/claude-opus-4.0"
-			process.env[`${KILOCODE_PREFIX}ORGANIZATION_ID`] = "new-org-id"
+			process.env[`${meowcode_PREFIX}MODEL`] = "anthropic/claude-opus-4.0"
+			process.env[`${meowcode_PREFIX}ORGANIZATION_ID`] = "new-org-id"
 
 			const result = applyEnvOverrides(testConfig)
 
 			expect(result.provider).toBe("default")
 			const provider = result.providers.find((p) => p.id === "default")
-			expect(provider?.kilocodeModel).toBe("anthropic/claude-opus-4.0")
-			expect(provider?.kilocodeOrganizationId).toBe("new-org-id")
+			expect(provider?.meowcodeModel).toBe("anthropic/claude-opus-4.0")
+			expect(provider?.meowcodeOrganizationId).toBe("new-org-id")
 		})
 	})
 
@@ -208,14 +208,14 @@ describe("env-overrides", () => {
 			expect(result).toEqual(testConfig)
 		})
 
-		it("should handle empty string override values for KILOCODE_*", () => {
-			process.env[`${KILOCODE_PREFIX}MODEL`] = ""
+		it("should handle empty string override values for meowcode_*", () => {
+			process.env[`${meowcode_PREFIX}MODEL`] = ""
 
 			const result = applyEnvOverrides(testConfig)
 
 			// Empty strings should not trigger overrides
 			const provider = result.providers.find((p) => p.id === "default")
-			expect(provider?.kilocodeModel).toBe("anthropic/claude-sonnet-4.5")
+			expect(provider?.meowcodeModel).toBe("anthropic/claude-sonnet-4.5")
 		})
 
 		it("should handle empty string override values for KILO_*", () => {
@@ -229,8 +229,8 @@ describe("env-overrides", () => {
 			expect(provider?.apiKey).toBe("test-key")
 		})
 
-		it("should ignore KILOCODE_ with no field name", () => {
-			process.env[KILOCODE_PREFIX.slice(0, -1)] = "value"
+		it("should ignore meowcode_ with no field name", () => {
+			process.env[meowcode_PREFIX.slice(0, -1)] = "value"
 
 			const result = applyEnvOverrides(testConfig)
 

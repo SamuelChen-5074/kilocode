@@ -116,9 +116,9 @@ describe("env-utils", () => {
 			expect(snakeToCamelCase("model")).toBe("model")
 		})
 
-		it("should handle KILOCODE_ prefix", () => {
-			expect(snakeToCamelCase("KILOCODE_MODEL")).toBe("kilocodeModel")
-			expect(snakeToCamelCase("KILOCODE_ORGANIZATION_ID")).toBe("kilocodeOrganizationId")
+		it("should handle meowcode_ prefix", () => {
+			expect(snakeToCamelCase("meowcode_MODEL")).toBe("meowcodeModel")
+			expect(snakeToCamelCase("meowcode_ORGANIZATION_ID")).toBe("meowcodeOrganizationId")
 		})
 	})
 })

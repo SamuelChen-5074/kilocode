@@ -165,7 +165,7 @@ export function useCommandInput(): UseCommandInputReturn {
 	const routerModels = useAtomValue(routerModelsAtom)
 	const currentProvider = useAtomValue(providerAtom)
 	const extensionState = useAtomValue(extensionStateAtom)
-	const kilocodeDefaultModel = (extensionState?.kilocodeDefaultModel as string | undefined) || ""
+	const meowcodeDefaultModel = (extensionState?.meowcodeDefaultModel as string | undefined) || ""
 	const profileData = useAtomValue(profileDataAtom)
 	const profileLoading = useAtomValue(profileLoadingAtom)
 	const taskHistoryData = useAtomValue(taskHistoryDataAtom)
@@ -280,7 +280,7 @@ export function useCommandInput(): UseCommandInputReturn {
 				config,
 				routerModels,
 				currentProvider: currentProvider || null,
-				kilocodeDefaultModel,
+				meowcodeDefaultModel,
 				profileData,
 				profileLoading,
 				taskHistoryData,
@@ -326,7 +326,7 @@ export function useCommandInput(): UseCommandInputReturn {
 		config,
 		routerModels,
 		currentProvider,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 		profileData,
 		profileLoading,
 		taskHistoryData,

@@ -1,5 +1,5 @@
 import React, { memo, useState, useEffect } from "react"
-import BottomControls from "../kilocode/BottomControls" // kilocode_change
+import BottomControls from "../meowcode/BottomControls" // meowcode_change
 import { ArrowLeft, Filter, ListChecks, Check, X, Trash2 } from "lucide-react"
 import { DeleteTaskDialog } from "./DeleteTaskDialog"
 import { BatchDeleteTaskDialog } from "./BatchDeleteTaskDialog"
@@ -7,15 +7,7 @@ import { Virtuoso } from "react-virtuoso"
 
 import { VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 
-import {
-	Button,
-	Checkbox,
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui"
+import { Button, Checkbox, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 
 import { Tab, TabContent, TabHeader } from "../common/Tab"
@@ -30,7 +22,7 @@ type SortOption = "newest" | "oldest" | "mostExpensive" | "mostTokens" | "mostRe
 
 const HistoryView = ({ onDone }: HistoryViewProps) => {
 	const {
-		data, // kilocode_change
+		data, // meowcode_change
 		searchQuery,
 		setSearchQuery,
 		sortOption,
@@ -38,18 +30,18 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 		setLastNonRelevantSort,
 		showAllWorkspaces,
 		setShowAllWorkspaces,
-		// kilocode_change start
+		// meowcode_change start
 		showFavoritesOnly,
 		setShowFavoritesOnly,
 		setRequestedPageIndex,
-		// kilocode_change end
+		// meowcode_change end
 	} = useTaskSearch()
-	// kilocode_change start
+	// meowcode_change start
 	const tasks = data?.historyItems ?? []
 	const pageIndex = data?.pageIndex ?? 0
 	const pageCount = data?.pageCount ?? 1
 	const totalItems = data?.totalItems ?? 0
-	// kilocode_change end
+	// meowcode_change end
 	const { t } = useAppTranslation()
 
 	const [deleteTaskId, setDeleteTaskId] = useState<string | null>(null)
@@ -158,7 +150,9 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 							className="shrink-0">
 							<Filter className="w-4 h-4 mr-1" />
 							{t("history:filters")}
-							<span className={`ml-1 text-xs transition-transform ${showFilters ? "rotate-180" : ""}`}>▼</span>
+							<span className={`ml-1 text-xs transition-transform ${showFilters ? "rotate-180" : ""}`}>
+								▼
+							</span>
 						</Button>
 					)}
 
@@ -265,7 +259,9 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 										: "bg-vscode-editor-background text-vscode-foreground hover:bg-vscode-list-hoverBackground border border-vscode-panel-border"
 								}`}
 								data-testid="favorites-toggle">
-								<span className={`codicon ${showFavoritesOnly ? "codicon-star-full" : "codicon-star"}`} />
+								<span
+									className={`codicon ${showFavoritesOnly ? "codicon-star-full" : "codicon-star"}`}
+								/>
 								{t("history:favoritesOnly")}
 							</button>
 						</div>
@@ -278,12 +274,16 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 						<div className="flex items-center gap-3">
 							<Checkbox
 								checked={isAllSelected}
-								data-state={isPartiallySelected ? "indeterminate" : isAllSelected ? "checked" : "unchecked"}
+								data-state={
+									isPartiallySelected ? "indeterminate" : isAllSelected ? "checked" : "unchecked"
+								}
 								onCheckedChange={(checked) => toggleSelectAll(checked === true)}
 								variant="description"
 								id="select-all-checkbox"
 							/>
-							<label htmlFor="select-all-checkbox" className="text-vscode-foreground cursor-pointer font-medium">
+							<label
+								htmlFor="select-all-checkbox"
+								className="text-vscode-foreground cursor-pointer font-medium">
 								{isAllSelected ? t("history:deselectAll") : t("history:selectAll")}
 							</label>
 						</div>
@@ -327,7 +327,7 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 				/>
 			</TabContent>
 
-			{/* kilocode_change: more nesting so we can add more rows, removed fixed class */}
+			{/* meowcode_change: more nesting so we can add more rows, removed fixed class */}
 			<div className="bg-vscode-editor-background">
 				{/* Fixed action bar at bottom - only shown in selection mode with selected items */}
 				{isSelectionMode && selectedTaskIds.length > 0 && (
@@ -350,9 +350,9 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 					</div>
 				)}
 				{
-					// kilocode_change start
+					// meowcode_change start
 					<div className="border-t border-b border-vscode-panel-border p-2 flex justify-between items-center">
-						{t("kilocode:pagination.page", {
+						{t("meowcode:pagination.page", {
 							page: pageIndex + 1,
 							count: pageCount,
 						})}
@@ -364,7 +364,7 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 										setRequestedPageIndex(pageIndex - 1)
 									}
 								}}>
-								{t("kilocode:pagination.previous")}
+								{t("meowcode:pagination.previous")}
 							</Button>
 							<Button
 								disabled={pageIndex >= pageCount - 1}
@@ -373,11 +373,11 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 										setRequestedPageIndex(pageIndex + 1)
 									}
 								}}>
-								{t("kilocode:pagination.next")}
+								{t("meowcode:pagination.next")}
 							</Button>
 						</div>
 					</div>
-					// kilocode_change end
+					// meowcode_change end
 				}
 			</div>
 
@@ -401,11 +401,11 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 				/>
 			)}
 			{
-				// kilocode_change start
+				// meowcode_change start
 				<div className="fixed bottom-0 right-0">
 					<BottomControls />
 				</div>
-				// kilocode_change end
+				// meowcode_change end
 			}
 		</Tab>
 	)

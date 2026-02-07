@@ -19,10 +19,10 @@ describe("/profile command", () => {
 			addMessage: addMessageMock,
 			currentProvider: {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			},
-			kilocodeDefaultModel: "test-model",
+			meowcodeDefaultModel: "test-model",
 		})
 	})
 
@@ -36,7 +36,7 @@ describe("/profile command", () => {
 		})
 
 		it("should have correct description", () => {
-			expect(profileCommand.description).toBe("View your Kilocode profile information")
+			expect(profileCommand.description).toBe("View your meowcode profile information")
 		})
 
 		it("should have correct category", () => {
@@ -57,7 +57,7 @@ describe("/profile command", () => {
 	})
 
 	describe("Authentication check", () => {
-		it("should show error when not using Kilocode provider", async () => {
+		it("should show error when not using meowcode provider", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
 				provider: "anthropic",
@@ -68,13 +68,13 @@ describe("/profile command", () => {
 			expect(addMessageMock).toHaveBeenCalledTimes(1)
 			const message = addMessageMock.mock.calls[0][0]
 			expect(message.type).toBe("error")
-			expect(message.content).toContain("Profile command requires Kilocode provider")
+			expect(message.content).toContain("Profile command requires meowcode provider")
 		})
 
 		it("should show error when not authenticated", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
+				provider: "meowcode",
 			}
 
 			await profileCommand.handler(mockContext)
@@ -90,8 +90,8 @@ describe("/profile command", () => {
 		it("should show loading message when profile is loading", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileLoading = true
 
@@ -108,8 +108,8 @@ describe("/profile command", () => {
 		it("should display profile information when loaded", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				user: {
@@ -142,8 +142,8 @@ describe("/profile command", () => {
 		it("should show Personal when no organization is set", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				user: {
@@ -174,9 +174,9 @@ describe("/profile command", () => {
 		it("should show organization name when set", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
-				kilocodeOrganizationId: "org-123",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
+				meowcodeOrganizationId: "org-123",
 			}
 			mockContext.profileData = {
 				user: {
@@ -215,8 +215,8 @@ describe("/profile command", () => {
 		it("should handle missing user data", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				organizations: [],

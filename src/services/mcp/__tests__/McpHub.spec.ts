@@ -50,7 +50,7 @@ vi.mock("../../../utils/safeWriteJson", () => ({
 }))
 
 // Mock NotificationService
-vi.mock("../kilocode/NotificationService", () => ({
+vi.mock("../meowcode/NotificationService", () => ({
 	NotificationService: vi.fn().mockImplementation(() => ({
 		connect: vi.fn(),
 	})),
@@ -219,7 +219,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}
 
 			Client.mockImplementation(() => mockClient)
@@ -388,7 +388,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}
 
 			Client.mockImplementation(() => mockClient)
@@ -462,7 +462,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}
 
 			Client.mockImplementation(() => mockClient)
@@ -673,7 +673,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}
 
 			Client.mockImplementation(() => mockClient)
@@ -746,7 +746,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}
 
 			Client.mockImplementation(() => mockClient)
@@ -1638,7 +1638,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}
 
 			Client.mockImplementation(() => mockClient)
@@ -1759,7 +1759,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}))
 
 			// Mock provider with mcpEnabled: true
@@ -1947,7 +1947,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}))
 
 			// Create a new McpHub instance
@@ -2010,7 +2010,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}))
 
 			// Create a new McpHub instance
@@ -2073,7 +2073,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}))
 
 			// Create a new McpHub instance
@@ -2143,7 +2143,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}))
 
 			// Create a new McpHub instance
@@ -2217,7 +2217,7 @@ describe("McpHub", () => {
 				close: vi.fn().mockResolvedValue(undefined),
 				getInstructions: vi.fn().mockReturnValue("test instructions"),
 				request: vi.fn().mockResolvedValue({ tools: [], resources: [], resourceTemplates: [] }),
-				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // kilocode_change
+				getServerCapabilities: vi.fn().mockResolvedValue({ tools: {} }), // meowcode_change
 			}))
 
 			// Create a new McpHub instance

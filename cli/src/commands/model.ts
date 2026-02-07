@@ -45,7 +45,7 @@ async function ensureRouterModels(context: CommandContext): Promise<boolean> {
 	// Check if provider needs router models
 	const routerName = currentProvider.provider
 	const needsRouterModels = [
-		"kilocode",
+		"meowcode",
 		"openrouter",
 		"ollama",
 		"lmstudio",
@@ -184,7 +184,7 @@ function paginateModels(
 function getFilteredModelsWithPageCount(params: {
 	currentProvider: ProviderConfig
 	routerModels: RouterModels | null
-	kilocodeDefaultModel: string
+	meowcodeDefaultModel: string
 	filters: {
 		search?: string | undefined
 		capabilities: ("images" | "cache" | "reasoning" | "free")[]
@@ -195,12 +195,12 @@ function getFilteredModelsWithPageCount(params: {
 	pageCount: number
 	totalCount: number
 } {
-	const { currentProvider, routerModels, kilocodeDefaultModel, filters } = params
+	const { currentProvider, routerModels, meowcodeDefaultModel, filters } = params
 
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 	})
 
 	// Apply search filter
@@ -227,7 +227,7 @@ function getFilteredModelsWithPageCount(params: {
  * Show current model information
  */
 async function showCurrentModel(context: CommandContext): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, addMessage } = context
+	const { currentProvider, routerModels, meowcodeDefaultModel, addMessage } = context
 
 	if (!currentProvider) {
 		addMessage({
@@ -245,13 +245,13 @@ async function showCurrentModel(context: CommandContext): Promise<void> {
 	const currentModelId = getCurrentModelId({
 		providerConfig: currentProvider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 	})
 
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 	})
 
 	const modelInfo = models[currentModelId]
@@ -302,7 +302,7 @@ async function showCurrentModel(context: CommandContext): Promise<void> {
  * Show detailed model information
  */
 async function showModelInfo(context: CommandContext, modelId: string): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, addMessage } = context
+	const { currentProvider, routerModels, meowcodeDefaultModel, addMessage } = context
 
 	if (!currentProvider) {
 		addMessage({
@@ -323,7 +323,7 @@ async function showModelInfo(context: CommandContext, modelId: string): Promise<
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 	})
 
 	const model = models[modelId]
@@ -401,7 +401,7 @@ async function showModelInfo(context: CommandContext, modelId: string): Promise<
  * Select a different model
  */
 async function selectModel(context: CommandContext, modelId: string): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, updateProviderModel, addMessage } = context
+	const { currentProvider, routerModels, meowcodeDefaultModel, updateProviderModel, addMessage } = context
 
 	if (!currentProvider) {
 		addMessage({
@@ -422,7 +422,7 @@ async function selectModel(context: CommandContext, modelId: string): Promise<vo
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 	})
 
 	const model = models[modelId]
@@ -473,7 +473,7 @@ async function listModels(
 	pageIndexOverride?: number,
 	filtersOverride?: { sort?: string; capabilities?: string[]; search?: string | undefined },
 ): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, addMessage, modelListPageIndex, modelListFilters } =
+	const { currentProvider, routerModels, meowcodeDefaultModel, addMessage, modelListPageIndex, modelListFilters } =
 		context
 
 	// Use overrides if provided, otherwise use context values
@@ -499,13 +499,13 @@ async function listModels(
 	const currentModelId = getCurrentModelId({
 		providerConfig: currentProvider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 	})
 
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 	})
 
 	// Apply search filter from stored filters
@@ -626,7 +626,7 @@ async function listModels(
  * Change to a specific page
  */
 async function listModelsPage(context: CommandContext, pageNum: string): Promise<void> {
-	const { currentProvider, routerModels, kilocodeDefaultModel, addMessage, changeModelListPage, modelListFilters } =
+	const { currentProvider, routerModels, meowcodeDefaultModel, addMessage, changeModelListPage, modelListFilters } =
 		context
 
 	if (!currentProvider) {
@@ -655,7 +655,7 @@ async function listModelsPage(context: CommandContext, pageNum: string): Promise
 	const { pageCount } = getFilteredModelsWithPageCount({
 		currentProvider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 		filters: modelListFilters,
 	})
 
@@ -680,7 +680,7 @@ async function listModelsNext(context: CommandContext): Promise<void> {
 	const {
 		currentProvider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 		addMessage,
 		changeModelListPage,
 		modelListPageIndex,
@@ -701,7 +701,7 @@ async function listModelsNext(context: CommandContext): Promise<void> {
 	const { pageCount } = getFilteredModelsWithPageCount({
 		currentProvider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 		filters: modelListFilters,
 	})
 
@@ -861,7 +861,7 @@ async function modelAutocompleteProvider(context: ArgumentProviderContext) {
 		return []
 	}
 
-	const { currentProvider, routerModels, kilocodeDefaultModel } = context.commandContext
+	const { currentProvider, routerModels, meowcodeDefaultModel } = context.commandContext
 
 	if (!currentProvider) {
 		return []
@@ -870,7 +870,7 @@ async function modelAutocompleteProvider(context: ArgumentProviderContext) {
 	const { models } = getModelsByProvider({
 		provider: currentProvider.provider,
 		routerModels: routerModels,
-		kilocodeDefaultModel: kilocodeDefaultModel || "",
+		meowcodeDefaultModel: meowcodeDefaultModel || "",
 	})
 
 	const sortedModelIds = sortModelsByPreference(models)

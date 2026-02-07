@@ -6,11 +6,11 @@
  * that need to offer model selection.
  *
  * Usage:
- *   kilocode models [--provider <id>] [--json]
+ *   meowcode models [--provider <id>] [--json]
  *
  * Output format:
  *   {
- *     "provider": "kilocode",
+ *     "provider": "meowcode",
  *     "currentModel": "claude-sonnet-4",
  *     "models": [
  *       {
@@ -24,7 +24,7 @@
  *     ]
  *   }
  *
- * For router-based providers (kilocode, openrouter, ollama, etc.), this command
+ * For router-based providers (meowcode, openrouter, ollama, etc.), this command
  * initializes the extension to fetch models dynamically from the provider's API.
  */
 
@@ -183,7 +183,7 @@ export async function modelsApiCommand(options: ModelsApiOptions = {}): Promise<
 			activeProvider = getActiveProvider(config)
 			if (!activeProvider) {
 				outputError(
-					"No provider configured. Run 'kilocode auth' to configure a provider.",
+					"No provider configured. Run 'meowcode auth' to configure a provider.",
 					"PROVIDER_NOT_FOUND",
 				)
 			}
@@ -194,11 +194,11 @@ export async function modelsApiCommand(options: ModelsApiOptions = {}): Promise<
 		// Check if this provider needs router models (uses PROVIDER_TO_ROUTER_NAME mapping)
 		const needsRouterModels = providerSupportsModelList(providerName)
 
-		// Get kilocode default model from config (for kilocode provider)
-		const kilocodeProvider = config.providers.find((p) => p.provider === "kilocode")
-		const kilocodeDefaultModel =
-			kilocodeProvider && "kilocodeModel" in kilocodeProvider
-				? (kilocodeProvider.kilocodeModel as string) || ""
+		// Get meowcode default model from config (for meowcode provider)
+		const meowcodeProvider = config.providers.find((p) => p.provider === "meowcode")
+		const meowcodeDefaultModel =
+			meowcodeProvider && "meowcodeModel" in meowcodeProvider
+				? (meowcodeProvider.meowcodeModel as string) || ""
 				: ""
 
 		let routerModels: RouterModels | null = null
@@ -220,14 +220,14 @@ export async function modelsApiCommand(options: ModelsApiOptions = {}): Promise<
 		const { models } = getModelsByProvider({
 			provider: providerName,
 			routerModels,
-			kilocodeDefaultModel,
+			meowcodeDefaultModel,
 		})
 
 		// Get current model ID
 		const currentModelId = getCurrentModelId({
 			providerConfig: activeProvider,
 			routerModels,
-			kilocodeDefaultModel,
+			meowcodeDefaultModel,
 		})
 
 		// Check if we have any models

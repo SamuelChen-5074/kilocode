@@ -17,7 +17,7 @@ vi.mock("../index.js", () => ({
 }))
 
 describe("openConfigFile", () => {
-	const mockConfigPath = "/home/user/.config/kilocode/config.json"
+	const mockConfigPath = "/home/user/.config/meowcode/config.json"
 	let originalEnv: NodeJS.ProcessEnv
 	let consoleLogSpy: MockInstance
 	let consoleErrorSpy: MockInstance

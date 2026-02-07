@@ -6,7 +6,7 @@ import { Package } from "@roo/package"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 import { VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"
 import { vscode } from "@/utils/vscode"
-import { Button, Input, Slider, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui" // kilocode_change
+import { Button, Input, Slider, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui" // meowcode_change
 
 import { SetCachedStateField } from "./types"
 import { SectionHeader } from "./SectionHeader"
@@ -34,9 +34,9 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	allowedCommands?: string[]
 	allowedMaxRequests?: number | undefined
 	allowedMaxCost?: number | undefined
-	showAutoApproveMenu?: boolean // kilocode_change
-	yoloMode?: boolean // kilocode_change
-	yoloGatekeeperApiConfigId?: string // kilocode_change: AI gatekeeper for YOLO mode
+	showAutoApproveMenu?: boolean // meowcode_change
+	yoloMode?: boolean // meowcode_change
+	yoloGatekeeperApiConfigId?: string // meowcode_change: AI gatekeeper for YOLO mode
 	deniedCommands?: string[]
 	setCachedStateField: SetCachedStateField<
 		| "alwaysAllowReadOnly"
@@ -44,7 +44,7 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "alwaysAllowWrite"
 		| "alwaysAllowWriteOutsideWorkspace"
 		| "alwaysAllowWriteProtected"
-		| "alwaysAllowDelete" // kilocode_change
+		| "alwaysAllowDelete" // meowcode_change
 		| "alwaysAllowBrowser"
 		| "alwaysAllowMcp"
 		| "alwaysAllowModeSwitch"
@@ -55,9 +55,9 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "allowedCommands"
 		| "allowedMaxRequests"
 		| "allowedMaxCost"
-		| "showAutoApproveMenu" // kilocode_change
-		| "yoloMode" // kilocode_change
-		| "yoloGatekeeperApiConfigId" // kilocode_change: AI gatekeeper for YOLO mode
+		| "showAutoApproveMenu" // meowcode_change
+		| "yoloMode" // meowcode_change
+		| "yoloGatekeeperApiConfigId" // meowcode_change: AI gatekeeper for YOLO mode
 		| "deniedCommands"
 	>
 }
@@ -78,9 +78,9 @@ export const AutoApproveSettings = ({
 	allowedCommands,
 	allowedMaxRequests,
 	allowedMaxCost,
-	showAutoApproveMenu, // kilocode_change
-	yoloMode, // kilocode_change
-	yoloGatekeeperApiConfigId, // kilocode_change: AI gatekeeper for YOLO mode
+	showAutoApproveMenu, // meowcode_change
+	yoloMode, // meowcode_change
+	yoloGatekeeperApiConfigId, // meowcode_change: AI gatekeeper for YOLO mode
 	deniedCommands,
 	setCachedStateField,
 	...props
@@ -88,7 +88,7 @@ export const AutoApproveSettings = ({
 	const { t } = useAppTranslation()
 	const [commandInput, setCommandInput] = useState("")
 	const [deniedCommandInput, setDeniedCommandInput] = useState("")
-	const { autoApprovalEnabled, setAutoApprovalEnabled, listApiConfigMeta } = useExtensionState() // kilocode_change: Add listApiConfigMeta for gatekeeper
+	const { autoApprovalEnabled, setAutoApprovalEnabled, listApiConfigMeta } = useExtensionState() // meowcode_change: Add listApiConfigMeta for gatekeeper
 
 	const toggles = useAutoApprovalToggles()
 
@@ -120,7 +120,7 @@ export const AutoApproveSettings = ({
 		<div {...props}>
 			<SectionHeader>{t("settings:sections.autoApprove")}</SectionHeader>
 
-			{/* kilocode_change start */}
+			{/* meowcode_change start */}
 			{yoloMode && (
 				<Section>
 					<div className="bg-yellow-500/10 border border-yellow-500/30 rounded p-3 flex items-center gap-2">
@@ -131,7 +131,7 @@ export const AutoApproveSettings = ({
 					</div>
 				</Section>
 			)}
-			{/* kilocode_change end */}
+			{/* meowcode_change end */}
 
 			<Section>
 				<div>
@@ -434,7 +434,7 @@ export const AutoApproveSettings = ({
 				)}
 			</Section>
 
-			{/* kilocode_change start */}
+			{/* meowcode_change start */}
 			<Section>
 				<div className="border-2 border-yellow-500 rounded-md p-4 bg-yellow-500/10">
 					<div className="flex items-center gap-2 mb-3">
@@ -458,7 +458,7 @@ export const AutoApproveSettings = ({
 						</p>
 					</div>
 
-					{/* kilocode_change start: AI gatekeeper for YOLO mode */}
+					{/* meowcode_change start: AI gatekeeper for YOLO mode */}
 					{yoloMode && (
 						<div className="mt-4 pl-6 border-l-2 border-yellow-500/50">
 							<label className="block font-medium mb-1">AI Safety Gatekeeper (Optional)</label>
@@ -494,10 +494,10 @@ export const AutoApproveSettings = ({
 							</div>
 						</div>
 					)}
-					{/* kilocode_change end */}
+					{/* meowcode_change end */}
 				</div>
 			</Section>
-			{/* kilocode_change end */}
+			{/* meowcode_change end */}
 		</div>
 	)
 }

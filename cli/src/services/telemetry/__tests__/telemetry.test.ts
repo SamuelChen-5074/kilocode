@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
 // This must be done before importing TelemetryService
 vi.mock("../../../constants/telemetry.js", async () => {
 	return {
-		KILOCODE_POSTHOG_API_KEY: "test-posthog-api-key",
+		meowcode_POSTHOG_API_KEY: "test-posthog-api-key",
 	}
 })
 
@@ -208,8 +208,8 @@ describe("TelemetryService", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode" as const,
-					kilocodeToken: "",
+					provider: "meowcode" as const,
+					meowcodeToken: "",
 				},
 			],
 		}
@@ -220,7 +220,7 @@ describe("TelemetryService", () => {
 			ciMode: false,
 		})
 
-		// With the mocked KILOCODE_POSTHOG_API_KEY, telemetry should be enabled
+		// With the mocked meowcode_POSTHOG_API_KEY, telemetry should be enabled
 		expect(service.isEnabled()).toBe(true)
 	})
 
@@ -371,12 +371,12 @@ describe("IdentityManager", () => {
 		expect(duration).toBeGreaterThan(0)
 	})
 
-	it("should clear Kilocode user ID", async () => {
+	it("should clear meowcode user ID", async () => {
 		await identityManager.initialize()
-		identityManager.clearKilocodeUserId()
+		identityManager.clearmeowcodeUserId()
 
 		const identity = identityManager.getIdentity()
-		expect(identity?.kilocodeUserId).toBeUndefined()
+		expect(identity?.meowcodeUserId).toBeUndefined()
 	})
 })
 

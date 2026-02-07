@@ -19,7 +19,7 @@ vi.mock("../../../utils/vscode", () => ({
 	},
 }))
 
-vi.mock("../../kilocode/common/CodeBlock", () => ({
+vi.mock("../../meowcode/common/CodeBlock", () => ({
 	default: ({ source }: { source: string }) => <div data-testid="code-block">{source}</div>,
 }))
 

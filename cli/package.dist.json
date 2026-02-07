@@ -1,11 +1,11 @@
 {
-	"name": "@kilocode/cli",
+	"name": "@meowcode/cli",
 	"version": "0.26.1",
-	"description": "Terminal User Interface for Kilo Code",
+	"description": "Terminal User Interface for Meow Code",
 	"type": "module",
 	"main": "index.js",
 	"bin": {
-		"kilocode": "index.js",
+		"meowcode": "index.js",
 		"kilo": "index.js"
 	},
 	"dependencies": {
@@ -112,17 +112,17 @@
 	"engines": {
 		"node": ">=20.20.0"
 	},
-	"keywords": ["cli", "tui", "terminal", "ai", "assistant", "kilocode", "kilo", "ink"],
+	"keywords": ["cli", "tui", "terminal", "ai", "assistant", "meowcode", "kilo", "ink"],
 	"author": {
-		"name": "Kilo Code"
+		"name": "Meow Code"
 	},
-	"homepage": "https://kilo.ai/cli",
+	"homepage": "https://meow.ai/cli",
 	"bugs": {
-		"url": "https://github.com/Kilo-Org/kilocode/issues"
+		"url": "https://github.com/Meow-Org/meowcode/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/Kilo-Org/kilocode.git",
+		"url": "git+https://github.com/Meow-Org/meowcode.git",
 		"directory": "cli"
 	},
 	"license": "Apache-2.0",

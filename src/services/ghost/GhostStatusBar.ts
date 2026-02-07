@@ -30,8 +30,8 @@ export class GhostStatusBar {
 	}
 
 	private init() {
-		this.statusBar.text = t("kilocode:ghost.statusBar.enabled")
-		this.statusBar.tooltip = this.createMarkdownTooltip(t("kilocode:ghost.statusBar.tooltip.basic"))
+		this.statusBar.text = t("meowcode:ghost.statusBar.enabled")
+		this.statusBar.tooltip = this.createMarkdownTooltip(t("meowcode:ghost.statusBar.tooltip.basic"))
 		this.statusBar.show()
 	}
 
@@ -55,8 +55,8 @@ export class GhostStatusBar {
 
 	private humanFormatSessionCost(): string {
 		const cost = this.props.totalSessionCost
-		if (cost === 0) return t("kilocode:ghost.statusBar.cost.zero")
-		if (cost > 0 && cost < 0.01) return t("kilocode:ghost.statusBar.cost.lessThanCent") // Less than one cent
+		if (cost === 0) return t("meowcode:ghost.statusBar.cost.zero")
+		if (cost > 0 && cost < 0.01) return t("meowcode:ghost.statusBar.cost.lessThanCent") // Less than one cent
 		return `$${cost.toFixed(2)}`
 	}
 
@@ -76,19 +76,19 @@ export class GhostStatusBar {
 		const sessionStartTime = this.formatTime(this.props.sessionStartTime)
 		const now = this.formatTime(Date.now())
 
-		const snoozedSuffix = this.props.snoozed ? ` (${t("kilocode:ghost.statusBar.snoozed")})` : ""
-		this.statusBar.text = `${t("kilocode:ghost.statusBar.enabled")} (${this.props.completionCount})${snoozedSuffix}`
+		const snoozedSuffix = this.props.snoozed ? ` (${t("meowcode:ghost.statusBar.snoozed")})` : ""
+		this.statusBar.text = `${t("meowcode:ghost.statusBar.enabled")} (${this.props.completionCount})${snoozedSuffix}`
 
 		this.statusBar.tooltip = this.createMarkdownTooltip(
 			[
-				t("kilocode:ghost.statusBar.tooltip.completionSummary", {
+				t("meowcode:ghost.statusBar.tooltip.completionSummary", {
 					count: this.props.completionCount,
 					startTime: sessionStartTime,
 					endTime: now,
 					cost: this.humanFormatSessionCost(),
 				}),
 				this.props.model && this.props.provider
-					? t("kilocode:ghost.statusBar.tooltip.providerInfo", {
+					? t("meowcode:ghost.statusBar.tooltip.providerInfo", {
 							model: this.props.model,
 							provider: this.props.provider,
 						})
@@ -100,7 +100,7 @@ export class GhostStatusBar {
 	}
 
 	public render() {
-		if (this.props.hasKilocodeProfileWithNoBalance) {
+		if (this.props.hasmeowcodeProfileWithNoBalance) {
 			return this.renderNoCreditsError()
 		}
 		if (this.props.hasNoUsableProvider) {
@@ -110,16 +110,16 @@ export class GhostStatusBar {
 	}
 
 	private renderNoCreditsError() {
-		this.statusBar.text = t("kilocode:ghost.statusBar.warning")
-		this.statusBar.tooltip = this.createMarkdownTooltip(t("kilocode:ghost.statusBar.tooltip.noCredits"))
+		this.statusBar.text = t("meowcode:ghost.statusBar.warning")
+		this.statusBar.tooltip = this.createMarkdownTooltip(t("meowcode:ghost.statusBar.tooltip.noCredits"))
 	}
 
 	private renderNoUsableProviderError() {
-		this.statusBar.text = t("kilocode:ghost.statusBar.warning")
+		this.statusBar.text = t("meowcode:ghost.statusBar.warning")
 		const providers = getSupportedProviderDisplayNames()
 		const providerList = providers.join(", ")
 		this.statusBar.tooltip = this.createMarkdownTooltip(
-			t("kilocode:ghost.statusBar.tooltip.noUsableProvider", { providers: providerList }),
+			t("meowcode:ghost.statusBar.tooltip.noUsableProvider", { providers: providerList }),
 		)
 	}
 }

@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// meowcode_change - new file
 import * as vscode from "vscode"
 import { ProviderSettingsManager } from "../../core/config/ProviderSettingsManager"
 import { t } from "../../i18n"
@@ -34,14 +34,14 @@ export class CommitMessageProvider implements vscode.Disposable {
 	 * Activate the commit message service by registering commands.
 	 */
 	public async activate(): Promise<void> {
-		this.outputChannel.appendLine(t("kilocode:commitMessage.activated"))
+		this.outputChannel.appendLine(t("meowcode:commitMessage.activated"))
 
 		const disposables = [
-			vscode.commands.registerCommand("kilo-code.vsc.generateCommitMessage", (vsRequest?: VscGenerationRequest) =>
+			vscode.commands.registerCommand("meow-code.vsc.generateCommitMessage", (vsRequest?: VscGenerationRequest) =>
 				this.handleVSCodeCommand(vsRequest),
 			),
 			vscode.commands.registerCommand(
-				"kilo-code.jetbrains.generateCommitMessage",
+				"meow-code.jetbrains.generateCommitMessage",
 				(...args: JetbrainsGenerationRequest): Promise<CommitMessageResult> => {
 					return this.handleJetBrainsCommand(...args)
 				},

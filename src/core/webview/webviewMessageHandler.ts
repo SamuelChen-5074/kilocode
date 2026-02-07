@@ -5,7 +5,7 @@ import * as fs from "fs/promises"
 import { getRooDirectoriesForCwd } from "../../services/roo-config/index.js"
 import pWaitFor from "p-wait-for"
 import * as vscode from "vscode"
-// kilocode_change start
+// meowcode_change start
 import axios from "axios"
 import { fastApplyApiProviderSchema, getKiloUrlFromToken, isGlobalStateKey } from "@roo-code/types"
 import { getAppUrl } from "@roo-code/types"
@@ -17,7 +17,7 @@ import {
 	TasksByIdRequestPayload,
 	UpdateGlobalStateMessage,
 } from "../../shared/WebviewMessage"
-// kilocode_change end
+// meowcode_change end
 
 import {
 	type Language,
@@ -29,16 +29,16 @@ import {
 	type WebviewMessage,
 	type EditQueuedMessagePayload,
 	TelemetryEventName,
-	// kilocode_change start
+	// meowcode_change start
 	ghostServiceSettingsSchema,
 	fastApplyModelSchema,
-	// kilocode_change end
+	// meowcode_change end
 	DEFAULT_CHECKPOINT_TIMEOUT_SECONDS,
 	RooCodeSettings,
 	ExperimentId,
 	checkoutDiffPayloadSchema,
 	checkoutRestorePayloadSchema,
-	requestCheckpointRestoreApprovalPayloadSchema, // kilocode_change
+	requestCheckpointRestoreApprovalPayloadSchema, // meowcode_change
 } from "@roo-code/types"
 import { customToolRegistry } from "@roo-code/core"
 import { CloudService } from "@roo-code/cloud"
@@ -67,8 +67,8 @@ import { discoverChromeHostUrl, tryChromeHostUrl } from "../../services/browser/
 import { searchWorkspaceFiles } from "../../services/search/file-search"
 import { fileExistsAtPath } from "../../utils/fs"
 import { playTts, setTtsEnabled, setTtsSpeed, stopTts } from "../../utils/tts"
-import { showSystemNotification } from "../../integrations/notifications" // kilocode_change
-import { singleCompletionHandler } from "../../utils/single-completion-handler" // kilocode_change
+import { showSystemNotification } from "../../integrations/notifications" // meowcode_change
+import { singleCompletionHandler } from "../../utils/single-completion-handler" // meowcode_change
 import { searchCommits } from "../../utils/git"
 import { exportSettings, importSettingsWithFeedback } from "../config/importExport"
 import { getOpenAiModels } from "../../api/providers/openai"
@@ -83,35 +83,35 @@ import { GetModelsOptions } from "../../shared/api"
 import { generateSystemPrompt } from "./generateSystemPrompt"
 import { getCommand } from "../../utils/commands"
 import { toggleWorkflow, toggleRule, createRuleFile, deleteRuleFile } from "./kilorules"
-import { mermaidFixPrompt } from "../prompts/utilities/mermaid" // kilocode_change
-// kilocode_change start
+import { mermaidFixPrompt } from "../prompts/utilities/mermaid" // meowcode_change
+// meowcode_change start
 import {
 	editMessageHandler,
-	fetchKilocodeNotificationsHandler,
+	fetchmeowcodeNotificationsHandler,
 	deviceAuthMessageHandler,
-} from "../kilocode/webview/webviewMessageHandlerUtils"
+} from "../meowcode/webview/webviewMessageHandlerUtils"
 import { GhostServiceManager } from "../../services/ghost/GhostServiceManager"
 import { handleChatCompletionRequest } from "../../services/ghost/chat-autocomplete/handleChatCompletionRequest"
 import { handleChatCompletionAccepted } from "../../services/ghost/chat-autocomplete/handleChatCompletionAccepted"
-// kilocode_change end
+// meowcode_change end
 
 const ALLOWED_VSCODE_SETTINGS = new Set(["terminal.integrated.inheritEnv"])
 
 import { MarketplaceManager, MarketplaceItemType } from "../../services/marketplace"
-import { UsageTracker } from "../../utils/usage-tracker" // kilocode_change
-import { seeNewChanges } from "../checkpoints/kilocode/seeNewChanges" // kilocode_change
-import { getTaskHistory } from "../../shared/kilocode/getTaskHistory" // kilocode_change
-import { fetchAndRefreshOrganizationModesOnStartup, refreshOrganizationModes } from "./kiloWebviewMessgeHandlerHelpers" // kilocode_change
-import { getSapAiCoreDeployments } from "../../api/providers/fetchers/sap-ai-core" // kilocode_change
-import { AutoPurgeScheduler } from "../../services/auto-purge" // kilocode_change
+import { UsageTracker } from "../../utils/usage-tracker" // meowcode_change
+import { seeNewChanges } from "../checkpoints/meowcode/seeNewChanges" // meowcode_change
+import { getTaskHistory } from "../../shared/meowcode/getTaskHistory" // meowcode_change
+import { fetchAndRefreshOrganizationModesOnStartup, refreshOrganizationModes } from "./kiloWebviewMessgeHandlerHelpers" // meowcode_change
+import { getSapAiCoreDeployments } from "../../api/providers/fetchers/sap-ai-core" // meowcode_change
+import { AutoPurgeScheduler } from "../../services/auto-purge" // meowcode_change
 import { setPendingTodoList } from "../tools/UpdateTodoListTool"
 import { ManagedIndexer } from "../../services/code-index/managed/ManagedIndexer"
-import { SessionManager } from "../../shared/kilocode/cli-sessions/core/SessionManager" // kilocode_change
-import { getEffectiveTelemetrySetting } from "../kilocode/wrapper"
+import { SessionManager } from "../../shared/meowcode/cli-sessions/core/SessionManager" // meowcode_change
+import { getEffectiveTelemetrySetting } from "../meowcode/wrapper"
 
 export const webviewMessageHandler = async (
 	provider: ClineProvider,
-	message: MaybeTypedWebviewMessage, // kilocode_change switch to MaybeTypedWebviewMessage for better type-safety
+	message: MaybeTypedWebviewMessage, // meowcode_change switch to MaybeTypedWebviewMessage for better type-safety
 	marketplaceManager?: MarketplaceManager,
 ) => {
 	// Utility functions provided for concise get/update of global state via contextProxy API.
@@ -494,17 +494,17 @@ export const webviewMessageHandler = async (
 			const customModes = await provider.customModesManager.getCustomModes()
 			await updateGlobalState("customModes", customModes)
 
-			// kilocode_change start: Fetch organization modes on startup
+			// meowcode_change start: Fetch organization modes on startup
 			// Fetch organization modes on startup if an organization is selected
 			await fetchAndRefreshOrganizationModesOnStartup(provider, updateGlobalState)
-			// kilocode_change end
+			// meowcode_change end
 
 			// Refresh workflow toggles
-			const { refreshWorkflowToggles } = await import("../context/instructions/workflows") // kilocode_change
-			await refreshWorkflowToggles(provider.context, provider.cwd) // kilocode_change
+			const { refreshWorkflowToggles } = await import("../context/instructions/workflows") // meowcode_change
+			await refreshWorkflowToggles(provider.context, provider.cwd) // meowcode_change
 
 			provider.postStateToWebview()
-			provider.postRulesDataToWebview() // kilocode_change: send workflows and rules immediately
+			provider.postRulesDataToWebview() // meowcode_change: send workflows and rules immediately
 			provider.workspaceTracker?.initializeFilePaths() // Don't await.
 
 			getTheme().then((theme) => provider.postMessageToWebview({ type: "theme", text: JSON.stringify(theme) }))
@@ -565,11 +565,11 @@ export const webviewMessageHandler = async (
 				)
 
 			// If user already opted in to telemetry, enable telemetry service
-			provider.getStateToPostToWebview().then(async (/*kilocode_change*/ state) => {
+			provider.getStateToPostToWebview().then(async (/*meowcode_change*/ state) => {
 				const { telemetrySetting } = state
-				const isOptedIn = getEffectiveTelemetrySetting(telemetrySetting) === "enabled" // kilocode_change
+				const isOptedIn = getEffectiveTelemetrySetting(telemetrySetting) === "enabled" // meowcode_change
 				TelemetryService.instance.updateTelemetryState(isOptedIn)
-				await TelemetryService.instance.updateIdentity(state.apiConfiguration.kilocodeToken ?? "") // kilocode_change
+				await TelemetryService.instance.updateIdentity(state.apiConfiguration.meowcodeToken ?? "") // meowcode_change
 			})
 
 			provider.isViewLaunched = true
@@ -592,11 +592,11 @@ export const webviewMessageHandler = async (
 				)
 			}
 			break
-		// kilocode_change start
+		// meowcode_change start
 		case "condense":
 			provider.getCurrentTask()?.handleWebviewAskResponse("yesButtonClicked")
 			break
-		// kilocode_change end
+		// meowcode_change end
 		case "customInstructions":
 			await provider.updateCustomInstructions(message.text)
 			break
@@ -800,17 +800,15 @@ export const webviewMessageHandler = async (
 			const excludeFavorites = message.excludeFavorites
 
 			if (Array.isArray(ids)) {
-				// kilocode_change start: Use deleteMultipleTasks which handles excludeFavorites
+				// meowcode_change start: Use deleteMultipleTasks which handles excludeFavorites
 				try {
 					await provider.deleteMultipleTasks(ids, excludeFavorites)
 					await provider.postStateToWebview()
 					console.log(`Batch deletion completed: ${ids.length} tasks processed`)
 				} catch (error) {
-					console.log(
-						`Batch deletion failed: ${error instanceof Error ? error.message : String(error)}`,
-					)
+					console.log(`Batch deletion failed: ${error instanceof Error ? error.message : String(error)}`)
 				}
-				// kilocode_change end
+				// meowcode_change end
 			}
 			break
 		}
@@ -882,12 +880,12 @@ export const webviewMessageHandler = async (
 			const routerModels: Record<RouterName, ModelRecord> = providerFilter
 				? ({} as Record<RouterName, ModelRecord>)
 				: {
-						// kilocode_change start
+						// meowcode_change start
 						ovhcloud: {},
 						inception: {},
-						kilocode: {},
+						meowcode: {},
 						gemini: {},
-						// kilocode_change end
+						// meowcode_change end
 						openrouter: {},
 						"vercel-ai-gateway": {},
 						huggingface: {},
@@ -896,14 +894,14 @@ export const webviewMessageHandler = async (
 						"io-intelligence": {},
 						requesty: {},
 						unbound: {},
-						glama: {}, // kilocode_change
+						glama: {}, // meowcode_change
 						ollama: {},
 						lmstudio: {},
 						roo: {},
-						synthetic: {}, // kilocode_change
-						"sap-ai-core": {}, // kilocode_change
+						synthetic: {}, // meowcode_change
+						"sap-ai-core": {}, // meowcode_change
 						chutes: {},
-						"nano-gpt": {}, // kilocode_change
+						"nano-gpt": {}, // meowcode_change
 					}
 
 			const safeGetModels = async (options: GetModelsOptions): Promise<ModelRecord> => {
@@ -919,7 +917,7 @@ export const webviewMessageHandler = async (
 				}
 			}
 
-			// kilocode_change start: openrouter auth, kilocode provider
+			// meowcode_change start: openrouter auth, meowcode provider
 			const openRouterApiKey = apiConfiguration.openRouterApiKey || message?.values?.openRouterApiKey
 			const openRouterBaseUrl = apiConfiguration.openRouterBaseUrl || message?.values?.openRouterBaseUrl
 
@@ -945,14 +943,14 @@ export const webviewMessageHandler = async (
 						baseUrl: apiConfiguration.requestyBaseUrl,
 					},
 				},
-				{ key: "glama", options: { provider: "glama" } }, // kilocode_change
+				{ key: "glama", options: { provider: "glama" } }, // meowcode_change
 				{ key: "unbound", options: { provider: "unbound", apiKey: apiConfiguration.unboundApiKey } },
 				{
-					key: "kilocode",
+					key: "meowcode",
 					options: {
-						provider: "kilocode",
-						kilocodeToken: apiConfiguration.kilocodeToken,
-						kilocodeOrganizationId: apiConfiguration.kilocodeOrganizationId,
+						provider: "meowcode",
+						meowcodeToken: apiConfiguration.meowcodeToken,
+						meowcodeOrganizationId: apiConfiguration.meowcodeOrganizationId,
 					},
 				},
 				{ key: "ollama", options: { provider: "ollama", baseUrl: apiConfiguration.ollamaBaseUrl } },
@@ -965,7 +963,7 @@ export const webviewMessageHandler = async (
 						baseUrl: apiConfiguration.deepInfraBaseUrl,
 					},
 				},
-				// kilocode_change start
+				// meowcode_change start
 				{
 					key: "nano-gpt",
 					options: {
@@ -974,7 +972,7 @@ export const webviewMessageHandler = async (
 						nanoGptModelList: apiConfiguration.nanoGptModelList,
 					},
 				},
-				// kilocode_change end
+				// meowcode_change end
 				{
 					key: "ovhcloud",
 					options: {
@@ -991,7 +989,7 @@ export const webviewMessageHandler = async (
 						baseUrl: apiConfiguration.inceptionLabsBaseUrl,
 					},
 				},
-				{ key: "synthetic", options: { provider: "synthetic", apiKey: apiConfiguration.syntheticApiKey } }, // kilocode_change
+				{ key: "synthetic", options: { provider: "synthetic", apiKey: apiConfiguration.syntheticApiKey } }, // meowcode_change
 				{
 					key: "roo",
 					options: {
@@ -1007,7 +1005,7 @@ export const webviewMessageHandler = async (
 					options: { provider: "chutes", apiKey: apiConfiguration.chutesApiKey },
 				},
 			]
-			// kilocode_change end
+			// meowcode_change end
 
 			// IO Intelligence is conditional on api key
 			if (apiConfiguration.ioIntelligenceApiKey) {
@@ -1089,7 +1087,7 @@ export const webviewMessageHandler = async (
 					provider: "ollama" as const,
 					baseUrl: ollamaApiConfig.ollamaBaseUrl,
 					apiKey: ollamaApiConfig.ollamaApiKey,
-					numCtx: ollamaApiConfig.ollamaNumCtx, // kilocode_change
+					numCtx: ollamaApiConfig.ollamaNumCtx, // meowcode_change
 				}
 				// Flush cache and refresh to ensure fresh models.
 				await flushModels(ollamaOptions, true)
@@ -1220,7 +1218,7 @@ export const webviewMessageHandler = async (
 				provider.postMessageToWebview({ type: "huggingFaceModels", huggingFaceModels: [] })
 			}
 			break
-		// kilocode_change start
+		// meowcode_change start
 		case "requestSapAiCoreModels": {
 			// Specific handler for SAP AI Core models only.
 			if (message?.values?.sapAiCoreServiceKey) {
@@ -1259,7 +1257,7 @@ export const webviewMessageHandler = async (
 							type: "sapAiCoreDeployments",
 							sapAiCoreDeployments:
 								// Cast to canonical type from @roo-code/types to avoid drift.
-								sapAiCoreDeployments as unknown as import("@roo-code/types").DeploymentRecord, // kilocode_change
+								sapAiCoreDeployments as unknown as import("@roo-code/types").DeploymentRecord, // meowcode_change
 						})
 					}
 				} catch (error) {
@@ -1268,7 +1266,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "openImage":
 			openImage(message.text!, { values: message.values })
 			break
@@ -1298,7 +1296,7 @@ export const webviewMessageHandler = async (
 			}
 
 			break
-		// kilocode_change start
+		// meowcode_change start
 		case "seeNewChanges":
 			const task = provider.getCurrentTask()
 			if (task && message.payload && message.payload) {
@@ -1327,7 +1325,7 @@ export const webviewMessageHandler = async (
 			})
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "requestCheckpointRestoreApproval": {
 			const result = requestCheckpointRestoreApprovalPayloadSchema.safeParse(message.payload)
 
@@ -1515,7 +1513,7 @@ export const webviewMessageHandler = async (
 			}
 
 			const workspaceFolder = getCurrentCwd()
-			const rooDir = path.join(workspaceFolder, ".kilocode")
+			const rooDir = path.join(workspaceFolder, ".meowcode")
 			const mcpPath = path.join(rooDir, "mcp.json")
 
 			try {
@@ -1562,7 +1560,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start: MCP OAuth sign-in handler
+		// meowcode_change start: MCP OAuth sign-in handler
 		case "mcpServerOAuthSignIn": {
 			try {
 				const mcpHub = provider.getMcpHub()
@@ -1584,7 +1582,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "toggleToolAlwaysAllow": {
 			try {
 				await provider
@@ -1639,9 +1637,9 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("enableMcpServerCreation", message.bool ?? true)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change begin
+		// meowcode_change begin
 		case "openGlobalKeybindings":
-			vscode.commands.executeCommand("workbench.action.openGlobalKeybindings", message.text ?? "kilo-code.")
+			vscode.commands.executeCommand("workbench.action.openGlobalKeybindings", message.text ?? "meow-code.")
 			break
 		case "showSystemNotification":
 			const isSystemNotificationsEnabled = getGlobalState("systemNotificationsEnabled") ?? true
@@ -1662,7 +1660,7 @@ export const webviewMessageHandler = async (
 				vscode.env.openExternal(vscode.Uri.parse(message.url))
 			}
 			break
-		// kilocode_change end
+		// meowcode_change end
 		case "remoteControlEnabled":
 			try {
 				await CloudService.instance.updateUserSettings({ extensionBridgeEnabled: message.bool ?? false })
@@ -1761,7 +1759,7 @@ export const webviewMessageHandler = async (
 				})
 			}
 			break
-		// kilocode_change start
+		// meowcode_change start
 		case "morphApiKey":
 			await updateGlobalState("morphApiKey", message.text)
 			await provider.postStateToWebview()
@@ -1778,7 +1776,7 @@ export const webviewMessageHandler = async (
 			await provider.postStateToWebview()
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "updateVSCodeSetting": {
 			const { setting, value } = message
 
@@ -1883,13 +1881,13 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("hasOpenedModeSelector", message.bool ?? true)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change start
+		// meowcode_change start
 		case "hasCompletedOnboarding":
 			await updateGlobalState("hasCompletedOnboarding", message.bool ?? true)
 			await provider.postStateToWebview()
 			break
-		case "kiloCodeImageApiKey":
-			await provider.contextProxy.setValue("kiloCodeImageApiKey", message.text)
+		case "meowcodeImageApiKey":
+			await provider.contextProxy.setValue("meowcodeImageApiKey", message.text)
 			await provider.postStateToWebview()
 			break
 		case "showAutoApproveMenu":
@@ -1904,17 +1902,17 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("sendMessageOnEnter", message.bool ?? false)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end
+		// meowcode_change end
 		case "showTimestamps":
 			await updateGlobalState("showTimestamps", message.bool ?? false)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change start
+		// meowcode_change start
 		case "showDiffStats":
 			await updateGlobalState("showDiffStats", message.bool ?? true)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end
+		// meowcode_change end
 		case "hideCostBelowThreshold":
 			await updateGlobalState("hideCostBelowThreshold", message.value)
 			await provider.postStateToWebview()
@@ -1923,7 +1921,7 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("allowVeryLargeReads", message.bool ?? false)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end
+		// meowcode_change end
 
 		case "setReasoningBlockCollapsed":
 			await updateGlobalState("reasoningBlockCollapsed", message.bool ?? true)
@@ -1952,19 +1950,19 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("enhancementApiConfigId", message.text)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change start - commitMessageApiConfigId
+		// meowcode_change start - commitMessageApiConfigId
 		case "commitMessageApiConfigId":
 			await updateGlobalState("commitMessageApiConfigId", message.text)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end - commitMessageApiConfigId
-		// kilocode_change start - terminalCommandApiConfigId
+		// meowcode_change end - commitMessageApiConfigId
+		// meowcode_change start - terminalCommandApiConfigId
 		case "terminalCommandApiConfigId":
 			await updateGlobalState("terminalCommandApiConfigId", message.text)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end - terminalCommandApiConfigId
-		// kilocode_change start - ghostServiceSettings
+		// meowcode_change end - terminalCommandApiConfigId
+		// meowcode_change start - ghostServiceSettings
 		case "ghostServiceSettings":
 			if (!message.values) {
 				return
@@ -1973,7 +1971,7 @@ export const webviewMessageHandler = async (
 			const ghostServiceSettings = ghostServiceSettingsSchema.parse(message.values)
 			await updateGlobalState("ghostServiceSettings", ghostServiceSettings)
 			await provider.postStateToWebview()
-			vscode.commands.executeCommand("kilo-code.ghost.reload")
+			vscode.commands.executeCommand("meow-code.ghost.reload")
 			break
 		case "snoozeAutocomplete":
 			if (typeof message.value === "number" && message.value > 0) {
@@ -1982,13 +1980,13 @@ export const webviewMessageHandler = async (
 				await GhostServiceManager.getInstance()?.unsnooze()
 			}
 			break
-		// kilocode_change end
-		// kilocode_change start: AI gatekeeper for YOLO mode
+		// meowcode_change end
+		// meowcode_change start: AI gatekeeper for YOLO mode
 		case "yoloGatekeeperApiConfigId":
 			await updateGlobalState("yoloGatekeeperApiConfigId", message.text)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end
+		// meowcode_change end
 		case "updateCondensingPrompt":
 			// Store the condensing prompt in customSupportPrompts["CONDENSE"]
 			// instead of customCondensingPrompt.
@@ -2003,12 +2001,12 @@ export const webviewMessageHandler = async (
 			await updateGlobalState("autoApprovalEnabled", message.bool ?? false)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change start: yolo mode
+		// meowcode_change start: yolo mode
 		case "yoloMode":
 			await updateGlobalState("yoloMode", message.bool ?? false)
 			await provider.postStateToWebview()
 			break
-		// kilocode_change end
+		// meowcode_change end
 		case "enhancePrompt":
 			if (message.text) {
 				try {
@@ -2046,7 +2044,7 @@ export const webviewMessageHandler = async (
 						`Error enhancing prompt: ${JSON.stringify(error, Object.getOwnPropertyNames(error), 2)}`,
 					)
 
-					TelemetryService.instance.captureException(error, { context: "enhance_prompt" }) // kilocode_change
+					TelemetryService.instance.captureException(error, { context: "enhance_prompt" }) // meowcode_change
 					vscode.window.showErrorMessage(t("common:errors.enhance_prompt"))
 					await provider.postMessageToWebview({ type: "enhancedPrompt" })
 				}
@@ -2099,7 +2097,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start
+		// meowcode_change start
 		case "showFeedbackOptions": {
 			const githubIssuesText = t("common:feedback.githubIssues")
 			const discordText = t("common:feedback.discord")
@@ -2114,7 +2112,7 @@ export const webviewMessageHandler = async (
 			)
 
 			if (answer === githubIssuesText) {
-				await vscode.env.openExternal(vscode.Uri.parse("https://github.com/Kilo-Org/kilocode/issues"))
+				await vscode.env.openExternal(vscode.Uri.parse("https://github.com/Meow-Org/meowcode/issues"))
 			} else if (answer === discordText) {
 				await vscode.env.openExternal(vscode.Uri.parse("https://discord.gg/fxrhCFGhkP"))
 			} else if (answer === customerSupport) {
@@ -2122,7 +2120,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "searchFiles": {
 			const workspacePath = getCurrentCwd()
 
@@ -2223,7 +2221,7 @@ export const webviewMessageHandler = async (
 					await provider.providerSettingsManager.saveConfig(message.text, message.apiConfiguration)
 					const listApiConfig = await provider.providerSettingsManager.listConfig()
 					await updateGlobalState("listApiConfigMeta", listApiConfig)
-					vscode.commands.executeCommand("kilo-code.ghost.reload") // kilocode_change: Reload ghost model when API provider settings change
+					vscode.commands.executeCommand("meow-code.ghost.reload") // meowcode_change: Reload ghost model when API provider settings change
 				} catch (error) {
 					provider.log(
 						`Error save api configuration: ${JSON.stringify(error, Object.getOwnPropertyNames(error), 2)}`,
@@ -2233,7 +2231,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		case "upsertApiConfiguration":
-			// kilocode_change start: check for kilocodeToken change to remove organizationId and fetch organization modes
+			// meowcode_change start: check for meowcodeToken change to remove organizationId and fetch organization modes
 			if (message.text && message.apiConfiguration) {
 				let configToSave = message.apiConfiguration
 				let organizationChanged = false
@@ -2242,18 +2240,18 @@ export const webviewMessageHandler = async (
 					const { ...currentConfig } = await provider.providerSettingsManager.getProfile({
 						name: message.text,
 					})
-					// Only clear organization ID if we actually had a kilocode token before and it's different now
-					const hadPreviousToken = currentConfig.kilocodeToken !== undefined
-					const hasNewToken = message.apiConfiguration.kilocodeToken !== undefined
-					const tokensAreDifferent = currentConfig.kilocodeToken !== message.apiConfiguration.kilocodeToken
+					// Only clear organization ID if we actually had a meowcode token before and it's different now
+					const hadPreviousToken = currentConfig.meowcodeToken !== undefined
+					const hasNewToken = message.apiConfiguration.meowcodeToken !== undefined
+					const tokensAreDifferent = currentConfig.meowcodeToken !== message.apiConfiguration.meowcodeToken
 
 					if (hadPreviousToken && hasNewToken && tokensAreDifferent) {
-						configToSave = { ...message.apiConfiguration, kilocodeOrganizationId: undefined }
+						configToSave = { ...message.apiConfiguration, meowcodeOrganizationId: undefined }
 						await updateGlobalState("hasPerformedOrganizationAutoSwitch", undefined)
 					}
 
 					organizationChanged =
-						currentConfig.kilocodeOrganizationId !== message.apiConfiguration.kilocodeOrganizationId
+						currentConfig.meowcodeOrganizationId !== message.apiConfiguration.meowcodeOrganizationId
 
 					if (organizationChanged) {
 						// Fetch organization-specific custom modes
@@ -2262,42 +2260,42 @@ export const webviewMessageHandler = async (
 						// Flush and refetch models
 						await flushModels(
 							{
-								provider: "kilocode",
-								kilocodeOrganizationId: message.apiConfiguration.kilocodeOrganizationId,
-								kilocodeToken: message.apiConfiguration.kilocodeToken,
+								provider: "meowcode",
+								meowcodeOrganizationId: message.apiConfiguration.meowcodeOrganizationId,
+								meowcodeToken: message.apiConfiguration.meowcodeToken,
 							},
 							true,
 						)
 						const models = await getModels({
-							provider: "kilocode",
-							kilocodeOrganizationId: message.apiConfiguration.kilocodeOrganizationId,
-							kilocodeToken: message.apiConfiguration.kilocodeToken,
+							provider: "meowcode",
+							meowcodeOrganizationId: message.apiConfiguration.meowcodeOrganizationId,
+							meowcodeToken: message.apiConfiguration.meowcodeToken,
 						})
 						provider.postMessageToWebview({
 							type: "routerModels",
-							routerModels: { kilocode: models } as Record<RouterName, ModelRecord>,
+							routerModels: { meowcode: models } as Record<RouterName, ModelRecord>,
 						})
 					}
 				} catch (error) {
 					// Config might not exist yet, that's fine
 				}
 
-				// kilocode_change start: If we're updating the active profile, we need to activate it to ensure it's persisted
+				// meowcode_change start: If we're updating the active profile, we need to activate it to ensure it's persisted
 				const currentApiConfigName = getGlobalState("currentApiConfigName") || "default"
 				const isActiveProfile = message.text === currentApiConfigName
 				await provider.upsertProviderProfile(message.text, configToSave, isActiveProfile) // Activate if it's the current active profile
-				vscode.commands.executeCommand("kilo-code.ghost.reload")
-				// kilocode_change end
+				vscode.commands.executeCommand("meow-code.ghost.reload")
+				// meowcode_change end
 
 				// Ensure state is posted to webview after profile update to reflect organization mode changes
 				if (organizationChanged) {
 					await provider.postStateToWebview()
 				}
 
-				// kilocode_change: Reload ghost model when API provider settings change
-				vscode.commands.executeCommand("kilo-code.ghost.reload")
+				// meowcode_change: Reload ghost model when API provider settings change
+				vscode.commands.executeCommand("meow-code.ghost.reload")
 			}
-			// kilocode_change end: check for kilocodeToken change to remove organizationId and fetch organization modes
+			// meowcode_change end: check for meowcodeToken change to remove organizationId and fetch organization modes
 			break
 		case "renameApiConfiguration":
 			if (message.values && message.apiConfiguration) {
@@ -2321,8 +2319,8 @@ export const webviewMessageHandler = async (
 					// currently activated provider profile.
 					await provider.activateProviderProfile({ name: newName })
 
-					// kilocode_change: Reload ghost model when API provider settings change
-					vscode.commands.executeCommand("kilo-code.ghost.reload")
+					// meowcode_change: Reload ghost model when API provider settings change
+					vscode.commands.executeCommand("meow-code.ghost.reload")
 				} catch (error) {
 					provider.log(
 						`Error rename api configuration: ${JSON.stringify(error, Object.getOwnPropertyNames(error), 2)}`,
@@ -2356,7 +2354,7 @@ export const webviewMessageHandler = async (
 				}
 			}
 			break
-		// kilocode_change start: Load profile configuration for editing without activating
+		// meowcode_change start: Load profile configuration for editing without activating
 		case "getProfileConfigurationForEditing":
 			if (message.text) {
 				const { name: _, ...profileConfig } = await provider.providerSettingsManager.getProfile({
@@ -2370,7 +2368,7 @@ export const webviewMessageHandler = async (
 				})
 			}
 			break
-		// kilocode_change end
+		// meowcode_change end
 		case "deleteApiConfiguration":
 			if (message.text) {
 				const answer = await vscode.window.showInformationMessage(
@@ -2398,8 +2396,8 @@ export const webviewMessageHandler = async (
 					await provider.providerSettingsManager.deleteConfig(oldName)
 					await provider.activateProviderProfile({ name: newName })
 
-					// kilocode_change: Reload ghost model when API provider settings change
-					vscode.commands.executeCommand("kilo-code.ghost.reload")
+					// meowcode_change: Reload ghost model when API provider settings change
+					vscode.commands.executeCommand("meow-code.ghost.reload")
 				} catch (error) {
 					provider.log(
 						`Error delete api configuration: ${JSON.stringify(error, Object.getOwnPropertyNames(error), 2)}`,
@@ -2526,14 +2524,14 @@ export const webviewMessageHandler = async (
 				if (scope === "project") {
 					const workspacePath = getWorkspacePath()
 					if (workspacePath) {
-						rulesFolderPath = path.join(workspacePath, ".kilocode", `rules-${message.slug}`)
+						rulesFolderPath = path.join(workspacePath, ".meowcode", `rules-${message.slug}`)
 					} else {
-						rulesFolderPath = path.join(".kilocode", `rules-${message.slug}`)
+						rulesFolderPath = path.join(".meowcode", `rules-${message.slug}`)
 					}
 				} else {
 					// Global scope - use OS home directory
 					const homeDir = os.homedir()
-					rulesFolderPath = path.join(homeDir, ".kilocode", `rules-${message.slug}`)
+					rulesFolderPath = path.join(homeDir, ".meowcode", `rules-${message.slug}`)
 				}
 
 				// Check if the rules folder exists
@@ -2786,46 +2784,46 @@ export const webviewMessageHandler = async (
 			}
 			break
 
-		// kilocode_change_start
+		// meowcode_change_start
 		case "fetchProfileDataRequest":
 			try {
 				const { apiConfiguration, currentApiConfigName } = await provider.getState()
-				const kilocodeToken = apiConfiguration?.kilocodeToken
+				const meowcodeToken = apiConfiguration?.meowcodeToken
 
-				if (!kilocodeToken) {
-					provider.log("KiloCode token not found in extension state.")
+				if (!meowcodeToken) {
+					provider.log("meowcode token not found in extension state.")
 					provider.postMessageToWebview({
 						type: "profileDataResponse",
-						payload: { success: false, error: "KiloCode API token not configured." },
+						payload: { success: false, error: "meowcode API token not configured." },
 					})
 					break
 				}
 
 				// Changed to /api/profile
 				const headers: Record<string, string> = {
-					Authorization: `Bearer ${kilocodeToken}`,
+					Authorization: `Bearer ${meowcodeToken}`,
 					"Content-Type": "application/json",
 				}
 
-				// Add X-KILOCODE-TESTER: SUPPRESS header if the setting is enabled
+				// Add X-meowcode-TESTER: SUPPRESS header if the setting is enabled
 				if (
-					apiConfiguration.kilocodeTesterWarningsDisabledUntil &&
-					apiConfiguration.kilocodeTesterWarningsDisabledUntil > Date.now()
+					apiConfiguration.meowcodeTesterWarningsDisabledUntil &&
+					apiConfiguration.meowcodeTesterWarningsDisabledUntil > Date.now()
 				) {
-					headers["X-KILOCODE-TESTER"] = "SUPPRESS"
+					headers["X-meowcode-TESTER"] = "SUPPRESS"
 				}
 
-				const url = getKiloUrlFromToken("https://api.kilo.ai/api/profile", kilocodeToken)
-				const response = await axios.get<Omit<ProfileData, "kilocodeToken">>(url, { headers })
+				const url = getKiloUrlFromToken("https://api.meow.ai/api/profile", meowcodeToken)
+				const response = await axios.get<Omit<ProfileData, "meowcodeToken">>(url, { headers })
 
 				// Go back to Personal when no longer part of the current set organization
 				const organizationExists = (response.data.organizations ?? []).some(
-					({ id }: { id: string }) => id === apiConfiguration?.kilocodeOrganizationId,
+					({ id }: { id: string }) => id === apiConfiguration?.meowcodeOrganizationId,
 				)
-				if (apiConfiguration?.kilocodeOrganizationId && !organizationExists) {
+				if (apiConfiguration?.meowcodeOrganizationId && !organizationExists) {
 					provider.upsertProviderProfile(currentApiConfigName ?? "default", {
 						...apiConfiguration,
-						kilocodeOrganizationId: undefined,
+						meowcodeOrganizationId: undefined,
 					})
 				}
 
@@ -2835,7 +2833,7 @@ export const webviewMessageHandler = async (
 						!getGlobalState("yoloMode") &&
 						response.data.organizations &&
 						response.data.organizations.length > 0 &&
-						!apiConfiguration.kilocodeOrganizationId &&
+						!apiConfiguration.meowcodeOrganizationId &&
 						!getGlobalState("hasPerformedOrganizationAutoSwitch")
 
 					if (shouldAutoSwitch) {
@@ -2849,7 +2847,7 @@ export const webviewMessageHandler = async (
 							text: currentApiConfigName ?? "default",
 							apiConfiguration: {
 								...apiConfiguration,
-								kilocodeOrganizationId: firstOrg.id,
+								meowcodeOrganizationId: firstOrg.id,
 							},
 						}
 
@@ -2868,7 +2866,7 @@ export const webviewMessageHandler = async (
 
 				provider.postMessageToWebview({
 					type: "profileDataResponse",
-					payload: { success: true, data: { kilocodeToken, ...response.data } },
+					payload: { success: true, data: { meowcodeToken, ...response.data } },
 				})
 			} catch (error: any) {
 				const errorMessage =
@@ -2885,35 +2883,35 @@ export const webviewMessageHandler = async (
 		case "fetchBalanceDataRequest": // New handler
 			try {
 				const { apiConfiguration } = await provider.getState()
-				const { kilocodeToken, kilocodeOrganizationId } = apiConfiguration ?? {}
+				const { meowcodeToken, meowcodeOrganizationId } = apiConfiguration ?? {}
 
-				if (!kilocodeToken) {
-					provider.log("KiloCode token not found in extension state for balance data.")
+				if (!meowcodeToken) {
+					provider.log("meowcode token not found in extension state for balance data.")
 					provider.postMessageToWebview({
 						type: "balanceDataResponse", // New response type
-						payload: { success: false, error: "KiloCode API token not configured." },
+						payload: { success: false, error: "meowcode API token not configured." },
 					})
 					break
 				}
 
 				const headers: Record<string, string> = {
-					Authorization: `Bearer ${kilocodeToken}`,
+					Authorization: `Bearer ${meowcodeToken}`,
 					"Content-Type": "application/json",
 				}
 
-				if (kilocodeOrganizationId) {
-					headers["X-KiloCode-OrganizationId"] = kilocodeOrganizationId
+				if (meowcodeOrganizationId) {
+					headers["X-meowcode-OrganizationId"] = meowcodeOrganizationId
 				}
 
-				// Add X-KILOCODE-TESTER: SUPPRESS header if the setting is enabled
+				// Add X-meowcode-TESTER: SUPPRESS header if the setting is enabled
 				if (
-					apiConfiguration.kilocodeTesterWarningsDisabledUntil &&
-					apiConfiguration.kilocodeTesterWarningsDisabledUntil > Date.now()
+					apiConfiguration.meowcodeTesterWarningsDisabledUntil &&
+					apiConfiguration.meowcodeTesterWarningsDisabledUntil > Date.now()
 				) {
-					headers["X-KILOCODE-TESTER"] = "SUPPRESS"
+					headers["X-meowcode-TESTER"] = "SUPPRESS"
 				}
 
-				const url = getKiloUrlFromToken("https://api.kilo.ai/api/profile/balance", kilocodeToken)
+				const url = getKiloUrlFromToken("https://api.meow.ai/api/profile/balance", meowcodeToken)
 				const response = await axios.get(url, { headers })
 				provider.postMessageToWebview({
 					type: "balanceDataResponse", // New response type
@@ -2932,9 +2930,9 @@ export const webviewMessageHandler = async (
 		case "shopBuyCredits": // New handler
 			try {
 				const { apiConfiguration } = await provider.getState()
-				const kilocodeToken = apiConfiguration?.kilocodeToken
-				if (!kilocodeToken) {
-					provider.log("KiloCode token not found in extension state for buy credits.")
+				const meowcodeToken = apiConfiguration?.meowcodeToken
+				if (!meowcodeToken) {
+					provider.log("meowcode token not found in extension state for buy credits.")
 					break
 				}
 				const credits = message.values?.credits || 50
@@ -2943,15 +2941,15 @@ export const webviewMessageHandler = async (
 				const source = uiKind === "Web" ? "web" : uriScheme
 
 				const url = getKiloUrlFromToken(
-					`https://api.kilo.ai/payments/topup?origin=extension&source=${source}&amount=${credits}`,
-					kilocodeToken,
+					`https://api.meow.ai/payments/topup?origin=extension&source=${source}&amount=${credits}`,
+					meowcodeToken,
 				)
 				const response = await axios.post(
 					url,
 					{},
 					{
 						headers: {
-							Authorization: `Bearer ${kilocodeToken}`,
+							Authorization: `Bearer ${meowcodeToken}`,
 							"Content-Type": "application/json",
 						},
 						maxRedirects: 0, // Prevent axios from following redirects automatically
@@ -3008,12 +3006,12 @@ export const webviewMessageHandler = async (
 			break
 		}
 
-		// kilocode_change start
+		// meowcode_change start
 		case "refreshSkills": {
 			await provider.postSkillsDataToWebview()
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		case "toggleRule": {
 			if (message.rulePath && typeof message.enabled === "boolean" && typeof message.isGlobal === "boolean") {
@@ -3039,7 +3037,7 @@ export const webviewMessageHandler = async (
 					await createRuleFile(message.filename, message.isGlobal, message.ruleType)
 				} catch (error) {
 					console.error("Error creating rule file:", error)
-					vscode.window.showErrorMessage(t("kilocode:rules.errors.failedToCreateRuleFile"))
+					vscode.window.showErrorMessage(t("meowcode:rules.errors.failedToCreateRuleFile"))
 				}
 				await provider.postRulesDataToWebview()
 			}
@@ -3052,7 +3050,7 @@ export const webviewMessageHandler = async (
 					await deleteRuleFile(message.rulePath)
 				} catch (error) {
 					console.error("Error deleting rule file:", error)
-					vscode.window.showErrorMessage(t("kilocode:rules.errors.failedToDeleteRuleFile"))
+					vscode.window.showErrorMessage(t("meowcode:rules.errors.failedToDeleteRuleFile"))
 				}
 				await provider.postRulesDataToWebview()
 			}
@@ -3062,11 +3060,11 @@ export const webviewMessageHandler = async (
 		case "reportBug":
 			provider.getCurrentTask()?.handleWebviewAskResponse("yesButtonClicked")
 			break
-		// end kilocode_change
+		// end meowcode_change
 		case "telemetrySetting": {
 			const telemetrySetting = message.text as TelemetrySetting
 			const previousSetting = getGlobalState("telemetrySetting") || "unset"
-			const isOptedIn = getEffectiveTelemetrySetting(telemetrySetting) === "enabled" // kilocode_change
+			const isOptedIn = getEffectiveTelemetrySetting(telemetrySetting) === "enabled" // meowcode_change
 			const wasPreviouslyOptedIn = previousSetting !== "disabled"
 
 			// If turning telemetry OFF, fire event BEFORE disabling
@@ -3315,10 +3313,10 @@ export const webviewMessageHandler = async (
 					codebaseIndexEnabled: settings.codebaseIndexEnabled,
 					codebaseIndexQdrantUrl: settings.codebaseIndexQdrantUrl,
 					codebaseIndexEmbedderProvider: settings.codebaseIndexEmbedderProvider,
-					// kilocode_change start
+					// meowcode_change start
 					codebaseIndexVectorStoreProvider: settings.codebaseIndexVectorStoreProvider,
 					codebaseIndexLancedbVectorStoreDirectory: settings.codebaseIndexLancedbVectorStoreDirectory,
-					// kilocode_change end
+					// meowcode_change end
 					codebaseIndexEmbedderBaseUrl: settings.codebaseIndexEmbedderBaseUrl,
 					codebaseIndexEmbedderModelId: settings.codebaseIndexEmbedderModelId,
 					codebaseIndexEmbedderModelDimension: settings.codebaseIndexEmbedderModelDimension, // Generic dimension
@@ -3327,24 +3325,24 @@ export const webviewMessageHandler = async (
 					codebaseIndexBedrockProfile: settings.codebaseIndexBedrockProfile,
 					codebaseIndexSearchMaxResults: settings.codebaseIndexSearchMaxResults,
 					codebaseIndexSearchMinScore: settings.codebaseIndexSearchMinScore,
-					// kilocode_change start
+					// meowcode_change start
 					codebaseIndexEmbeddingBatchSize: settings.codebaseIndexEmbeddingBatchSize,
 					codebaseIndexScannerMaxBatchRetries: settings.codebaseIndexScannerMaxBatchRetries,
-					// kilocode_change end
+					// meowcode_change end
 					codebaseIndexOpenRouterSpecificProvider: settings.codebaseIndexOpenRouterSpecificProvider,
 				}
 
 				// Save global state first
 				await updateGlobalState("codebaseIndexConfig", globalStateConfig)
 
-				// kilocode_change start: Update the batch size in the running scanner and file watcher
+				// meowcode_change start: Update the batch size in the running scanner and file watcher
 				if (settings.codebaseIndexEmbeddingBatchSize !== undefined) {
 					const currentCodeIndexManager = provider.getCurrentWorkspaceCodeIndexManager()
 					if (currentCodeIndexManager) {
 						currentCodeIndexManager.updateBatchSegmentThreshold(settings.codebaseIndexEmbeddingBatchSize)
 					}
 				}
-				// kilocode_change end
+				// meowcode_change end
 
 				// Save secrets directly using context proxy
 				if (settings.codeIndexOpenAiKey !== undefined) {
@@ -3582,7 +3580,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start
+		// meowcode_change start
 		case "cancelIndexing": {
 			try {
 				const manager = provider.getCurrentWorkspaceCodeIndexManager()
@@ -3613,7 +3611,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "clearIndexData": {
 			try {
 				const manager = provider.getCurrentWorkspaceCodeIndexManager()
@@ -3629,14 +3627,14 @@ export const webviewMessageHandler = async (
 					return
 				}
 
-				// kilocode_change start
+				// meowcode_change start
 				// Clear any prior error banner in UI even if config is still invalid.
 				manager.clearErrorState()
 				provider.postMessageToWebview({
 					type: "indexingStatusUpdate",
 					values: manager.getCurrentStatus(),
 				})
-				// kilocode_change end
+				// meowcode_change end
 
 				await manager.clearIndexData()
 				provider.postMessageToWebview({ type: "indexCleared", values: { success: true } })
@@ -3652,7 +3650,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start - add clearUsageData
+		// meowcode_change start - add clearUsageData
 		case "clearUsageData": {
 			try {
 				const usageTracker = UsageTracker.getInstance()
@@ -3665,7 +3663,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start - add getUsageData
+		// meowcode_change start - add getUsageData
 		case "getUsageData": {
 			if (message.text) {
 				try {
@@ -3683,14 +3681,14 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end - add getUsageData
-		// kilocode_change start - add toggleTaskFavorite
+		// meowcode_change end - add getUsageData
+		// meowcode_change start - add toggleTaskFavorite
 		case "toggleTaskFavorite":
 			if (message.text) {
 				await provider.toggleTaskFavorite(message.text)
 			}
 			break
-		// kilocode_change start - add fixMermaidSyntax
+		// meowcode_change start - add fixMermaidSyntax
 		case "fixMermaidSyntax":
 			if (message.text && message.requestId) {
 				try {
@@ -3719,7 +3717,7 @@ export const webviewMessageHandler = async (
 				}
 			}
 			break
-		// kilocode_change end
+		// meowcode_change end
 		case "focusPanelRequest": {
 			// Execute the focusPanel command to focus the WebView
 			await vscode.commands.executeCommand(getCommand("focusPanel"))
@@ -3783,7 +3781,7 @@ export const webviewMessageHandler = async (
 				try {
 					await marketplaceManager.removeInstalledMarketplaceItem(message.mpItem, message.mpInstallOptions)
 
-					// kilocode_change start: Force skills refresh after skill deletion
+					// meowcode_change start: Force skills refresh after skill deletion
 					// If the removed item is a skill, force a refresh of the SkillsManager
 					// to ensure the cache is updated before sending data to the webview
 					if (message.mpItem.type === "skill") {
@@ -3793,7 +3791,7 @@ export const webviewMessageHandler = async (
 						}
 						await provider.postSkillsDataToWebview()
 					}
-					// kilocode_change end
+					// meowcode_change end
 
 					await provider.postStateToWebview()
 
@@ -3874,13 +3872,13 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change start
+		// meowcode_change start
 		case "editMessage": {
 			await editMessageHandler(provider, message)
 			break
 		}
-		case "fetchKilocodeNotifications": {
-			await fetchKilocodeNotificationsHandler(provider)
+		case "fetchmeowcodeNotifications": {
+			await fetchmeowcodeNotificationsHandler(provider)
 			break
 		}
 		case "dismissNotificationId": {
@@ -3894,8 +3892,8 @@ export const webviewMessageHandler = async (
 			await provider.postStateToWebview()
 			break
 		}
-		// kilocode_change end
-		// kilocode_change start: Type-safe global state handler
+		// meowcode_change end
+		// meowcode_change start: Type-safe global state handler
 		case "updateGlobalState": {
 			const { stateKey, stateValue } = message as UpdateGlobalStateMessage
 			if (stateKey !== undefined && stateValue !== undefined && isGlobalStateKey(stateKey)) {
@@ -3904,8 +3902,8 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end: Type-safe global state handler
-		// kilocode_change start: STT (Speech-to-Text) handlers
+		// meowcode_change end: Type-safe global state handler
+		// meowcode_change start: STT (Speech-to-Text) handlers
 		case "stt:start":
 		case "stt:stop":
 		case "stt:cancel":
@@ -3916,7 +3914,7 @@ export const webviewMessageHandler = async (
 			await handleSTTCommand(provider, message as any)
 			break
 		}
-		// kilocode_change end: STT (Speech-to-Text) handlers
+		// meowcode_change end: STT (Speech-to-Text) handlers
 		case "insertTextToChatArea":
 			provider.postMessageToWebview({ type: "insertTextToChatArea", text: message.text })
 			break
@@ -3960,7 +3958,7 @@ export const webviewMessageHandler = async (
 				await provider.postMessageToWebview({ type: "keybindingsResponse", keybindings: {} })
 			}
 			break
-		} // kilocode_change start: Chat text area FIM autocomplete
+		} // meowcode_change start: Chat text area FIM autocomplete
 		case "requestChatCompletion": {
 			await handleChatCompletionRequest(
 				message as WebviewMessage & { type: "requestChatCompletion" },
@@ -3973,7 +3971,7 @@ export const webviewMessageHandler = async (
 			handleChatCompletionAccepted(message as WebviewMessage & { type: "chatCompletionAccepted" })
 			break
 		}
-		// kilocode_change end: Chat text area FIM autocomplete
+		// meowcode_change end: Chat text area FIM autocomplete
 		case "openCommandFile": {
 			try {
 				if (message.text) {
@@ -4027,7 +4025,7 @@ export const webviewMessageHandler = async (
 				// Determine the commands directory based on source
 				let commandsDir: string
 				if (source === "global") {
-					const globalConfigDir = path.join(os.homedir(), ".kilocode")
+					const globalConfigDir = path.join(os.homedir(), ".meowcode")
 					commandsDir = path.join(globalConfigDir, "commands")
 				} else {
 					if (!vscode.workspace.workspaceFolders?.length) {
@@ -4040,7 +4038,7 @@ export const webviewMessageHandler = async (
 						vscode.window.showErrorMessage(t("common:errors.no_workspace_for_project_command"))
 						break
 					}
-					commandsDir = path.join(workspaceRoot, ".kilocode", "commands")
+					commandsDir = path.join(workspaceRoot, ".meowcode", "commands")
 				}
 
 				// Ensure the commands directory exists
@@ -4151,7 +4149,7 @@ export const webviewMessageHandler = async (
 			break
 		}
 
-		// kilocode_change start - Auto-purge settings handlers
+		// meowcode_change start - Auto-purge settings handlers
 		case "autoPurgeEnabled":
 			await updateGlobalState("autoPurgeEnabled", message.bool ?? false)
 			await provider.postStateToWebview()
@@ -4212,7 +4210,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 
-		// kilocode_change end
+		// meowcode_change end
 
 		/**
 		 * Chat Message Queue
@@ -4270,7 +4268,7 @@ export const webviewMessageHandler = async (
 			})
 			break
 		}
-		// kilocode_change start
+		// meowcode_change start
 		case "addTaskToHistory": {
 			if (message.historyItem) {
 				await provider.updateTaskHistory(message.historyItem)
@@ -4311,7 +4309,7 @@ export const webviewMessageHandler = async (
 					throw new Error("SessionManager not initialized")
 				}
 
-				const shareUrl = `https://app.kilo.ai/share/${result.share_id}`
+				const shareUrl = `https://app.meow.ai/share/${result.share_id}`
 
 				// Copy URL to clipboard and show success notification
 				await vscode.env.clipboard.writeText(shareUrl)
@@ -4342,7 +4340,7 @@ export const webviewMessageHandler = async (
 					throw new Error("SessionManager not initialized")
 				}
 
-				const shareUrl = `https://app.kilo.ai/share/${result.share_id}`
+				const shareUrl = `https://app.meow.ai/share/${result.share_id}`
 
 				await vscode.env.clipboard.writeText(shareUrl)
 				vscode.window.showInformationMessage(
@@ -4432,13 +4430,13 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end
-		// kilocode_change start - ManagedIndexer state
+		// meowcode_change end
+		// meowcode_change start - ManagedIndexer state
 		case "requestManagedIndexerState": {
 			ManagedIndexer.getInstance()?.sendStateToWebview()
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		case "openMarkdownPreview": {
 			if (message.text) {
@@ -4580,14 +4578,14 @@ export const webviewMessageHandler = async (
 			break
 		}
 
-		// kilocode_change start - Device Auth handlers
+		// meowcode_change start - Device Auth handlers
 		case "startDeviceAuth":
 		case "cancelDeviceAuth":
 		case "deviceAuthCompleteWithProfile": {
 			await deviceAuthMessageHandler(provider, message)
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 		case "downloadErrorDiagnostics": {
 			const currentTask = provider.getCurrentTask()
 			if (!currentTask) {
@@ -4604,7 +4602,7 @@ export const webviewMessageHandler = async (
 			break
 		}
 
-		// kilocode_change start: Review mode scope selection
+		// meowcode_change start: Review mode scope selection
 		case "reviewScopeSelected": {
 			const scope = message.reviewScope
 			if (scope === "uncommitted" || scope === "branch") {
@@ -4612,7 +4610,7 @@ export const webviewMessageHandler = async (
 			}
 			break
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		default: {
 			// console.log(`Unhandled message type: ${message.type}`)

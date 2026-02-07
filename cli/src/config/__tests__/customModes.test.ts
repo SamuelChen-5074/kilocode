@@ -80,7 +80,7 @@ describe("customModes", () => {
 			// Check project path structure
 			expect(paths[1]).toMatchObject({
 				type: "project",
-				path: "/test/workspace/.kilocodemodes",
+				path: "/test/workspace/.meowcodemodes",
 				found: false,
 				modesCount: 0,
 			})
@@ -113,7 +113,7 @@ describe("customModes", () => {
 
 		it("should load modes from project config file", async () => {
 			;(existsSync as Mock).mockImplementation((path: string) => {
-				return path.includes(".kilocodemodes")
+				return path.includes(".meowcodemodes")
 			})
 			;(readFile as Mock).mockResolvedValue(VALID_YAML_CONTENT)
 
@@ -239,7 +239,7 @@ customModes:
 			const globalPath = paths[0].path
 
 			// Check it includes expected path components
-			expect(globalPath).toContain("kilocode.kilo-code")
+			expect(globalPath).toContain("meowcode.meow-code")
 			expect(globalPath).toContain("custom_modes.yaml")
 
 			// Platform-specific checks
@@ -260,7 +260,7 @@ customModes:
 			await loadCustomModes("/my/custom/workspace")
 			const paths = getSearchedPaths()
 
-			expect(paths[1].path).toBe("/my/custom/workspace/.kilocodemodes")
+			expect(paths[1].path).toBe("/my/custom/workspace/.meowcodemodes")
 		})
 	})
 })

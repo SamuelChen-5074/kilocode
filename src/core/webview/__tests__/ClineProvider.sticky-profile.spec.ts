@@ -30,7 +30,7 @@ vi.mock("vscode", () => ({
 		showWarningMessage: vi.fn(),
 		showErrorMessage: vi.fn(),
 		onDidChangeActiveTextEditor: vi.fn(() => ({ dispose: vi.fn() })),
-		createTextEditorDecorationType: vi.fn(() => ({ dispose: vi.fn() })), // kilocode_change
+		createTextEditorDecorationType: vi.fn(() => ({ dispose: vi.fn() })), // meowcode_change
 	},
 	workspace: {
 		getConfiguration: vi.fn().mockReturnValue({
@@ -186,9 +186,9 @@ vi.mock("@roo-code/telemetry", () => ({
 				trackEvent: vi.fn(),
 				trackError: vi.fn(),
 				setProvider: vi.fn(),
-				updateIdentity: vi.fn().mockResolvedValue(undefined), // kilocode_change
+				updateIdentity: vi.fn().mockResolvedValue(undefined), // meowcode_change
 				captureModeSwitch: vi.fn(),
-				captureException: vi.fn(), // kilocode_change
+				captureException: vi.fn(), // meowcode_change
 			}
 		},
 	},

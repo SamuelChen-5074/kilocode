@@ -50,7 +50,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider,
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result.models).toBeDefined()
@@ -63,7 +63,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "anthropic",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				expect(result.models).toBeDefined()
@@ -82,7 +82,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "anthropic",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				expect(result.models[result.defaultModel]).toBeDefined()
@@ -92,7 +92,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "anthropic",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				const modelWithPricing = Object.values(result.models).find(
@@ -109,11 +109,11 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "gemini",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				expect(result.models).toBeDefined()
-				expect(result.defaultModel).toBe("gemini-3-pro-preview") // kilocode_change
+				expect(result.defaultModel).toBe("gemini-3-pro-preview") // meowcode_change
 				expect(result.models[result.defaultModel]).toBeDefined()
 			})
 
@@ -121,7 +121,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "gemini",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				const largeContextModel = Object.values(result.models).find((model) => model.contextWindow >= 1_000_000)
@@ -134,7 +134,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "xai",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				expect(result.models).toBeDefined()
@@ -146,7 +146,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "xai",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				const grokModels = Object.keys(result.models).filter((id) => id.includes("grok"))
@@ -159,7 +159,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "groq",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				expect(result.models).toBeDefined()
@@ -173,7 +173,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "mistral",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				expect(result.models).toBeDefined()
@@ -210,7 +210,7 @@ describe("Static Provider Models", () => {
 			glama: {},
 			unbound: {},
 			requesty: {},
-			kilocode: {},
+			meowcode: {},
 			"io-intelligence": {},
 			deepinfra: {},
 			"vercel-ai-gateway": {},
@@ -235,7 +235,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "openrouter",
 				routerModels: mockRouterModels,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result.models).toBe(mockRouterModels.openrouter)
@@ -246,29 +246,29 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "ollama",
 				routerModels: mockRouterModels,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result.models).toBe(mockRouterModels.ollama)
 			expect(Object.keys(result.models)).toContain("llama2")
 		})
 
-		it("should use kilocodeDefaultModel for kilocode provider", () => {
-			const kilocodeDefaultModel = "test-model-id"
+		it("should use meowcodeDefaultModel for meowcode provider", () => {
+			const meowcodeDefaultModel = "test-model-id"
 			const result = getModelsByProvider({
-				provider: "kilocode",
+				provider: "meowcode",
 				routerModels: mockRouterModels,
-				kilocodeDefaultModel,
+				meowcodeDefaultModel,
 			})
 
-			expect(result.defaultModel).toBe(kilocodeDefaultModel)
+			expect(result.defaultModel).toBe(meowcodeDefaultModel)
 		})
 
 		it("should handle empty router models gracefully", () => {
 			const result = getModelsByProvider({
 				provider: "lmstudio",
 				routerModels: mockRouterModels,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result.models).toBeDefined()
@@ -280,7 +280,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "nano-gpt",
 					routerModels: mockRouterModels,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				expect(result.models).toBe(mockRouterModels["nano-gpt"])
@@ -292,7 +292,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "nano-gpt",
 					routerModels: null,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				expect(result.models).toEqual({})
@@ -302,7 +302,7 @@ describe("Static Provider Models", () => {
 				const result = getModelsByProvider({
 					provider: "nano-gpt",
 					routerModels: mockRouterModels,
-					kilocodeDefaultModel: "",
+					meowcodeDefaultModel: "",
 				})
 
 				// Default model should be defined
@@ -316,7 +316,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "openrouter",
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			// Should fall back to empty models
@@ -328,7 +328,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "vscode-lm",
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result.models).toEqual({})
@@ -339,7 +339,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "fake-ai",
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result.models).toEqual({})
@@ -373,7 +373,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "anthropic",
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result.defaultModel).toBe(DEFAULT_MODEL_IDS.anthropic)
@@ -462,7 +462,7 @@ describe("Static Provider Models", () => {
 			const result = getCurrentModelId({
 				providerConfig,
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result).toBe("claude-3-opus-20240229")
@@ -477,7 +477,7 @@ describe("Static Provider Models", () => {
 			const result = getCurrentModelId({
 				providerConfig,
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result).toBe("claude-sonnet-4-5")
@@ -496,7 +496,7 @@ describe("Static Provider Models", () => {
 			const result = getCurrentModelId({
 				providerConfig,
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			expect(result).toBe("copilot/gpt-4")
@@ -667,7 +667,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "anthropic",
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			Object.entries(result.models).forEach(([_modelId, model]) => {
@@ -684,7 +684,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "xai",
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			Object.entries(result.models).forEach(([_modelId, model]) => {
@@ -703,7 +703,7 @@ describe("Static Provider Models", () => {
 			const result = getModelsByProvider({
 				provider: "gemini",
 				routerModels: null,
-				kilocodeDefaultModel: "",
+				meowcodeDefaultModel: "",
 			})
 
 			Object.entries(result.models).forEach(([_modelId, model]) => {

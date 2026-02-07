@@ -1,11 +1,11 @@
 /**
- * Profile and balance state atoms for Kilocode user data
+ * Profile and balance state atoms for meowcode user data
  */
 
 import { atom } from "jotai"
 
 /**
- * Profile data structure from Kilocode API
+ * Profile data structure from meowcode API
  */
 export interface ProfileUser {
 	name?: string

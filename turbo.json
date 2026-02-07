@@ -29,26 +29,26 @@
 		},
 		"jetbrains:bundle": {
 			"cache": false,
-			"dependsOn": ["@kilo-code/jetbrains-plugin#bundle"]
+			"dependsOn": ["@meow-code/jetbrains-plugin#bundle"]
 		},
 		"jetbrains:run-bundle": {
 			"cache": false,
-			"dependsOn": ["@kilo-code/jetbrains-plugin#run:bundle"]
+			"dependsOn": ["@meow-code/jetbrains-plugin#run:bundle"]
 		},
 		"jetbrains:build": {
-			"dependsOn": ["@kilo-code/jetbrains-plugin#build"]
+			"dependsOn": ["@meow-code/jetbrains-plugin#build"]
 		},
 		"jetbrains:run": {
-			"dependsOn": ["@kilo-code/jetbrains-plugin#run"]
+			"dependsOn": ["@meow-code/jetbrains-plugin#run"]
 		},
 		"jetbrains-host:build": {
-			"dependsOn": ["@kilo-code/jetbrains-host#bundle:package"]
+			"dependsOn": ["@meow-code/jetbrains-host#bundle:package"]
 		},
 		"cli:build": {
-			"dependsOn": ["@kilocode/cli#build"]
+			"dependsOn": ["@meowcode/cli#build"]
 		},
 		"cli:bundle": {
-			"dependsOn": ["@kilocode/cli#build"]
+			"dependsOn": ["@meowcode/cli#build"]
 		},
 		"chromatic": {
 			"dependsOn": ["storybook:build"],

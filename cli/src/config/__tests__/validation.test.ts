@@ -29,10 +29,10 @@ describe("validateProviderConfig", () => {
 		// validateProviderConfig is now a stub that always returns valid
 		// All validations are handled by the JSON schema
 		const provider: ProviderConfig = {
-			id: "test-kilocode",
-			provider: "kilocode",
-			kilocodeToken: "valid-token-123",
-			kilocodeModel: "claude-3-5-sonnet",
+			id: "test-meowcode",
+			provider: "meowcode",
+			meowcodeToken: "valid-token-123",
+			meowcodeModel: "claude-3-5-sonnet",
 		}
 		const result = validateProviderConfig(provider, false)
 		expect(result.valid).toBe(true)
@@ -41,10 +41,10 @@ describe("validateProviderConfig", () => {
 	it("should return valid even for invalid data (schema validates this)", () => {
 		// This function no longer validates - schema does it
 		const provider: ProviderConfig = {
-			id: "test-kilocode",
-			provider: "kilocode",
-			kilocodeToken: "short",
-			kilocodeModel: "claude-3-5-sonnet",
+			id: "test-meowcode",
+			provider: "meowcode",
+			meowcodeToken: "short",
+			meowcodeModel: "claude-3-5-sonnet",
 		}
 		const result = validateProviderConfig(provider, false)
 		expect(result.valid).toBe(true)
@@ -107,9 +107,9 @@ describe("validateConfig", () => {
 				},
 				{
 					id: "provider2",
-					provider: "kilocode",
-					kilocodeToken: "", // Empty is OK for non-selected provider
-					kilocodeModel: "claude-3-5-sonnet",
+					provider: "meowcode",
+					meowcodeToken: "", // Empty is OK for non-selected provider
+					meowcodeModel: "claude-3-5-sonnet",
 				},
 			],
 		}
@@ -126,16 +126,16 @@ describe("validateConfig", () => {
 			providers: [
 				{
 					id: "provider1",
-					provider: "kilocode",
-					kilocodeToken: "", // Empty is NOT OK - schema minLength will catch this
-					kilocodeModel: "claude-3-5-sonnet",
+					provider: "meowcode",
+					meowcodeToken: "", // Empty is NOT OK - schema minLength will catch this
+					meowcodeModel: "claude-3-5-sonnet",
 				},
 			],
 		}
 		const result = await validateConfig(config)
 		expect(result.valid).toBe(false)
 		// Schema validation error
-		expect(result.errors?.some((e) => e.includes("kilocodeToken"))).toBe(true)
+		expect(result.errors?.some((e) => e.includes("meowcodeToken"))).toBe(true)
 	})
 
 	it("should return errors for multiple invalid providers (schema validation)", async () => {
@@ -153,9 +153,9 @@ describe("validateConfig", () => {
 				},
 				{
 					id: "provider2",
-					provider: "kilocode",
-					kilocodeToken: "short", // Invalid - schema will catch
-					kilocodeModel: "claude-3-5-sonnet",
+					provider: "meowcode",
+					meowcodeToken: "short", // Invalid - schema will catch
+					meowcodeModel: "claude-3-5-sonnet",
 				},
 			],
 		}
@@ -163,7 +163,7 @@ describe("validateConfig", () => {
 		expect(result.valid).toBe(false)
 		expect(result.errors?.length).toBeGreaterThan(0)
 		// Schema will report errors for the invalid fields
-		expect(result.errors?.some((e) => e.includes("apiKey") || e.includes("kilocodeToken"))).toBe(true)
+		expect(result.errors?.some((e) => e.includes("apiKey") || e.includes("meowcodeToken"))).toBe(true)
 	})
 
 	it("should validate selected provider exists", async () => {
@@ -201,9 +201,9 @@ describe("validateConfig", () => {
 				},
 				{
 					id: "provider2",
-					provider: "kilocode",
-					kilocodeToken: "valid-token-123",
-					kilocodeModel: "claude-3-5-sonnet",
+					provider: "meowcode",
+					meowcodeToken: "valid-token-123",
+					meowcodeModel: "claude-3-5-sonnet",
 				},
 			],
 		}

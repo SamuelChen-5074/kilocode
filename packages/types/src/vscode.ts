@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { kiloLanguages } from "./kilocode/kiloLanguages.js"
+import { kiloLanguages } from "./meowcode/kiloLanguages.js"
 
 /**
  * CodeAction
@@ -40,8 +40,8 @@ export const commandIds = [
 	"settingsButtonClicked",
 
 	"openInNewTab",
-	"open", // kilocode_change
-	"agentManagerOpen", // kilocode_change
+	"open", // meowcode_change
+	"agentManagerOpen", // meowcode_change
 
 	"showHumanRelayDialog",
 	"registerHumanRelayCallback",
@@ -53,15 +53,15 @@ export const commandIds = [
 	"setCustomStoragePath",
 	"importSettings",
 
-	// "focusInput", // kilocode_change
+	// "focusInput", // meowcode_change
 	"acceptInput",
-	"profileButtonClicked", // kilocode_change
-	"helpButtonClicked", // kilocode_change
-	"focusChatInput", // kilocode_change
-	"importSettings", // kilocode_change
-	"exportSettings", // kilocode_change
-	"generateTerminalCommand", // kilocode_change
-	"handleExternalUri", // kilocode_change - for JetBrains plugin URL forwarding
+	"profileButtonClicked", // meowcode_change
+	"helpButtonClicked", // meowcode_change
+	"focusChatInput", // meowcode_change
+	"importSettings", // meowcode_change
+	"exportSettings", // meowcode_change
+	"generateTerminalCommand", // meowcode_change
+	"handleExternalUri", // meowcode_change - for JetBrains plugin URL forwarding
 	"focusPanel",
 	"toggleAutoApprove",
 ] as const

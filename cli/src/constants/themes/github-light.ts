@@ -1,5 +1,5 @@
 /**
- * GitHub Light theme for Kilo Code CLI
+ * GitHub Light theme for Meow Code CLI
  *
  * Based on the GitHub Light color scheme
  */

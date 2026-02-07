@@ -21,8 +21,8 @@ import switchMode from "./switch_mode"
 import updateTodoList from "./update_todo_list"
 import writeToFile from "./write_to_file"
 
-import deleteFile from "./kilocode/delete_file"
-import fastEditFile from "./kilocode/fast_edit_file"
+import deleteFile from "./meowcode/delete_file"
+import fastEditFile from "./meowcode/fast_edit_file"
 
 export { getMcpServerTools } from "./mcp_server"
 export { convertOpenAIToolToAnthropic, convertOpenAIToolsToAnthropic } from "./converters"
@@ -56,14 +56,14 @@ export function getNativeTools(options: NativeToolsOptions = {}): OpenAI.Chat.Ch
 	}
 
 	return [
-		// kilocode_change start
+		// meowcode_change start
 		deleteFile,
 		fastEditFile,
 		// todo:
 		// condenseTool,
 		// newRuleTool,
 		// reportBugTool,
-		// kilocode_change end
+		// meowcode_change end
 		accessMcpResource,
 		apply_diff,
 		applyPatch,

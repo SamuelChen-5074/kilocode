@@ -11,7 +11,7 @@ import {
 	existsSync,
 } from "fs"
 import * as path from "path"
-import { KiloCodePaths, safeStringify } from "@kilocode/agent-runtime"
+import { meowcodePaths, safeStringify } from "@meowcode/agent-runtime"
 
 export type LogLevel = "info" | "debug" | "error" | "warn"
 
@@ -65,7 +65,7 @@ export class LogsService {
 		}
 
 		// Initialize file logging - use centralized logs directory
-		this.logFilePath = path.join(KiloCodePaths.getLogsDir(), "cli.txt")
+		this.logFilePath = path.join(meowcodePaths.getLogsDir(), "cli.txt")
 		// Initialize file logging asynchronously (don't await to avoid blocking constructor)
 		this.initializeFileLogging().catch(() => {
 			// Error handling is done within initializeFileLogging

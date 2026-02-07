@@ -8,9 +8,9 @@ import { formatResponse } from "../prompts/responses"
 import { Package } from "../../shared/package"
 import type { ToolUse } from "../../shared/tools"
 import { t } from "../../i18n"
-import { getCommitRangeForNewCompletion } from "../checkpoints/kilocode/seeNewChanges" // kilocode_change
+import { getCommitRangeForNewCompletion } from "../checkpoints/meowcode/seeNewChanges" // meowcode_change
 
-// kilocode_change start
+// meowcode_change start
 async function getClineMessageOptions(
 	task: Task,
 ): Promise<{ isNonInteractive?: boolean; metadata?: Record<string, unknown> }> {
@@ -22,11 +22,11 @@ async function getClineMessageOptions(
 
 	return {
 		metadata: {
-			kiloCode: { commitRange },
+			meowcode: { commitRange },
 		},
 	}
 }
-// kilocode_change end
+// meowcode_change end
 
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 
@@ -109,11 +109,11 @@ export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 				result,
 				undefined,
 				false,
-				// kilocode_change start
+				// meowcode_change start
 				undefined,
 				undefined,
 				await getClineMessageOptions(task),
-				// kilocode_change end
+				// meowcode_change end
 			)
 
 			// Force final token usage update before emitting TaskCompleted
@@ -232,11 +232,11 @@ export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 					this.removeClosingTag("result", result, block.partial),
 					undefined,
 					false,
-					// kilocode_change start
+					// meowcode_change start
 					undefined,
 					undefined,
 					await getClineMessageOptions(task),
-					// kilocode_change end
+					// meowcode_change end
 				)
 
 				// Force final token usage update before emitting TaskCompleted for consistency
@@ -255,11 +255,11 @@ export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 				this.removeClosingTag("result", result, block.partial),
 				undefined,
 				block.partial,
-				// kilocode_change start
+				// meowcode_change start
 				undefined,
 				undefined,
 				await getClineMessageOptions(task),
-				// kilocode_change end
+				// meowcode_change end
 			)
 		}
 	}

@@ -71,7 +71,7 @@ export default async function authWizard(): Promise<void> {
 		const { models, defaultModel } = getModelsByProvider({
 			provider: providerId,
 			routerModels,
-			kilocodeDefaultModel: "",
+			meowcodeDefaultModel: "",
 		})
 
 		const modelIds = sortModelsByPreference(models)

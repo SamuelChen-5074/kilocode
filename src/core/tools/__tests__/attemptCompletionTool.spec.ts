@@ -16,17 +16,17 @@ vi.mock("vscode", () => ({
 			get: vi.fn(),
 		})),
 	},
-	// kilocode_change start
+	// meowcode_change start
 	window: {
 		createTextEditorDecorationType: vi.fn(() => ({ dispose: vi.fn() })),
 	},
-	// kilocode_change end
+	// meowcode_change end
 }))
 
 // Mock Package module
 vi.mock("../../../shared/package", () => ({
 	Package: {
-		name: "kilo-code",
+		name: "meow-code",
 	},
 }))
 

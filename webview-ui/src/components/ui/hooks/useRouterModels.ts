@@ -51,13 +51,13 @@ const getRouterModels = async (provider?: string) =>
 		}
 	})
 
-// kilocode_change start
+// meowcode_change start
 type RouterModelsQueryKey = {
 	openRouterBaseUrl?: string
 	openRouterApiKey?: string
 	lmStudioBaseUrl?: string
 	ollamaBaseUrl?: string
-	kilocodeOrganizationId?: string
+	meowcodeOrganizationId?: string
 	deepInfraApiKey?: string
 	geminiApiKey?: string
 	googleGeminiBaseUrl?: string
@@ -67,7 +67,7 @@ type RouterModelsQueryKey = {
 	syntheticApiKey?: string
 	// Requesty, Unbound, etc should perhaps also be here, but they already have their own hacks for reloading
 }
-// kilocode_change end
+// meowcode_change end
 
 export const useRouterModels = (queryKey: RouterModelsQueryKey, opts: UseRouterModelsOptions = {}) => {
 	const provider = opts.provider || undefined

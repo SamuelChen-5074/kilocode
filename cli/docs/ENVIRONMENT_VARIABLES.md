@@ -1,6 +1,6 @@
 # Environment Variables Configuration
 
-The Kilo Code CLI can be fully configured using environment variables, allowing you to run it in ephemeral environments without a `config.json` file.
+The Meow Code CLI can be fully configured using environment variables, allowing you to run it in ephemeral environments without a `config.json` file.
 
 ## Core Configuration
 
@@ -15,24 +15,24 @@ The Kilo Code CLI can be fully configured using environment variables, allowing 
 | Variable             | Description                                       | Default   | Required |
 | -------------------- | ------------------------------------------------- | --------- | -------- |
 | `KILO_PROVIDER`      | Active provider ID                                | `default` | No       |
-| `KILO_PROVIDER_TYPE` | Provider type (kilocode, anthropic, openai, etc.) | -         | Yes\*    |
+| `KILO_PROVIDER_TYPE` | Provider type (meowcode, anthropic, openai, etc.) | -         | Yes\*    |
 
 \*Required when running without config.json
 
 ## Provider-Specific Configuration
 
-### Kilocode Provider
+### meowcode Provider
 
 | Variable                                        | Description                                | Required |
 | ----------------------------------------------- | ------------------------------------------ | -------- |
-| `KILOCODE_TOKEN`                                | API token                                  | Yes      |
-| `KILOCODE_MODEL`                                | Model to use                               | Yes      |
-| `KILOCODE_ORGANIZATION_ID`                      | Organization ID                            | No       |
-| `KILOCODE_OPEN_ROUTER_SPECIFIC_PROVIDER`        | OpenRouter specific provider               | No       |
-| `KILOCODE_OPEN_ROUTER_PROVIDER_DATA_COLLECTION` | Data collection (allow/deny)               | No       |
-| `KILOCODE_OPEN_ROUTER_PROVIDER_SORT`            | Sort preference (price/throughput/latency) | No       |
-| `KILOCODE_OPEN_ROUTER_ZDR`                      | Enable ZDR                                 | No       |
-| `KILOCODE_TESTER_WARNINGS_DISABLED_UNTIL`       | Disable warnings until (timestamp)         | No       |
+| `meowcode_TOKEN`                                | API token                                  | Yes      |
+| `meowcode_MODEL`                                | Model to use                               | Yes      |
+| `meowcode_ORGANIZATION_ID`                      | Organization ID                            | No       |
+| `meowcode_OPEN_ROUTER_SPECIFIC_PROVIDER`        | OpenRouter specific provider               | No       |
+| `meowcode_OPEN_ROUTER_PROVIDER_DATA_COLLECTION` | Data collection (allow/deny)               | No       |
+| `meowcode_OPEN_ROUTER_PROVIDER_SORT`            | Sort preference (price/throughput/latency) | No       |
+| `meowcode_OPEN_ROUTER_ZDR`                      | Enable ZDR                                 | No       |
+| `meowcode_TESTER_WARNINGS_DISABLED_UNTIL`       | Disable warnings until (timestamp)         | No       |
 
 ### Anthropic Provider
 
@@ -160,13 +160,13 @@ For other providers (DeepSeek, Mistral, Groq, etc.), the pattern is similar:
 
 To run the CLI in an ephemeral environment without a config.json file, you need at minimum:
 
-### For Kilocode Provider:
+### For meowcode Provider:
 
 ```bash
-export KILO_PROVIDER_TYPE=kilocode
-export KILOCODE_TOKEN=your-api-token
-export KILOCODE_MODEL=your-model-name
-kilocode
+export KILO_PROVIDER_TYPE=meowcode
+export meowcode_TOKEN=your-api-token
+export meowcode_MODEL=your-model-name
+meowcode
 ```
 
 ### For Anthropic Provider:
@@ -175,7 +175,7 @@ kilocode
 export KILO_PROVIDER_TYPE=anthropic
 export KILO_API_KEY=your-api-key
 export KILO_API_MODEL_ID=claude-3-5-sonnet-20241022
-kilocode
+meowcode
 ```
 
 ### For OpenAI Provider:
@@ -184,7 +184,7 @@ kilocode
 export KILO_PROVIDER_TYPE=openai
 export KILO_OPENAI_API_KEY=your-api-key
 export KILO_OPENAI_MODEL_ID=gpt-4o
-kilocode
+meowcode
 ```
 
 ## Full Configuration Example
@@ -196,10 +196,10 @@ export KILO_TELEMETRY=true
 export KILO_THEME=dark
 
 # Provider configuration
-export KILO_PROVIDER_TYPE=kilocode
-export KILOCODE_TOKEN=your-api-token
-export KILOCODE_MODEL=x-ai/grok-code-fast-1
-export KILOCODE_ORGANIZATION_ID=org-123
+export KILO_PROVIDER_TYPE=meowcode
+export meowcode_TOKEN=your-api-token
+export meowcode_MODEL=x-ai/grok-code-fast-1
+export meowcode_ORGANIZATION_ID=org-123
 
 # Auto-approval settings
 export KILO_AUTO_APPROVAL_ENABLED=true
@@ -209,7 +209,7 @@ export KILO_AUTO_APPROVAL_BROWSER_ENABLED=false
 export KILO_AUTO_APPROVAL_EXECUTE_ALLOWED="ls,cat,echo,pwd,npm,yarn,pnpm"
 export KILO_AUTO_APPROVAL_EXECUTE_DENIED="rm -rf,sudo"
 
-kilocode
+meowcode
 ```
 
 ## Notes

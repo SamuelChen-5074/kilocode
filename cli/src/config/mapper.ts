@@ -1,7 +1,7 @@
 import type { CLIConfig, ProviderConfig } from "./types.js"
 import type { ExtensionState, ProviderSettings, ProviderSettingsEntry } from "../types/messages.js"
 import { logs } from "../services/logs.js"
-import { DEFAULT_MAX_CONCURRENT_FILE_READS } from "@kilocode/core-schemas"
+import { DEFAULT_MAX_CONCURRENT_FILE_READS } from "@meowcode/core-schemas"
 
 export function mapConfigToExtensionState(
 	config: CLIConfig,
@@ -97,8 +97,8 @@ export function mapProviderToApiConfig(provider: ProviderConfig): ProviderSettin
 
 export function getModelIdForProvider(provider: ProviderConfig): string {
 	switch (provider.provider) {
-		case "kilocode":
-			return provider.kilocodeModel || ""
+		case "meowcode":
+			return provider.meowcodeModel || ""
 		case "anthropic":
 			return provider.apiModelId || ""
 		case "openai-native":
@@ -186,7 +186,7 @@ export function mapExtensionStateToConfig(state: ExtensionState, currentConfig?:
 		if (!existingProvider) {
 			const newProvider = {
 				id: providerId,
-				provider: state.apiConfiguration.apiProvider || "kilocode",
+				provider: state.apiConfiguration.apiProvider || "meowcode",
 				...state.apiConfiguration,
 			} as ProviderConfig
 			config.providers.push(newProvider)

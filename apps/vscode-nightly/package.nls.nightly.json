@@ -1,7 +1,7 @@
 {
-	"extension.displayName": "Kilo Code Nightly",
-	"views.contextMenu.label": "Kilo Code Nightly",
-	"views.terminalMenu.label": "Kilo Code Nightly",
-	"views.activitybar.title": "Kilo Code Nightly",
-	"configuration.title": "Kilo Code Nightly"
+	"extension.displayName": "Meow Code Nightly",
+	"views.contextMenu.label": "Meow Code Nightly",
+	"views.terminalMenu.label": "Meow Code Nightly",
+	"views.activitybar.title": "Meow Code Nightly",
+	"configuration.title": "Meow Code Nightly"
 }

@@ -20,8 +20,8 @@ vi.mock("@/i18n/TranslationContext", () => ({
 	}),
 }))
 
-// kilocode_change start: add mocks
-vi.mock("@/kilocode/hooks/useTaskHistory", () => ({
+// meowcode_change start: add mocks
+vi.mock("@/meowcode/hooks/useTaskHistory", () => ({
 	useTaskWithId: () => ({
 		data: [
 			{ id: "task-1", isFavorited: false },
@@ -31,7 +31,7 @@ vi.mock("@/kilocode/hooks/useTaskHistory", () => ({
 		],
 	}),
 }))
-// kilocode_change end
+// meowcode_change end
 
 vi.mock("react-use", () => ({
 	useKeyPress: vi.fn(),

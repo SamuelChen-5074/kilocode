@@ -1,7 +1,7 @@
 /**
  * Tests for the models API command
  *
- * These tests verify the `kilocode models --json` command functionality
+ * These tests verify the `meowcode models --json` command functionality
  * for exposing available models to external tools.
  */
 
@@ -20,7 +20,7 @@ vi.spyOn(console, "log").mockImplementation((msg: string) => {
 describe("models-api command", () => {
 	// Sample router models for testing - used for type validation
 	const _mockRouterModels: RouterModels = {
-		kilocode: {
+		meowcode: {
 			"claude-sonnet-4": {
 				contextWindow: 200000,
 				supportsPromptCache: true,
@@ -75,13 +75,13 @@ describe("models-api command", () => {
 		version: "1.0.0",
 		mode: "code",
 		telemetry: true,
-		provider: "kilocode-1",
+		provider: "meowcode-1",
 		providers: [
 			{
-				id: "kilocode-1",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
-				kilocodeModel: "claude-sonnet-4",
+				id: "meowcode-1",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
+				meowcodeModel: "claude-sonnet-4",
 			},
 			{
 				id: "anthropic-1",
@@ -235,7 +235,7 @@ describe("models-api command", () => {
 	describe("ModelsApiOutput interface", () => {
 		it("should have correct structure", () => {
 			const output: import("../models-api.js").ModelsApiOutput = {
-				provider: "kilocode",
+				provider: "meowcode",
 				currentModel: "claude-sonnet-4",
 				models: [
 					{
@@ -249,7 +249,7 @@ describe("models-api command", () => {
 				],
 			}
 
-			expect(output.provider).toBe("kilocode")
+			expect(output.provider).toBe("meowcode")
 			expect(output.currentModel).toBe("claude-sonnet-4")
 			expect(output.models).toHaveLength(1)
 			expect(output.models[0]?.id).toBe("claude-sonnet-4")
@@ -287,7 +287,7 @@ describe("models-api command", () => {
 
 	describe("router-based providers", () => {
 		const routerProviders = [
-			"kilocode",
+			"meowcode",
 			"openrouter",
 			"ollama",
 			"lmstudio",
@@ -346,7 +346,7 @@ describe("models-api command", () => {
 	describe("output format validation", () => {
 		it("should output valid JSON", () => {
 			const output = {
-				provider: "kilocode",
+				provider: "meowcode",
 				currentModel: "claude-sonnet-4",
 				models: [
 					{
@@ -400,10 +400,10 @@ describe("models-api command", () => {
 })
 
 describe("models-api integration scenarios", () => {
-	describe("kilocode provider", () => {
-		it("should return models with correct structure for kilocode", () => {
+	describe("meowcode provider", () => {
+		it("should return models with correct structure for meowcode", () => {
 			const expectedOutput = {
-				provider: "kilocode",
+				provider: "meowcode",
 				currentModel: "claude-sonnet-4",
 				models: expect.arrayContaining([
 					expect.objectContaining({
@@ -414,7 +414,7 @@ describe("models-api integration scenarios", () => {
 			}
 
 			// This validates the expected output structure
-			expect(expectedOutput.provider).toBe("kilocode")
+			expect(expectedOutput.provider).toBe("meowcode")
 		})
 	})
 

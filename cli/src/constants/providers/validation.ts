@@ -5,7 +5,7 @@ import type { ProviderName } from "../../types/messages.js"
  * Maps each provider to its required fields that must be non-empty when selected.
  */
 export const PROVIDER_REQUIRED_FIELDS: Record<ProviderName, string[]> = {
-	kilocode: ["kilocodeToken", "kilocodeModel"],
+	meowcode: ["meowcodeToken", "meowcodeModel"],
 	anthropic: ["apiKey", "apiModelId"],
 	"openai-native": ["openAiNativeApiKey", "apiModelId"],
 	"openai-codex": ["apiModelId"],

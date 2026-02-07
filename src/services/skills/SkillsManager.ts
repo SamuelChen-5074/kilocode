@@ -8,7 +8,7 @@ import { getGlobalRooDirectory } from "../roo-config"
 import { directoryExists, fileExists } from "../roo-config"
 import { SkillMetadata, SkillContent } from "../../shared/skills"
 import { modes, getAllModes } from "../../shared/modes"
-import { ConfigChangeNotifier } from "../config/ConfigChangeNotifier" // kilocode_change
+import { ConfigChangeNotifier } from "../config/ConfigChangeNotifier" // meowcode_change
 
 // Re-export for convenience
 export type { SkillMetadata, SkillContent }
@@ -18,11 +18,11 @@ export class SkillsManager {
 	private providerRef: WeakRef<ClineProvider>
 	private disposables: vscode.Disposable[] = []
 	private isDisposed = false
-	private configChangeNotifier: ConfigChangeNotifier // kilocode_change
+	private configChangeNotifier: ConfigChangeNotifier // meowcode_change
 
 	constructor(provider: ClineProvider) {
 		this.providerRef = new WeakRef(provider)
-		this.configChangeNotifier = new ConfigChangeNotifier(provider) // kilocode_change
+		this.configChangeNotifier = new ConfigChangeNotifier(provider) // meowcode_change
 	}
 
 	async initialize(): Promise<void> {
@@ -34,8 +34,8 @@ export class SkillsManager {
 	 * Discover all skills from global and project directories.
 	 * Supports both generic skills (skills/) and mode-specific skills (skills-{mode}/).
 	 * Also supports symlinks:
-	 * - .kilocode/skills can be a symlink to a directory containing skill subdirectories
-	 * - .kilocode/skills/[dirname] can be a symlink to a skill directory
+	 * - .meowcode/skills can be a symlink to a directory containing skill subdirectories
+	 * - .meowcode/skills/[dirname] can be a symlink to a skill directory
 	 */
 	async discoverSkills(): Promise<void> {
 		this.skills.clear()
@@ -45,8 +45,8 @@ export class SkillsManager {
 			await this.scanSkillsDirectory(dir, source, mode)
 		}
 
-		const currentSkills = Array.from(this.skills.values()) // kilocode_change
-		await this.configChangeNotifier.notifyIfChanged("skill", currentSkills) // kilocode_change
+		const currentSkills = Array.from(this.skills.values()) // meowcode_change
+		await this.configChangeNotifier.notifyIfChanged("skill", currentSkills) // meowcode_change
 	}
 
 	/**
@@ -258,7 +258,7 @@ export class SkillsManager {
 		const dirs: Array<{ dir: string; source: "global" | "project"; mode?: string }> = []
 		const globalRooDir = getGlobalRooDirectory()
 		const provider = this.providerRef.deref()
-		const projectRooDir = provider?.cwd ? path.join(provider.cwd, ".kilocode") : null
+		const projectRooDir = provider?.cwd ? path.join(provider.cwd, ".meowcode") : null
 
 		// Get list of modes to check for mode-specific skills
 		const modesList = await this.getAvailableModes()
@@ -315,7 +315,7 @@ export class SkillsManager {
 
 		// Watch for changes in skills directories
 		const globalSkillsDir = path.join(getGlobalRooDirectory(), "skills")
-		const projectSkillsDir = path.join(provider.cwd, ".kilocode", "skills")
+		const projectSkillsDir = path.join(provider.cwd, ".meowcode", "skills")
 
 		// Watch global skills directory
 		this.watchDirectory(globalSkillsDir)
@@ -327,7 +327,7 @@ export class SkillsManager {
 		const modesList = await this.getAvailableModes()
 		for (const mode of modesList) {
 			this.watchDirectory(path.join(getGlobalRooDirectory(), `skills-${mode}`))
-			this.watchDirectory(path.join(provider.cwd, ".kilocode", `skills-${mode}`))
+			this.watchDirectory(path.join(provider.cwd, ".meowcode", `skills-${mode}`))
 		}
 	}
 
@@ -336,11 +336,11 @@ export class SkillsManager {
 			return
 		}
 
-		// kilocode_change start
+		// meowcode_change start
 		// Watch for direct children (skill directories) being added/changed/deleted
 		// When anything changes, we'll rescan and look for SKILL.md files
 		const pattern = new vscode.RelativePattern(dirPath, "*")
-		// kilocode_change end
+		// meowcode_change end
 		const watcher = vscode.workspace.createFileSystemWatcher(pattern)
 
 		watcher.onDidChange(async (uri) => {

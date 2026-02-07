@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// meowcode_change - new file
 /**
  * Unit tests for MCP OAuth Token Storage
  */

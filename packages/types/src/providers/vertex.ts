@@ -6,7 +6,7 @@ export type VertexModelId = keyof typeof vertexModels
 export const vertexDefaultModelId: VertexModelId = "claude-sonnet-4-5@20250929"
 
 export const vertexModels = {
-	// kilocode_change start
+	// meowcode_change start
 	"claude-opus-4-6@vertex": {
 		maxTokens: 128_000,
 		contextWindow: 200_000,
@@ -21,7 +21,7 @@ export const vertexModels = {
 		supportsAdaptiveThinking: true,
 		supportsVerbosity: ["low", "medium", "high", "max"],
 	},
-	// kilocode_change end
+	// meowcode_change end
 	"gemini-3-pro-preview": {
 		maxTokens: 65_536,
 		contextWindow: 1_048_576,

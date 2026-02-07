@@ -5,7 +5,7 @@
 import { generateMessage } from "../ui/utils/messages.js"
 import type { Command, CommandContext, ArgumentProviderContext, ArgumentSuggestion } from "./core/types.js"
 import { formatRelativeTime } from "../utils/time.js"
-import { SessionManager } from "../../../src/shared/kilocode/cli-sessions/core/SessionManager.js"
+import { SessionManager } from "../../../src/shared/meowcode/cli-sessions/core/SessionManager.js"
 
 /**
  * Show current session ID
@@ -201,7 +201,7 @@ async function shareSession(context: CommandContext): Promise<void> {
 		addMessage({
 			...generateMessage(),
 			type: "system",
-			content: `✅ Session shared successfully!\n\n\`https://app.kilo.ai/share/${result.share_id}\``,
+			content: `✅ Session shared successfully!\n\n\`https://app.meow.ai/share/${result.share_id}\``,
 		})
 	} catch (error) {
 		addMessage({

@@ -410,7 +410,7 @@ describe("extension.ts", () => {
 		expect(mockBridgeOrchestratorDisconnect).not.toHaveBeenCalled()
 	})
 
-	// kilocode_change: skip Roo models
+	// meowcode_change: skip Roo models
 	describe.skip("Roo model cache refresh on auth state change (ROO-202)", () => {
 		beforeEach(() => {
 			vi.resetModules()

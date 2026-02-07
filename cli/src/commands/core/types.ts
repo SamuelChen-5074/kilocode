@@ -51,7 +51,7 @@ export interface CommandContext {
 	// Model-related context
 	routerModels: RouterModels | null
 	currentProvider: ProviderConfig | null
-	kilocodeDefaultModel: string
+	meowcodeDefaultModel: string
 	updateProviderModel: (modelId: string) => Promise<void>
 	refreshRouterModels: () => Promise<void>
 	// Provider update function for teams command
@@ -117,7 +117,7 @@ export interface ArgumentProviderCommandContext {
 	config: CLIConfig
 	routerModels: RouterModels | null
 	currentProvider: ProviderConfig | null
-	kilocodeDefaultModel: string
+	meowcodeDefaultModel: string
 	profileData: ProfileData | null
 	profileLoading: boolean
 	updateProviderModel: (modelId: string) => Promise<void>

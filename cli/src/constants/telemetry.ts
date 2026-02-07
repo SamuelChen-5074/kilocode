@@ -1,1 +1,1 @@
-export const KILOCODE_POSTHOG_API_KEY = process.env.KILOCODE_POSTHOG_API_KEY || ""
+export const meowcode_POSTHOG_API_KEY = process.env.meowcode_POSTHOG_API_KEY || ""

@@ -216,9 +216,9 @@ async function handleEnable(context: CommandContext): Promise<void> {
  */
 function getCheckpointsPath(): string {
 	if (process.platform === "win32") {
-		return "%USERPROFILE%\\.kilocode\\cli\\global\\tasks\\*\\checkpoints\\"
+		return "%USERPROFILE%\\.meowcode\\cli\\global\\tasks\\*\\checkpoints\\"
 	}
-	return "~/.kilocode/cli/global/tasks/*/checkpoints/"
+	return "~/.meowcode/cli/global/tasks/*/checkpoints/"
 }
 
 /**

@@ -1,17 +1,17 @@
 /**
  * Authentication Types
  *
- * Re-exports types from @kilocode/core-schemas for runtime validation
+ * Re-exports types from @meowcode/core-schemas for runtime validation
  * and backward compatibility with existing code.
  */
 
 import type { ProviderConfig } from "../config/types.js"
 
-// Re-export Kilocode schemas from core-schemas
-export { kilocodeOrganizationSchema, kilocodeProfileDataSchema } from "@kilocode/core-schemas"
+// Re-export meowcode schemas from core-schemas
+export { meowcodeOrganizationSchema, meowcodeProfileDataSchema } from "@meowcode/core-schemas"
 
-// Re-export Kilocode types from core-schemas
-export type { KilocodeOrganization, KilocodeProfileData } from "@kilocode/core-schemas"
+// Re-export meowcode types from core-schemas
+export type { meowcodeOrganization, meowcodeProfileData } from "@meowcode/core-schemas"
 
 // Device auth (from @roo-code/types via core-schemas)
 export {
@@ -20,7 +20,7 @@ export {
 	type DeviceAuthInitiateResponse,
 	type DeviceAuthPollResponse,
 	type DeviceAuthState,
-} from "@kilocode/core-schemas"
+} from "@meowcode/core-schemas"
 
 /**
  * Result of a successful authentication flow

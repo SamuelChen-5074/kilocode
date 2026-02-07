@@ -134,7 +134,7 @@ vi.mock("vscode", () => {
 		env: {
 			uriScheme: "vscode",
 			language: "en",
-			appName: "Visual Studio Code", // kilocode_change
+			appName: "Visual Studio Code", // meowcode_change
 		},
 		EventEmitter: vi.fn().mockImplementation(() => mockEventEmitter),
 		Disposable: {
@@ -354,7 +354,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			expect(cline.consecutiveMistakeLimit).toBe(3)
@@ -367,7 +367,7 @@ describe("Cline", () => {
 				consecutiveMistakeLimit: 5,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			expect(cline.consecutiveMistakeLimit).toBe(5)
@@ -380,7 +380,7 @@ describe("Cline", () => {
 				consecutiveMistakeLimit: 0,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			expect(cline.consecutiveMistakeLimit).toBe(0)
@@ -393,7 +393,7 @@ describe("Cline", () => {
 				consecutiveMistakeLimit: 0,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			// The toolRepetitionDetector should be initialized with 0 for unlimited mode
@@ -409,7 +409,7 @@ describe("Cline", () => {
 				consecutiveMistakeLimit: 5,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			// The toolRepetitionDetector should be initialized with the same limit
@@ -1451,7 +1451,7 @@ describe("Cline", () => {
 					enableDiff: false,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 
 				expect(task.diffEnabled).toBe(false)
@@ -1472,7 +1472,7 @@ describe("Cline", () => {
 					apiConfiguration: anthropicConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 				// Should use anthropic protocol even with non-claude model
 				expect(anthropicTask.apiConfiguration.apiProvider).toBe("anthropic")
@@ -1487,7 +1487,7 @@ describe("Cline", () => {
 					apiConfiguration: openrouterClaudeConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 				expect(openrouterClaudeTask.apiConfiguration.apiProvider).toBe("openrouter")
 
@@ -1501,7 +1501,7 @@ describe("Cline", () => {
 					apiConfiguration: openrouterGptConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 				expect(openrouterGptTask.apiConfiguration.apiProvider).toBe("openrouter")
 
@@ -1524,7 +1524,7 @@ describe("Cline", () => {
 						apiConfiguration: config,
 						task: "test task",
 						startTask: false,
-						context: mockExtensionContext, // kilocode_change
+						context: mockExtensionContext, // meowcode_change
 					})
 					// Verify the model ID contains claude (case-insensitive)
 					expect(modelId.toLowerCase()).toContain("claude")
@@ -1541,7 +1541,7 @@ describe("Cline", () => {
 					apiConfiguration: undefinedProviderConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 				expect(undefinedProviderTask.apiConfiguration.apiProvider).toBeUndefined()
 
@@ -1554,7 +1554,7 @@ describe("Cline", () => {
 					apiConfiguration: noModelConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 				expect(noModelTask.apiConfiguration.apiProvider).toBe("openai")
 			})
@@ -1692,7 +1692,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			// Spy on emit method
@@ -1717,7 +1717,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			// Mock the dispose method to track cleanup
@@ -1737,7 +1737,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			// Cast to TaskLike to ensure interface compliance
@@ -1762,7 +1762,7 @@ describe("Cline", () => {
 				apiConfiguration: mockApiConfig,
 				task: "test task",
 				startTask: false,
-				context: mockExtensionContext, // kilocode_change
+				context: mockExtensionContext, // meowcode_change
 			})
 
 			// Mock dispose to throw an error
@@ -1793,7 +1793,7 @@ describe("Cline", () => {
 					apiConfiguration: mockApiConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 
 				// Spy on console.error to verify error logging
@@ -1845,7 +1845,7 @@ describe("Cline", () => {
 					apiConfiguration: mockApiConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 
 				// Create a real AbortController and spy on its abort method
@@ -1878,7 +1878,7 @@ describe("Cline", () => {
 					apiConfiguration: mockApiConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 
 				// Ensure no controller exists
@@ -1894,7 +1894,7 @@ describe("Cline", () => {
 					apiConfiguration: mockApiConfig,
 					task: "test task",
 					startTask: false,
-					context: mockExtensionContext, // kilocode_change
+					context: mockExtensionContext, // meowcode_change
 				})
 
 				// Spy on cancelCurrentRequest
@@ -1970,7 +1970,7 @@ describe("Queued message processing after condense", () => {
 			apiConfiguration: apiConfig,
 			task: "initial task",
 			startTask: false,
-			context: provider.context, // kilocode_change
+			context: provider.context, // meowcode_change
 		})
 
 		// Make condense fast + deterministic
@@ -2001,14 +2001,14 @@ describe("Queued message processing after condense", () => {
 			apiConfiguration: apiConfig,
 			task: "task A",
 			startTask: false,
-			context: providerA.context, // kilocode_change
+			context: providerA.context, // meowcode_change
 		})
 		const taskB = new Task({
 			provider: providerB,
 			apiConfiguration: apiConfig,
 			task: "task B",
 			startTask: false,
-			context: providerB.context, // kilocode_change
+			context: providerB.context, // meowcode_change
 		})
 
 		vi.spyOn(taskA as any, "getSystemPrompt").mockResolvedValue("system")

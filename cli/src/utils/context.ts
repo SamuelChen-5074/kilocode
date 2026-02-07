@@ -44,14 +44,14 @@ function getContextWindowFromModel(apiConfig: ProviderSettings | null, routerMod
 				...apiConfig,
 			} as ProviderConfig,
 			routerModels,
-			kilocodeDefaultModel: apiConfig.kilocodeModel || "",
+			meowcodeDefaultModel: apiConfig.meowcodeModel || "",
 		})
 
 		// Get models for the provider
 		const { models } = getModelsByProvider({
 			provider: apiConfig.apiProvider,
 			routerModels,
-			kilocodeDefaultModel: apiConfig.kilocodeModel || "",
+			meowcodeDefaultModel: apiConfig.meowcodeModel || "",
 		})
 
 		// Get model info

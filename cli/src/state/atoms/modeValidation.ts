@@ -1,10 +1,10 @@
 /**
- * Mode validation atoms for Kilocode provider
+ * Mode validation atoms for meowcode provider
  * Validates mode availability when custom modes are updated
  */
 
 import { atom } from "jotai"
-import { validateModeAvailability, getFallbackMode } from "../../services/kilocode/modeValidation.js"
+import { validateModeAvailability, getFallbackMode } from "../../services/meowcode/modeValidation.js"
 import { customModesAtom } from "./extension.js"
 import { modeAtom, providerAtom, setModeAtom } from "./config.js"
 import { addMessageAtom } from "./ui.js"
@@ -21,8 +21,8 @@ export const validateModeOnCustomModesUpdateAtom = atom(null, async (get, set) =
 	const currentMode = get(modeAtom)
 	const currentProvider = get(providerAtom)
 
-	// Only validate for Kilocode provider
-	if (!currentProvider || currentProvider.provider !== "kilocode") {
+	// Only validate for meowcode provider
+	if (!currentProvider || currentProvider.provider !== "meowcode") {
 		return
 	}
 
@@ -41,7 +41,7 @@ export const validateModeOnCustomModesUpdateAtom = atom(null, async (get, set) =
 	await set(setModeAtom, fallbackMode)
 
 	// Get organization name for message
-	const orgName = currentProvider.kilocodeOrganizationId ? "this organization" : "Personal"
+	const orgName = currentProvider.meowcodeOrganizationId ? "this organization" : "Personal"
 	const cliMessage: CliMessage = generateModeFallbackMessage({
 		previousMode: currentMode,
 		newMode: fallbackMode,

@@ -45,7 +45,7 @@ export function createMockContext(overrides: Partial<CommandContext> = {}): Comm
 		isParallelMode: false,
 		routerModels: null,
 		currentProvider: null,
-		kilocodeDefaultModel: "",
+		meowcodeDefaultModel: "",
 		updateProviderModel: vi.fn().mockResolvedValue(undefined),
 		refreshRouterModels: vi.fn().mockResolvedValue(undefined),
 		updateProvider: vi.fn().mockResolvedValue(undefined),

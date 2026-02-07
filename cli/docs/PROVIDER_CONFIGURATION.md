@@ -1,6 +1,6 @@
 # Provider Configuration Guide
 
-This guide provides detailed information on how to configure each provider in Kilo Code CLI. Each provider has specific configuration requirements and optional settings that can be customized to suit your needs.
+This guide provides detailed information on how to configure each provider in Meow Code CLI. Each provider has specific configuration requirements and optional settings that can be customized to suit your needs.
 
 ## Table of Contents
 
@@ -8,7 +8,7 @@ This guide provides detailed information on how to configure each provider in Ki
 - [Configuration Methods](#configuration-methods)
 - [Common Parameters](#common-parameters)
 - [Provider Details](#provider-details)
-    - [Kilo Code](#kilocode)
+    - [Meow Code](#meowcode)
     - [Anthropic](#anthropic)
     - [OpenAI Native](#openai-native)
     - [OpenRouter](#openrouter)
@@ -52,13 +52,13 @@ This guide provides detailed information on how to configure each provider in Ki
 
 ## Introduction
 
-Kilo Code CLI supports multiple AI providers, each with their own configuration requirements. This document details the configuration fields for each provider, including required and optional parameters.
+Meow Code CLI supports multiple AI providers, each with their own configuration requirements. This document details the configuration fields for each provider, including required and optional parameters.
 
 ## Configuration Methods
 
 You can configure providers using:
 
-1. **Interactive CLI**: Run `kilocode config` to configure providers interactively
+1. **Interactive CLI**: Run `meowcode config` to configure providers interactively
 2. **Configuration File**: Edit your configuration file directly (typically located in your user config directory)
 3. **Environment Variables**: Some providers support environment variable configuration
 
@@ -77,20 +77,20 @@ You can configure providers using:
 
 ## Provider Details
 
-### kilocode
+### meowcode
 
-The official Kilo Code provider for accessing Kilo Code's managed AI services.
+The official Meow Code provider for accessing Meow Code's managed AI services.
 
-**Description**: Access Kilo Code's managed AI infrastructure with support for multiple models and organizations.
+**Description**: Access Meow Code's managed AI infrastructure with support for multiple models and organizations.
 
 **Required Fields**:
 
-- `kilocodeToken` (password): Your Kilo Code authentication token
-- `kilocodeModel` (text): The model to use (default: `anthropic/claude-sonnet-4.5`)
+- `meowcodeToken` (password): Your Meow Code authentication token
+- `meowcodeModel` (text): The model to use (default: `anthropic/claude-sonnet-4.5`)
 
 **Optional Fields**:
 
-- `kilocodeOrganizationId` (text): Organization ID for team accounts (leave empty for personal use)
+- `meowcodeOrganizationId` (text): Organization ID for team accounts (leave empty for personal use)
 - `openRouterSpecificProvider` (text): Specific OpenRouter provider to use when routing through OpenRouter
 - `openRouterProviderDataCollection` (text): OpenRouter provider data collection preference
     - `allow`: Allow data collection by the provider
@@ -106,10 +106,10 @@ The official Kilo Code provider for accessing Kilo Code's managed AI services.
 ```json
 {
 	"id": "default",
-	"provider": "kilocode",
-	"kilocodeToken": "your-token-here",
-	"kilocodeModel": "anthropic/claude-sonnet-4",
-	"kilocodeOrganizationId": "org-123456"
+	"provider": "meowcode",
+	"meowcodeToken": "your-token-here",
+	"meowcodeModel": "anthropic/claude-sonnet-4",
+	"meowcodeOrganizationId": "org-123456"
 }
 ```
 
@@ -117,7 +117,7 @@ The official Kilo Code provider for accessing Kilo Code's managed AI services.
 
 **Notes**:
 
-- OpenRouter-related fields are used when Kilocode routes requests through OpenRouter
+- OpenRouter-related fields are used when meowcode routes requests through OpenRouter
 - Zero Data Retention (ZDR) ensures that no request data is stored by OpenRouter
 
 ---
@@ -874,7 +874,7 @@ OpenAI API integration (alternative configuration).
 	"openAiModelId": "gpt-4o",
 	"openAiHeaders": {
 		"X-Organization-ID": "org-123456",
-		"X-Request-Source": "kilocode-cli"
+		"X-Request-Source": "meowcode-cli"
 	}
 }
 ```
@@ -1714,13 +1714,13 @@ MiniMax AI platform.
 
 ## Additional Resources
 
-- [Kilo Code Documentation](https://docs.kilocode.com/)
+- [Meow Code Documentation](https://docs.meowcode.com/)
 - [Configuration Schema](../src/config/schema.json)
 
 ## Support
 
 For issues or questions about provider configuration:
 
-- Open an issue on [GitHub](https://github.com/kilo-org/kilocode)
-- Join our [Discord community](https://discord.gg/kilocode)
-- Check the [FAQ](https://docs.kilocode.com/faq)
+- Open an issue on [GitHub](https://github.com/Meow-Org/meowcode)
+- Join our [Discord community](https://discord.gg/meowcode)
+- Check the [FAQ](https://docs.meowcode.com/faq)

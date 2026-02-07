@@ -29,11 +29,11 @@ async function main() {
 		format: "cjs",
 		sourcesContent: false,
 		platform: "node",
-		// kilocode_change start: for ps-list
+		// meowcode_change start: for ps-list
 		banner: {
 			js: "const __importMetaUrl = typeof __filename !== 'undefined' ? require('url').pathToFileURL(__filename).href : undefined;",
 		},
-		// kilocode_change end
+		// meowcode_change end
 	}
 
 	const srcDir = __dirname
@@ -49,7 +49,7 @@ async function main() {
 	 * @type {import('esbuild').Plugin[]}
 	 */
 	const plugins = [
-		// kilocode_change start
+		// meowcode_change start
 		{
 			name: "import-meta-url-plugin",
 			setup(build) {
@@ -66,7 +66,7 @@ async function main() {
 				})
 			},
 		},
-		// kilocode_change end
+		// meowcode_change end
 		{
 			name: "copyFiles",
 			setup(build) {
@@ -150,7 +150,7 @@ async function main() {
 		// global-agent must be external because it dynamically patches Node.js http/https modules
 		// which breaks when bundled. It needs access to the actual Node.js module instances.
 		// undici must be bundled because our VSIX is packaged with `--no-dependencies`.
-		external: ["vscode", "esbuild", "global-agent", "@lancedb/lancedb"], // kilocode_change: add @lancedb/lancedb
+		external: ["vscode", "esbuild", "global-agent", "@lancedb/lancedb"], // meowcode_change: add @lancedb/lancedb
 	}
 
 	/**
@@ -162,7 +162,7 @@ async function main() {
 		outdir: "dist/workers",
 	}
 
-	// kilocode_change start - agent-runtime process bundle
+	// meowcode_change start - agent-runtime process bundle
 	/**
 	 * Agent Runtime Process Bundle
 	 *
@@ -193,30 +193,30 @@ async function main() {
 						const packagePath = path.join(srcDir, "..", "packages", packageName.replace("@roo-code/", ""))
 						return { path: path.join(packagePath, "src/index.ts") }
 					})
-					build.onResolve({ filter: /^@kilocode\// }, (args) => {
+					build.onResolve({ filter: /^@meowcode\// }, (args) => {
 						const packageName = args.path
-						const packagePath = path.join(srcDir, "..", "packages", packageName.replace("@kilocode/", ""))
+						const packagePath = path.join(srcDir, "..", "packages", packageName.replace("@meowcode/", ""))
 						return { path: path.join(packagePath, "src/index.ts") }
 					})
 				},
 			},
 		],
 	}
-	// kilocode_change end
+	// meowcode_change end
 
-	const [extensionCtx, workerCtx, agentRuntimeCtx] = await Promise.all([ // kilocode_change
+	const [extensionCtx, workerCtx, agentRuntimeCtx] = await Promise.all([ // meowcode_change
 		esbuild.context(extensionConfig),
 		esbuild.context(workerConfig),
-		esbuild.context(agentRuntimeProcessConfig), // kilocode_change
+		esbuild.context(agentRuntimeProcessConfig), // meowcode_change
 	])
 
 	if (watch) {
-		await Promise.all([extensionCtx.watch(), workerCtx.watch(), agentRuntimeCtx.watch()]) // kilocode_change
+		await Promise.all([extensionCtx.watch(), workerCtx.watch(), agentRuntimeCtx.watch()]) // meowcode_change
 		copyLocales(srcDir, distDir)
 		setupLocaleWatcher(srcDir, distDir)
 	} else {
-		await Promise.all([extensionCtx.rebuild(), workerCtx.rebuild(), agentRuntimeCtx.rebuild()]) // kilocode_change
-		await Promise.all([extensionCtx.dispose(), workerCtx.dispose(), agentRuntimeCtx.dispose()]) // kilocode_change
+		await Promise.all([extensionCtx.rebuild(), workerCtx.rebuild(), agentRuntimeCtx.rebuild()]) // meowcode_change
+		await Promise.all([extensionCtx.dispose(), workerCtx.dispose(), agentRuntimeCtx.dispose()]) // meowcode_change
 	}
 }
 

@@ -1,5 +1,5 @@
 /**
- * Hook for managing Kilocode profile and balance data
+ * Hook for managing meowcode profile and balance data
  */
 
 import { useSetAtom, useAtomValue } from "jotai"
@@ -48,7 +48,7 @@ export interface UseProfileReturn {
 }
 
 /**
- * Hook for managing Kilocode profile and balance data
+ * Hook for managing meowcode profile and balance data
  *
  * Provides access to profile data, balance, organizations, and methods to fetch data.
  * Automatically handles loading states and errors.
@@ -76,8 +76,8 @@ export function useProfile(): UseProfileReturn {
 
 	// Get current organization
 	const currentOrganization =
-		currentProvider?.kilocodeOrganizationId && typeof currentProvider.kilocodeOrganizationId === "string"
-			? getCurrentOrganization(currentProvider.kilocodeOrganizationId)
+		currentProvider?.meowcodeOrganizationId && typeof currentProvider.meowcodeOrganizationId === "string"
+			? getCurrentOrganization(currentProvider.meowcodeOrganizationId)
 			: null
 
 	/**
@@ -118,12 +118,12 @@ export function useProfile(): UseProfileReturn {
 	// Track if initial fetch has been triggered
 	const initialFetchTriggered = useRef(false)
 
-	// Automatically fetch profile and balance data on mount if using Kilocode provider
+	// Automatically fetch profile and balance data on mount if using meowcode provider
 	useEffect(() => {
 		if (
 			!initialFetchTriggered.current &&
-			currentProvider?.provider === "kilocode" &&
-			currentProvider?.kilocodeToken &&
+			currentProvider?.provider === "meowcode" &&
+			currentProvider?.meowcodeToken &&
 			!profileData &&
 			!profileLoading
 		) {

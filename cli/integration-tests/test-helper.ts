@@ -1,5 +1,5 @@
 /**
- * Integration test helper utilities for Kilo Code CLI
+ * Integration test helper utilities for Meow Code CLI
  * Inspired by google-gemini/gemini-cli test infrastructure
  */
 
@@ -203,7 +203,7 @@ export class TestRig {
 
 	setupTestDir() {
 		const sanitizedName = sanitizeTestName(this.testName)
-		const baseDir = join(tmpdir(), "kilocode-cli-tests")
+		const baseDir = join(tmpdir(), "meowcode-cli-tests")
 		this.testDir = join(baseDir, sanitizedName)
 
 		mkdirSync(this.testDir, { recursive: true })
@@ -286,9 +286,9 @@ export class TestRig {
 			FORCE_COLOR: "1",
 			KILO_EPHEMERAL_MODE: "true",
 			KILO_DISABLE_SESSIONS: "true",
-			KILO_PROVIDER_TYPE: "kilocode",
-			KILOCODE_MODEL: "anthropic/claude-sonnet-4.5",
-			KILOCODE_TOKEN: "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+			KILO_PROVIDER_TYPE: "meowcode",
+			meowcode_MODEL: "anthropic/claude-sonnet-4.5",
+			meowcode_TOKEN: "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
 			...process.env,
 			...env,
 			...options.env,

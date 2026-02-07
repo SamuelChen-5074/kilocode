@@ -7,10 +7,10 @@ import { EmbedderProvider } from "./manager"
 export interface CodeIndexConfig {
 	isConfigured: boolean
 	embedderProvider: EmbedderProvider
-	// kilocode_change start
+	// meowcode_change start
 	vectorStoreProvider?: "lancedb" | "qdrant"
 	lancedbVectorStoreDirectoryPlaceholder?: string
-	// kilocode_change end
+	// meowcode_change end
 	modelId?: string
 	modelDimension?: number // Generic dimension property for all providers
 	openAiOptions?: ApiHandlerOptions
@@ -25,10 +25,10 @@ export interface CodeIndexConfig {
 	qdrantApiKey?: string
 	searchMinScore?: number
 	searchMaxResults?: number
-	// kilocode_change start
+	// meowcode_change start
 	embeddingBatchSize?: number
 	scannerMaxBatchRetries?: number
-	// kilocode_change end
+	// meowcode_change end
 }
 
 /**
@@ -38,10 +38,10 @@ export type PreviousConfigSnapshot = {
 	enabled: boolean
 	configured: boolean
 	embedderProvider: EmbedderProvider
-	// kilocode_change start
+	// meowcode_change start
 	vectorStoreProvider?: "lancedb" | "qdrant"
 	lancedbVectorStoreDirectory?: string
-	// kilocode_change end
+	// meowcode_change end
 	modelId?: string
 	modelDimension?: number // Generic dimension property
 	openAiKey?: string

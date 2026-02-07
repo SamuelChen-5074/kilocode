@@ -1,12 +1,12 @@
-// kilocode_change new file
+// meowcode_change new file
 import { modelIdKeysByProvider, ProviderName } from "@roo-code/types"
 import { ApiHandler, buildApiHandler, FimHandler } from "../../api"
 import { ProviderSettingsManager } from "../../core/config/ProviderSettingsManager"
 import { OpenRouterHandler } from "../../api/providers"
 import { CompletionUsage } from "../../api/providers/openrouter"
 import { ApiStreamChunk } from "../../api/transform/stream"
-import { AUTOCOMPLETE_PROVIDER_MODELS, checkKilocodeBalance } from "./utils/kilocode-utils"
-import { KilocodeOpenrouterHandler } from "../../api/providers/kilocode-openrouter"
+import { AUTOCOMPLETE_PROVIDER_MODELS, checkmeowcodeBalance } from "./utils/meowcode-utils"
+import { meowcodeOpenrouterHandler } from "../../api/providers/meowcode-openrouter"
 import { PROVIDERS } from "../../../webview-ui/src/components/settings/constants"
 import { ResponseMetaData } from "./types"
 
@@ -29,7 +29,7 @@ export class GhostModel {
 	public profileType: string | null = null
 	private currentProvider: ProviderName | null = null
 	public loaded = false
-	public hasKilocodeProfileWithNoBalance = false
+	public hasmeowcodeProfileWithNoBalance = false
 
 	constructor(apiHandler: ApiHandler | null = null) {
 		if (apiHandler) {
@@ -43,7 +43,7 @@ export class GhostModel {
 		this.profileType = null
 		this.currentProvider = null
 		this.loaded = false
-		this.hasKilocodeProfileWithNoBalance = false
+		this.hasmeowcodeProfileWithNoBalance = false
 	}
 
 	public async reload(providerSettingsManager: ProviderSettingsManager): Promise<boolean> {
@@ -67,13 +67,13 @@ export class GhostModel {
 			if (!selectedProfile) continue
 			const profile = await providerSettingsManager.getProfile({ id: selectedProfile.id })
 
-			if (provider === "kilocode") {
+			if (provider === "meowcode") {
 				// For all other providers, assume they are usable
-				if (!profile.kilocodeToken) continue
-				const hasBalance = await checkKilocodeBalance(profile.kilocodeToken, profile.kilocodeOrganizationId)
+				if (!profile.meowcodeToken) continue
+				const hasBalance = await checkmeowcodeBalance(profile.meowcodeToken, profile.meowcodeOrganizationId)
 				if (!hasBalance) {
-					// Track that we found a kilocode profile but it has no balance
-					this.hasKilocodeProfileWithNoBalance = true
+					// Track that we found a meowcode profile but it has no balance
+					this.hasmeowcodeProfileWithNoBalance = true
 					continue
 				}
 			}
@@ -212,7 +212,7 @@ export class GhostModel {
 	}
 
 	public getRolloutHash_IfLoggedInToKilo(): number | undefined {
-		return this.apiHandler instanceof KilocodeOpenrouterHandler ? this.apiHandler.getRolloutHash() : undefined
+		return this.apiHandler instanceof meowcodeOpenrouterHandler ? this.apiHandler.getRolloutHash() : undefined
 	}
 
 	public hasValidCredentials(): boolean {

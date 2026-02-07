@@ -12,7 +12,7 @@ import { fileExistsAtPath } from "../../utils/fs"
 import { EXPERIMENT_IDS, experiments } from "../../shared/experiments"
 import { sanitizeUnifiedDiff, computeDiffStats } from "../diff/stats"
 import type { ToolUse } from "../../shared/tools"
-import { trackContribution } from "../../services/contribution-tracking/ContributionTrackingService" // kilocode_change
+import { trackContribution } from "../../services/contribution-tracking/ContributionTrackingService" // meowcode_change
 
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 
@@ -436,7 +436,7 @@ export class EditFileTool extends BaseTool<"edit_file"> {
 
 			const didApprove = await askApproval("tool", completeMessage, undefined, isWriteProtected)
 
-			// kilocode_change start
+			// meowcode_change start
 			// Track contribution (fire-and-forget)
 			trackContribution({
 				cwd: task.cwd,
@@ -445,10 +445,10 @@ export class EditFileTool extends BaseTool<"edit_file"> {
 				newContent: newContent,
 				status: didApprove ? "accepted" : "rejected",
 				taskId: task.taskId,
-				organizationId: state?.apiConfiguration?.kilocodeOrganizationId,
-				kilocodeToken: state?.apiConfiguration?.kilocodeToken || "",
+				organizationId: state?.apiConfiguration?.meowcodeOrganizationId,
+				meowcodeToken: state?.apiConfiguration?.meowcodeToken || "",
 			})
-			// kilocode_change end
+			// meowcode_change end
 
 			if (!didApprove) {
 				// Revert changes if diff view was shown

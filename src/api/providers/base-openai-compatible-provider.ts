@@ -11,7 +11,7 @@ import { convertToOpenAiMessages } from "../transform/openai-format"
 import type { SingleCompletionHandler, ApiHandlerCreateMessageMetadata } from "../index"
 import { DEFAULT_HEADERS } from "./constants"
 import { BaseProvider } from "./base-provider"
-import { verifyFinishReason } from "./kilocode/verifyFinishReason"
+import { verifyFinishReason } from "./meowcode/verifyFinishReason"
 import { handleOpenAIError } from "./utils/openai-error-handler"
 import { calculateApiCostOpenAI } from "../../shared/cost"
 import { getApiRequestTimeout } from "./utils/timeout-config"
@@ -133,7 +133,7 @@ export abstract class BaseOpenAiCompatibleProvider<ModelName extends string>
 		const activeToolCallIds = new Set<string>()
 
 		for await (const chunk of stream) {
-			verifyFinishReason(chunk.choices?.[0]) // kilocode_change
+			verifyFinishReason(chunk.choices?.[0]) // meowcode_change
 
 			// Check for provider-specific error responses (e.g., MiniMax base_resp)
 			const chunkAny = chunk as any

@@ -7,7 +7,7 @@ import axios from "axios"
 import {
 	type ProviderSettingsEntry,
 	type ClineMessage,
-	openRouterDefaultModelId, // kilocode_change: openRouterDefaultModelId
+	openRouterDefaultModelId, // meowcode_change: openRouterDefaultModelId
 	type ExtensionMessage,
 	type ExtensionState,
 	ORGANIZATION_ALLOW_ALL,
@@ -160,7 +160,7 @@ vi.mock("vscode", () => ({
 		showWarningMessage: vi.fn(),
 		showErrorMessage: vi.fn(),
 		onDidChangeActiveTextEditor: vi.fn(() => ({ dispose: vi.fn() })),
-		createTextEditorDecorationType: vi.fn(() => ({ dispose: vi.fn() })), // kilocode_change
+		createTextEditorDecorationType: vi.fn(() => ({ dispose: vi.fn() })), // meowcode_change
 	},
 	workspace: {
 		getConfiguration: vi.fn().mockReturnValue({
@@ -178,7 +178,7 @@ vi.mock("vscode", () => ({
 	env: {
 		uriScheme: "vscode",
 		language: "en",
-		uiKind: 1, // kilocode_change Desktop
+		uiKind: 1, // meowcode_change Desktop
 		appName: "Visual Studio Code",
 	},
 	ExtensionMode: {
@@ -186,14 +186,14 @@ vi.mock("vscode", () => ({
 		Development: 2,
 		Test: 3,
 	},
-	// kilocode_change start
+	// meowcode_change start
 	UIKind: {
 		1: "Desktop",
 		2: "Web",
 		Desktop: 1,
 		Web: 2,
 	},
-	// kilocode_change end
+	// meowcode_change end
 	version: "1.85.0",
 }))
 
@@ -347,7 +347,7 @@ vi.mock("@roo-code/cloud", () => ({
 	getRooCodeApiUrl: vi.fn().mockReturnValue("https://app.roocode.com"),
 }))
 
-vi.mock("../../../shared/kilocode/cli-sessions/core/SessionManager", () => ({
+vi.mock("../../../shared/meowcode/cli-sessions/core/SessionManager", () => ({
 	SessionManager: {
 		init: vi.fn().mockReturnValue({
 			startTimer: vi.fn(),
@@ -540,7 +540,7 @@ describe("ClineProvider", () => {
 
 		// Verify Content Security Policy contains the necessary PostHog domains
 		expect(mockWebviewView.webview.html).toContain(
-			// kilocode_change: added localhost:3000
+			// meowcode_change: added localhost:3000
 			"connect-src vscode-webview://test-csp-source https://* http://localhost:3000 https://api.requesty.ai https://us.i.posthog.com https://us-assets.i.posthog.com",
 		)
 
@@ -560,17 +560,17 @@ describe("ClineProvider", () => {
 			version: "1.0.0",
 			isBrowserSessionActive: false,
 			clineMessages: [],
-			taskHistoryFullLength: 0, // kilocode_change
-			taskHistoryVersion: 0, // kilocode_change
+			taskHistoryFullLength: 0, // meowcode_change
+			taskHistoryVersion: 0, // meowcode_change
 			shouldShowAnnouncement: false,
 			apiConfiguration: {
-				// kilocode_change start
-				apiProvider: "kilocode",
-				kilocodeModel: openRouterDefaultModelId,
-				kilocodeToken: "kilocode-token",
-				// kilocode_change end
+				// meowcode_change start
+				apiProvider: "meowcode",
+				meowcodeModel: openRouterDefaultModelId,
+				meowcodeToken: "meowcode-token",
+				// meowcode_change end
 			},
-			kilocodeDefaultModel: openRouterDefaultModelId,
+			meowcodeDefaultModel: openRouterDefaultModelId,
 			customInstructions: undefined,
 			alwaysAllowReadOnly: false,
 			alwaysAllowReadOnlyOutsideWorkspace: false,
@@ -607,7 +607,7 @@ describe("ClineProvider", () => {
 			enableSubfolderRules: false,
 			renderContext: "sidebar",
 			maxReadFileLine: 500,
-			showAutoApproveMenu: false, // kilocode_change
+			showAutoApproveMenu: false, // meowcode_change
 			maxImageFileSize: 5,
 			maxTotalImageSize: 20,
 			cloudUserInfo: null,
@@ -800,7 +800,7 @@ describe("ClineProvider", () => {
 		expect(state).toHaveProperty("alwaysAllowWrite")
 		expect(state).toHaveProperty("alwaysAllowExecute")
 		expect(state).toHaveProperty("alwaysAllowBrowser")
-		// expect(state).toHaveProperty("taskHistory") // kilocode_change
+		// expect(state).toHaveProperty("taskHistory") // meowcode_change
 		expect(state).toHaveProperty("soundEnabled")
 		expect(state).toHaveProperty("ttsEnabled")
 		expect(state).toHaveProperty("diffEnabled")
@@ -1180,13 +1180,13 @@ describe("ClineProvider", () => {
 			listConfig: vi.fn().mockResolvedValue([{ name: "test-config", id: "test-id", apiProvider: "anthropic" }]),
 			saveConfig: vi.fn().mockResolvedValue("test-id"),
 			setModeConfig: vi.fn(),
-			// kilocode_change start
+			// meowcode_change start
 			getProfile: vi.fn().mockResolvedValue({
 				name: "test-config",
 				apiProvider: "anthropic",
 				id: "test-id",
 			}),
-			//kilocode_change end
+			//meowcode_change end
 		} as any
 
 		// Update API configuration
@@ -1196,10 +1196,10 @@ describe("ClineProvider", () => {
 			apiConfiguration: { apiProvider: "anthropic" },
 		})
 
-		// kilocode_change start
+		// meowcode_change start
 		// upsertApiConfiguration now passes activate=false, so setModeConfig should NOT be called
 		expect(provider.providerSettingsManager.setModeConfig).not.toHaveBeenCalled()
-		// kilocode_change end
+		// meowcode_change end
 	})
 
 	test("file content includes line numbers", async () => {
@@ -2071,14 +2071,14 @@ describe("ClineProvider", () => {
 				listConfig: vi
 					.fn()
 					.mockResolvedValue([{ name: "test-config", id: "test-id", apiProvider: "anthropic" }]),
-				// kilocode_change start
+				// meowcode_change start
 				getProfile: vi.fn().mockResolvedValue({
 					name: "test-config",
 					apiProvider: "anthropic",
 					apiKey: "test-key",
 					id: "test-id",
 				}),
-				// kilocode_change end
+				// meowcode_change end
 			} as any
 
 			const testApiConfig = {
@@ -2101,10 +2101,10 @@ describe("ClineProvider", () => {
 				{ name: "test-config", id: "test-id", apiProvider: "anthropic" },
 			])
 
-			// kilocode_change start
+			// meowcode_change start
 			// currentApiConfigName should NOT be updated when activate=false
 			expect(mockContext.globalState.update).not.toHaveBeenCalledWith("currentApiConfigName", "test-config")
-			// kilocode_change end
+			// meowcode_change end
 
 			// Verify state was posted to webview
 			expect(mockPostMessage).toHaveBeenCalledWith(expect.objectContaining({ type: "state" }))
@@ -2114,7 +2114,7 @@ describe("ClineProvider", () => {
 			await provider.resolveWebviewView(mockWebviewView)
 			const messageHandler = (mockWebviewView.webview.onDidReceiveMessage as any).mock.calls[0][0]
 
-			// kilocode_change start
+			// meowcode_change start
 			// Mock saveConfig to throw an error to test error handling
 			;(provider as any).providerSettingsManager = {
 				setModeConfig: vi.fn(),
@@ -2129,7 +2129,7 @@ describe("ClineProvider", () => {
 					id: "test-id",
 				}),
 			} as any
-			// kilocode_change end
+			// meowcode_change end
 
 			// Setup Task instance with auto-mock from the top of the file
 			const mockCline = new Task(defaultTaskOptions) // Create a new mocked instance
@@ -2153,13 +2153,13 @@ describe("ClineProvider", () => {
 			)
 			expect(vscode.window.showErrorMessage).toHaveBeenCalledWith("errors.create_api_config")
 
-			// kilocode_change start
+			// meowcode_change start
 			// // Verify state was still updated
 			// expect(mockContext.globalState.update).toHaveBeenCalledWith("listApiConfigMeta", [
 			// 	{ name: "test-config", id: "test-id", apiProvider: "anthropic" },
 			// ])
 			// expect(mockContext.globalState.update).toHaveBeenCalledWith("currentApiConfigName", "test-config")
-			// kilocode_change end
+			// meowcode_change end
 		})
 
 		test("handles successful saveApiConfiguration", async () => {
@@ -2366,13 +2366,13 @@ describe("Project MCP Settings", () => {
 		})
 
 		// Check that fs.mkdir was called with the correct path
-		expect(mockedFs.mkdir).toHaveBeenCalledWith("/test/workspace/.kilocode", { recursive: true })
+		expect(mockedFs.mkdir).toHaveBeenCalledWith("/test/workspace/.meowcode", { recursive: true })
 
 		// Verify file was created with default content
 		expect(safeWriteJson).toHaveBeenCalledWith("/test/workspace/.roo/mcp.json", { mcpServers: {} })
 
 		// Check that openFile was called
-		expect(openFileSpy).toHaveBeenCalledWith("/test/workspace/.kilocode/mcp.json")
+		expect(openFileSpy).toHaveBeenCalledWith("/test/workspace/.meowcode/mcp.json")
 	})
 
 	test("handles openProjectMcpSettings when workspace is not open", async () => {
@@ -2407,8 +2407,8 @@ describe("Project MCP Settings", () => {
 
 		// Verify error message was shown
 		expect(vscode.window.showErrorMessage).toHaveBeenCalledWith(
-			// kilocode_change
-			expect.stringContaining("Failed to create or open .kilocode/mcp.json"),
+			// meowcode_change
+			expect.stringContaining("Failed to create or open .meowcode/mcp.json"),
 		)
 	})
 })
@@ -2480,7 +2480,7 @@ vi.mock("../../../api/providers/fetchers/modelCache", () => ({
 }))
 
 describe.skip("getTelemetryProperties", () => {
-	// kilocode_change: skip suite
+	// meowcode_change: skip suite
 	let defaultTaskOptions: TaskOptions
 	let provider: ClineProvider
 	let mockContext: vscode.ExtensionContext
@@ -2721,14 +2721,14 @@ describe("ClineProvider - Router Models", () => {
 				unboundApiKey: "unbound-key",
 				litellmApiKey: "litellm-key",
 				litellmBaseUrl: "http://localhost:4000",
-				// kilocode_change start
+				// meowcode_change start
 				geminiApiKey: "gemini-key",
 				googleGeminiBaseUrl: "https://gemini.example.com",
 				nanoGptApiKey: "nano-gpt-key",
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
 				inceptionLabsApiKey: "inception-key",
 				inceptionLabsBaseUrl: "https://api.inceptionlabs.ai/v1/",
-				// kilocode_change end
+				// meowcode_change end
 			},
 		} as any)
 
@@ -2753,8 +2753,8 @@ describe("ClineProvider - Router Models", () => {
 		await messageHandler({ type: "requestRouterModels" })
 
 		// Verify getModels was called for each provider with correct options
-		expect(getModels).toHaveBeenCalledWith({ provider: "openrouter", apiKey: "openrouter-key" }) // kilocode_change: apiKey
-		// kilocode_change start
+		expect(getModels).toHaveBeenCalledWith({ provider: "openrouter", apiKey: "openrouter-key" }) // meowcode_change: apiKey
+		// meowcode_change start
 		expect(getModels).toHaveBeenCalledWith({
 			provider: "gemini",
 			apiKey: "gemini-key",
@@ -2766,9 +2766,9 @@ describe("ClineProvider - Router Models", () => {
 			apiKey: "inception-key",
 			baseUrl: "https://api.inceptionlabs.ai/v1/",
 		})
-		// kilocode_change end
+		// meowcode_change end
 		expect(getModels).toHaveBeenCalledWith({ provider: "requesty", apiKey: "requesty-key" })
-		expect(getModels).toHaveBeenCalledWith({ provider: "glama" }) // kilocode_change
+		expect(getModels).toHaveBeenCalledWith({ provider: "glama" }) // meowcode_change
 		expect(getModels).toHaveBeenCalledWith({ provider: "unbound", apiKey: "unbound-key" })
 		expect(getModels).toHaveBeenCalledWith({ provider: "vercel-ai-gateway" })
 		expect(getModels).toHaveBeenCalledWith({ provider: "deepinfra" })
@@ -2791,22 +2791,22 @@ describe("ClineProvider - Router Models", () => {
 			routerModels: {
 				deepinfra: mockModels,
 				openrouter: mockModels,
-				gemini: mockModels, // kilocode_change
+				gemini: mockModels, // meowcode_change
 				requesty: mockModels,
-				glama: mockModels, // kilocode_change
-				synthetic: mockModels, // kilocode_change
+				glama: mockModels, // meowcode_change
+				synthetic: mockModels, // meowcode_change
 				unbound: mockModels,
 				roo: mockModels,
 				chutes: mockModels,
 				litellm: mockModels,
-				kilocode: mockModels,
-				"nano-gpt": mockModels, // kilocode_change
-				ollama: mockModels, // kilocode_change
+				meowcode: mockModels,
+				"nano-gpt": mockModels, // meowcode_change
+				ollama: mockModels, // meowcode_change
 				lmstudio: {},
 				"vercel-ai-gateway": mockModels,
-				ovhcloud: mockModels, // kilocode_change
-				inception: mockModels, // kilocode_change
-				"sap-ai-core": {}, // kilocode_change
+				ovhcloud: mockModels, // meowcode_change
+				inception: mockModels, // meowcode_change
+				"sap-ai-core": {}, // meowcode_change
 				huggingface: {},
 				"io-intelligence": {},
 			},
@@ -2822,20 +2822,20 @@ describe("ClineProvider - Router Models", () => {
 			apiConfiguration: {
 				openRouterApiKey: "openrouter-key",
 				requestyApiKey: "requesty-key",
-				glamaApiKey: "glama-key", // kilocode_change
+				glamaApiKey: "glama-key", // meowcode_change
 				unboundApiKey: "unbound-key",
 				litellmApiKey: "litellm-key",
 				litellmBaseUrl: "http://localhost:4000",
-				// kilocode_change start
+				// meowcode_change start
 				chutesApiKey: "chutes-key",
 				geminiApiKey: "gemini-key",
 				googleGeminiBaseUrl: "https://gemini.example.com",
-				nanoGptApiKey: "nano-gpt-key", // kilocode_change
+				nanoGptApiKey: "nano-gpt-key", // meowcode_change
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
 				inceptionLabsApiKey: "inception-key",
 				inceptionLabsBaseUrl: "https://api.inceptionlabs.ai/v1/",
 				syntheticApiKey: "synthetic-key",
-				// kilocode_change end
+				// meowcode_change end
 			},
 		} as any)
 
@@ -2847,18 +2847,18 @@ describe("ClineProvider - Router Models", () => {
 		// Mock some providers to succeed and others to fail
 		vi.mocked(getModels)
 			.mockResolvedValueOnce(mockModels) // openrouter success
-			.mockResolvedValueOnce(mockModels) // kilocode_change: gemini success
+			.mockResolvedValueOnce(mockModels) // meowcode_change: gemini success
 			.mockRejectedValueOnce(new Error("Requesty API error")) //
-			.mockResolvedValueOnce(mockModels) // kilocode_change glama success
+			.mockResolvedValueOnce(mockModels) // meowcode_change glama success
 			.mockRejectedValueOnce(new Error("Unbound API error")) // unbound fail
-			.mockRejectedValueOnce(new Error("Kilocode-OpenRouter API error")) // kilocode-openrouter fail
-			.mockRejectedValueOnce(new Error("Ollama API error")) // kilocode_change
+			.mockRejectedValueOnce(new Error("meowcode-OpenRouter API error")) // meowcode-openrouter fail
+			.mockRejectedValueOnce(new Error("Ollama API error")) // meowcode_change
 			.mockResolvedValueOnce(mockModels) // vercel-ai-gateway success
 			.mockResolvedValueOnce(mockModels) // deepinfra success
-			.mockResolvedValueOnce(mockModels) // nano-gpt success // kilocode_change
-			.mockResolvedValueOnce(mockModels) // kilocode_change: ovhcloud
-			.mockResolvedValueOnce(mockModels) // kilocode_change: inception success
-			.mockResolvedValueOnce(mockModels) // kilocode_change: synthetic success
+			.mockResolvedValueOnce(mockModels) // nano-gpt success // meowcode_change
+			.mockResolvedValueOnce(mockModels) // meowcode_change: ovhcloud
+			.mockResolvedValueOnce(mockModels) // meowcode_change: inception success
+			.mockResolvedValueOnce(mockModels) // meowcode_change: synthetic success
 			.mockResolvedValueOnce(mockModels) // roo success
 			.mockRejectedValueOnce(new Error("Chutes API error")) // chutes fail
 			.mockRejectedValueOnce(new Error("LiteLLM connection failed")) // litellm fail
@@ -2871,22 +2871,22 @@ describe("ClineProvider - Router Models", () => {
 			routerModels: {
 				deepinfra: mockModels,
 				openrouter: mockModels,
-				gemini: mockModels, // kilocode_change
+				gemini: mockModels, // meowcode_change
 				requesty: {},
-				glama: mockModels, // kilocode_change
+				glama: mockModels, // meowcode_change
 				unbound: {},
 				roo: mockModels,
 				chutes: {},
 				ollama: {},
 				lmstudio: {},
 				litellm: {},
-				kilocode: {},
-				"nano-gpt": mockModels, // kilocode_change
+				meowcode: {},
+				"nano-gpt": mockModels, // meowcode_change
 				"vercel-ai-gateway": mockModels,
-				ovhcloud: mockModels, // kilocode_change
-				inception: mockModels, // kilocode_change
-				synthetic: mockModels, // kilocode_change
-				"sap-ai-core": {}, // kilocode_change
+				ovhcloud: mockModels, // meowcode_change
+				inception: mockModels, // meowcode_change
+				synthetic: mockModels, // meowcode_change
+				"sap-ai-core": {}, // meowcode_change
 				huggingface: {},
 				"io-intelligence": {},
 			},
@@ -2908,20 +2908,20 @@ describe("ClineProvider - Router Models", () => {
 			values: { provider: "unbound" },
 		})
 
-		// kilocode_change start
+		// meowcode_change start
 		expect(mockPostMessage).toHaveBeenCalledWith({
 			type: "singleRouterModelFetchResponse",
 			success: false,
 			error: "Chutes API error",
 			values: { provider: "chutes" },
 		})
-		// kilocode_change end
+		// meowcode_change end
 
 		expect(mockPostMessage).toHaveBeenCalledWith({
 			type: "singleRouterModelFetchResponse",
 			success: false,
-			error: "Kilocode-OpenRouter API error",
-			values: { provider: "kilocode" },
+			error: "meowcode-OpenRouter API error",
+			values: { provider: "meowcode" },
 		})
 
 		expect(mockPostMessage).toHaveBeenCalledWith({
@@ -2955,12 +2955,12 @@ describe("ClineProvider - Router Models", () => {
 			apiConfiguration: {
 				openRouterApiKey: "openrouter-key",
 				requestyApiKey: "requesty-key",
-				glamaApiKey: "glama-key", // kilocode_change
+				glamaApiKey: "glama-key", // meowcode_change
 				unboundApiKey: "unbound-key",
-				// kilocode_change start
+				// meowcode_change start
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
 				chutesApiKey: "chutes-key",
-				// kilocode_change end
+				// meowcode_change end
 				// No litellm config
 			},
 		} as any)
@@ -2995,13 +2995,13 @@ describe("ClineProvider - Router Models", () => {
 			apiConfiguration: {
 				openRouterApiKey: "openrouter-key",
 				requestyApiKey: "requesty-key",
-				glamaApiKey: "glama-key", // kilocode_change
+				glamaApiKey: "glama-key", // meowcode_change
 				unboundApiKey: "unbound-key",
-				// kilocode_change start
+				// meowcode_change start
 				ovhCloudAiEndpointsApiKey: "ovhcloud-key",
 				chutesApiKey: "chutes-key",
 				nanoGptApiKey: "nano-gpt-key",
-				// kilocode_change end
+				// meowcode_change end
 				// No litellm config
 			},
 		} as any)
@@ -3027,22 +3027,22 @@ describe("ClineProvider - Router Models", () => {
 			routerModels: {
 				deepinfra: mockModels,
 				openrouter: mockModels,
-				gemini: mockModels, // kilocode_change
+				gemini: mockModels, // meowcode_change
 				requesty: mockModels,
-				glama: mockModels, // kilocode_change
+				glama: mockModels, // meowcode_change
 				unbound: mockModels,
 				roo: mockModels,
 				chutes: mockModels,
 				litellm: {},
-				kilocode: mockModels,
-				"nano-gpt": mockModels, // kilocode_change
-				ollama: mockModels, // kilocode_change
+				meowcode: mockModels,
+				"nano-gpt": mockModels, // meowcode_change
+				ollama: mockModels, // meowcode_change
 				lmstudio: {},
 				"vercel-ai-gateway": mockModels,
-				ovhcloud: mockModels, // kilocode_change
-				inception: mockModels, // kilocode_change
-				synthetic: mockModels, // kilocode_change
-				"sap-ai-core": {}, // kilocode_change
+				ovhcloud: mockModels, // meowcode_change
+				inception: mockModels, // meowcode_change
+				synthetic: mockModels, // meowcode_change
+				"sap-ai-core": {}, // meowcode_change
 				huggingface: {},
 				"io-intelligence": {},
 			},

@@ -15,16 +15,16 @@ describe("Teams Command Autocomplete", () => {
 			routerModels: null,
 			currentProvider: {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			},
-			kilocodeDefaultModel: "",
+			meowcodeDefaultModel: "",
 			profileData: {
 				user: {},
 				organizations: [
 					{
 						id: "org-1",
-						name: "Kilo Code",
+						name: "Meow Code",
 						role: "admin",
 					},
 					{
@@ -110,10 +110,10 @@ describe("Teams Command Autocomplete", () => {
 			expect(personalSuggestion?.description).toBe("Your personal account")
 
 			// Should include organizations with normalized names
-			const kiloCodeSuggestion = suggestions.find((s) => s.value === "kilo-code")
-			expect(kiloCodeSuggestion).toBeDefined()
-			expect(kiloCodeSuggestion?.title).toBe("Kilo Code")
-			expect(kiloCodeSuggestion?.description).toBe("Kilo Code (admin)")
+			const meowcodeSuggestion = suggestions.find((s) => s.value === "meow-code")
+			expect(meowcodeSuggestion).toBeDefined()
+			expect(meowcodeSuggestion?.title).toBe("Meow Code")
+			expect(meowcodeSuggestion?.description).toBe("Meow Code (admin)")
 
 			const awesomeTeamSuggestion = suggestions.find((s) => s.value === "my-awesome-team")
 			expect(awesomeTeamSuggestion).toBeDefined()
@@ -152,11 +152,11 @@ describe("Teams Command Autocomplete", () => {
 			expect(suggestions[0].loading).toBe(true)
 		})
 
-		it("should return empty array when not using Kilocode provider", async () => {
+		it("should return empty array when not using meowcode provider", async () => {
 			const conditionalProvider = teamsCommand.arguments?.[1].conditionalProviders?.[0]
 			const provider = conditionalProvider!.provider
 
-			const nonKilocodeContext = {
+			const nonmeowcodeContext = {
 				...mockCommandContext,
 				currentProvider: {
 					id: "test-provider",
@@ -174,7 +174,7 @@ describe("Teams Command Autocomplete", () => {
 				getArgument: (name: string) => (name === "subcommand" ? "select" : undefined),
 				parsedValues: { args: { subcommand: "select" }, options: {} },
 				command: teamsCommand,
-				commandContext: nonKilocodeContext as ArgumentProviderCommandContext,
+				commandContext: nonmeowcodeContext as ArgumentProviderCommandContext,
 			}
 
 			const suggestions = await provider(context)
@@ -191,8 +191,8 @@ describe("Teams Command Autocomplete", () => {
 				...mockCommandContext,
 				currentProvider: {
 					id: "test-provider",
-					provider: "kilocode",
-					// No kilocodeToken
+					provider: "meowcode",
+					// No meowcodeToken
 				},
 			}
 

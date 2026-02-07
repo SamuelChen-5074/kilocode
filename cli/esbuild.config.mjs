@@ -21,7 +21,7 @@ function copyPostBuildFiles() {
 
 		try {
 			copyFileSync(".env", "dist/.env")
-			copyFileSync(".env", "dist/kilocode/.env")
+			copyFileSync(".env", "dist/meowcode/.env")
 		} catch {
 			// .env might not exist, that's okay
 		}
@@ -33,8 +33,8 @@ function copyPostBuildFiles() {
 }
 
 function removeUnneededFiles() {
-	rimrafSync("dist/kilocode/webview-ui")
-	rimrafSync("dist/kilocode/assets")
+	rimrafSync("dist/meowcode/webview-ui")
+	rimrafSync("dist/meowcode/assets")
 	console.log("✓ Unneeded files removed")
 }
 
@@ -91,7 +91,7 @@ const __dirname = __dirname__(__filename);
 	},
 	external: [
 		// Keep these as external dependencies (will be installed via npm)
-		// NOTE: @kilocode/agent-runtime is intentionally NOT external - it must be bundled
+		// NOTE: @meowcode/agent-runtime is intentionally NOT external - it must be bundled
 		// so that import.meta.url in extension-paths.ts resolves to the CLI's dist folder
 		"@anthropic-ai/bedrock-sdk",
 		"@anthropic-ai/sdk",

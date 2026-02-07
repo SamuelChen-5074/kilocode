@@ -14,7 +14,7 @@ import { telemetrySettingsSchema } from "./telemetry.js"
 import { modeConfigSchema } from "./mode.js"
 import { customModePromptsSchema, customSupportPromptsSchema } from "./mode.js"
 import { languagesSchema } from "./vscode.js"
-import { fastApplyModelSchema, ghostServiceSettingsSchema, fastApplyApiProviderSchema } from "./kilocode/kilocode.js"
+import { fastApplyModelSchema, ghostServiceSettingsSchema, fastApplyApiProviderSchema } from "./meowcode/meowcode.js"
 
 /**
  * Default delay in milliseconds after writes to allow diagnostics to detect potential problems.
@@ -60,23 +60,23 @@ export const globalSettingsSchema = z.object({
 	dismissedUpsells: z.array(z.string()).optional(),
 
 	// Image generation settings (experimental) - flattened for simplicity
-	imageGenerationProvider: z.enum(["openrouter", "kilocode"]).optional(), // kilocode_change: Updated from "roo" to "kilocode"
+	imageGenerationProvider: z.enum(["openrouter", "meowcode"]).optional(), // meowcode_change: Updated from "roo" to "meowcode"
 	openRouterImageApiKey: z.string().optional(),
 	openRouterImageGenerationSelectedModel: z.string().optional(),
-	kiloCodeImageApiKey: z.string().optional(),
+	meowcodeImageApiKey: z.string().optional(),
 
 	condensingApiConfigId: z.string().optional(),
 	customCondensingPrompt: z.string().optional(),
 
 	autoApprovalEnabled: z.boolean().optional(),
-	yoloMode: z.boolean().optional(), // kilocode_change
-	yoloGatekeeperApiConfigId: z.string().optional(), // kilocode_change: AI gatekeeper for YOLO mode
+	yoloMode: z.boolean().optional(), // meowcode_change
+	yoloGatekeeperApiConfigId: z.string().optional(), // meowcode_change: AI gatekeeper for YOLO mode
 	alwaysAllowReadOnly: z.boolean().optional(),
 	alwaysAllowReadOnlyOutsideWorkspace: z.boolean().optional(),
 	alwaysAllowWrite: z.boolean().optional(),
 	alwaysAllowWriteOutsideWorkspace: z.boolean().optional(),
 	alwaysAllowWriteProtected: z.boolean().optional(),
-	alwaysAllowDelete: z.boolean().optional(), // kilocode_change
+	alwaysAllowDelete: z.boolean().optional(), // meowcode_change
 	writeDelayMs: z.number().min(0).optional(),
 	alwaysAllowBrowser: z.boolean().optional(),
 	requestDelaySeconds: z.number().optional(),
@@ -96,7 +96,7 @@ export const globalSettingsSchema = z.object({
 	autoCondenseContext: z.boolean().optional(),
 	autoCondenseContextPercent: z.number().optional(),
 	maxConcurrentFileReads: z.number().optional(),
-	allowVeryLargeReads: z.boolean().optional(), // kilocode_change
+	allowVeryLargeReads: z.boolean().optional(), // meowcode_change
 
 	/**
 	 * Whether to include current time in the environment details
@@ -128,16 +128,16 @@ export const globalSettingsSchema = z.object({
 
 	browserToolEnabled: z.boolean().optional(),
 	browserViewportSize: z.string().optional(),
-	showAutoApproveMenu: z.boolean().optional(), // kilocode_change
-	showTaskTimeline: z.boolean().optional(), // kilocode_change
-	sendMessageOnEnter: z.boolean().optional(), // kilocode_change: Enter key behavior
-	showTimestamps: z.boolean().optional(), // kilocode_change
-	showDiffStats: z.boolean().optional(), // kilocode_change
-	hideCostBelowThreshold: z.number().min(0).optional(), // kilocode_change
-	localWorkflowToggles: z.record(z.string(), z.boolean()).optional(), // kilocode_change
-	globalWorkflowToggles: z.record(z.string(), z.boolean()).optional(), // kilocode_change
-	localRulesToggles: z.record(z.string(), z.boolean()).optional(), // kilocode_change
-	globalRulesToggles: z.record(z.string(), z.boolean()).optional(), // kilocode_change
+	showAutoApproveMenu: z.boolean().optional(), // meowcode_change
+	showTaskTimeline: z.boolean().optional(), // meowcode_change
+	sendMessageOnEnter: z.boolean().optional(), // meowcode_change: Enter key behavior
+	showTimestamps: z.boolean().optional(), // meowcode_change
+	showDiffStats: z.boolean().optional(), // meowcode_change
+	hideCostBelowThreshold: z.number().min(0).optional(), // meowcode_change
+	localWorkflowToggles: z.record(z.string(), z.boolean()).optional(), // meowcode_change
+	globalWorkflowToggles: z.record(z.string(), z.boolean()).optional(), // meowcode_change
+	localRulesToggles: z.record(z.string(), z.boolean()).optional(), // meowcode_change
+	globalRulesToggles: z.record(z.string(), z.boolean()).optional(), // meowcode_change
 	screenshotQuality: z.number().optional(),
 	remoteBrowserEnabled: z.boolean().optional(),
 	remoteBrowserHost: z.string().optional(),
@@ -151,20 +151,20 @@ export const globalSettingsSchema = z.object({
 		.max(MAX_CHECKPOINT_TIMEOUT_SECONDS)
 		.optional(),
 
-	// kilocode_change start - Auto-purge settings
+	// meowcode_change start - Auto-purge settings
 	autoPurgeEnabled: z.boolean().optional(),
 	autoPurgeDefaultRetentionDays: z.number().min(1).optional(),
 	autoPurgeFavoritedTaskRetentionDays: z.number().min(1).nullable().optional(),
 	autoPurgeCompletedTaskRetentionDays: z.number().min(1).optional(),
 	autoPurgeIncompleteTaskRetentionDays: z.number().min(1).optional(),
 	autoPurgeLastRunTimestamp: z.number().optional(),
-	// kilocode_change end
+	// meowcode_change end
 
 	ttsEnabled: z.boolean().optional(),
 	ttsSpeed: z.number().optional(),
 	soundEnabled: z.boolean().optional(),
 	soundVolume: z.number().optional(),
-	systemNotificationsEnabled: z.boolean().optional(), // kilocode_change
+	systemNotificationsEnabled: z.boolean().optional(), // meowcode_change
 	selectedMicrophoneDevice: z
 		.object({
 			id: z.string(),
@@ -172,7 +172,7 @@ export const globalSettingsSchema = z.object({
 			platform: z.string(),
 		})
 		.nullable()
-		.optional(), // kilocode_change: Selected microphone device for STT (matches MicrophoneDevice from sttContract.ts)
+		.optional(), // meowcode_change: Selected microphone device for STT (matches MicrophoneDevice from sttContract.ts)
 
 	maxOpenTabsContext: z.number().optional(),
 	maxWorkspaceFiles: z.number().optional(),
@@ -201,11 +201,11 @@ export const globalSettingsSchema = z.object({
 	fuzzyMatchThreshold: z.number().optional(),
 	experiments: experimentsSchema.optional(),
 
-	// kilocode_change start: Morph fast apply
+	// meowcode_change start: Morph fast apply
 	morphApiKey: z.string().optional(),
 	fastApplyModel: fastApplyModelSchema.optional(),
 	fastApplyApiProvider: fastApplyApiProviderSchema.optional(),
-	// kilocode_change end
+	// meowcode_change end
 
 	codebaseIndexModels: codebaseIndexModelsSchema.optional(),
 	codebaseIndexConfig: codebaseIndexConfigSchema.optional(),
@@ -216,7 +216,7 @@ export const globalSettingsSchema = z.object({
 
 	mcpEnabled: z.boolean().optional(),
 	enableMcpServerCreation: z.boolean().optional(),
-	mcpMarketplaceCatalog: z.any().optional(), // kilocode_change: MCP marketplace catalog
+	mcpMarketplaceCatalog: z.any().optional(), // meowcode_change: MCP marketplace catalog
 
 	mode: z.string().optional(),
 	modeApiConfigs: z.record(z.string(), z.string()).optional(),
@@ -224,11 +224,11 @@ export const globalSettingsSchema = z.object({
 	customModePrompts: customModePromptsSchema.optional(),
 	customSupportPrompts: customSupportPromptsSchema.optional(),
 	enhancementApiConfigId: z.string().optional(),
-	dismissedNotificationIds: z.string().array().optional(), // kilocode_change
-	commitMessageApiConfigId: z.string().optional(), // kilocode_change
-	terminalCommandApiConfigId: z.string().optional(), // kilocode_change
-	ghostServiceSettings: ghostServiceSettingsSchema, // kilocode_change
-	hasPerformedOrganizationAutoSwitch: z.boolean().optional(), // kilocode_change
+	dismissedNotificationIds: z.string().array().optional(), // meowcode_change
+	commitMessageApiConfigId: z.string().optional(), // meowcode_change
+	terminalCommandApiConfigId: z.string().optional(), // meowcode_change
+	ghostServiceSettings: ghostServiceSettingsSchema, // meowcode_change
+	hasPerformedOrganizationAutoSwitch: z.boolean().optional(), // meowcode_change
 	includeTaskHistoryInEnhance: z.boolean().optional(),
 	historyPreviewCollapsed: z.boolean().optional(),
 	reasoningBlockCollapsed: z.boolean().optional(),
@@ -241,10 +241,10 @@ export const globalSettingsSchema = z.object({
 	enterBehavior: z.enum(["send", "newline"]).optional(),
 	profileThresholds: z.record(z.string(), z.number()).optional(),
 	hasOpenedModeSelector: z.boolean().optional(),
-	hasCompletedOnboarding: z.boolean().optional(), // kilocode_change: Track if user has completed onboarding flow
+	hasCompletedOnboarding: z.boolean().optional(), // meowcode_change: Track if user has completed onboarding flow
 	lastModeExportPath: z.string().optional(),
 	lastModeImportPath: z.string().optional(),
-	appendSystemPrompt: z.string().optional(), // kilocode_change: Custom text to append to system prompt (CLI only)
+	appendSystemPrompt: z.string().optional(), // meowcode_change: Custom text to append to system prompt (CLI only)
 })
 
 export type GlobalSettings = z.infer<typeof globalSettingsSchema>
@@ -264,7 +264,7 @@ export type RooCodeSettings = GlobalSettings & ProviderSettings
  */
 export const SECRET_STATE_KEYS = [
 	"apiKey",
-	"glamaApiKey", // kilocode_change
+	"glamaApiKey", // meowcode_change
 	"openRouterApiKey",
 	"awsAccessKey",
 	"awsApiKey",
@@ -289,13 +289,13 @@ export const SECRET_STATE_KEYS = [
 	"deepInfraApiKey",
 	"codeIndexOpenAiKey",
 	"codeIndexQdrantApiKey",
-	// kilocode_change start
+	// meowcode_change start
 	"minimaxApiKey",
-	"kilocodeToken",
+	"meowcodeToken",
 	"syntheticApiKey",
 	"ovhCloudAiEndpointsApiKey",
 	"inceptionLabsApiKey",
-	// kilocode_change end
+	// meowcode_change end
 	"codebaseIndexOpenAiCompatibleApiKey",
 	"codebaseIndexGeminiApiKey",
 	"codebaseIndexMistralApiKey",
@@ -308,14 +308,14 @@ export const SECRET_STATE_KEYS = [
 	"featherlessApiKey",
 	"ioIntelligenceApiKey",
 	"vercelAiGatewayApiKey",
-	"sapAiCoreServiceKey", // kilocode_change
+	"sapAiCoreServiceKey", // meowcode_change
 	"basetenApiKey",
 ] as const
 
 // Global secrets that are part of GlobalSettings (not ProviderSettings)
 export const GLOBAL_SECRET_KEYS = [
 	"openRouterImageApiKey", // For image generation
-	"kiloCodeImageApiKey",
+	"meowcodeImageApiKey",
 ] as const
 
 // Type for the actual secret storage keys
@@ -361,7 +361,7 @@ export const EVALS_SETTINGS: RooCodeSettings = {
 	alwaysAllowWrite: true,
 	alwaysAllowWriteOutsideWorkspace: false,
 	alwaysAllowWriteProtected: false,
-	alwaysAllowDelete: true, // kilocode_change
+	alwaysAllowDelete: true, // meowcode_change
 	writeDelayMs: 1000,
 	alwaysAllowBrowser: true,
 	requestDelaySeconds: 10,
@@ -385,9 +385,9 @@ export const EVALS_SETTINGS: RooCodeSettings = {
 	ttsSpeed: 1,
 	soundEnabled: false,
 	soundVolume: 0.5,
-	dismissedNotificationIds: [], // kilocode_change
-	systemNotificationsEnabled: true, // kilocode_change
-	ghostServiceSettings: {}, // kilocode_change
+	dismissedNotificationIds: [], // meowcode_change
+	systemNotificationsEnabled: true, // meowcode_change
+	ghostServiceSettings: {}, // meowcode_change
 
 	terminalOutputLineLimit: 500,
 	terminalOutputCharacterLimit: DEFAULT_TERMINAL_OUTPUT_CHARACTER_LIMIT,
@@ -408,20 +408,20 @@ export const EVALS_SETTINGS: RooCodeSettings = {
 
 	enableCheckpoints: false,
 
-	// kilocode_change start - Auto-purge defaults
+	// meowcode_change start - Auto-purge defaults
 	autoPurgeEnabled: false,
 	autoPurgeDefaultRetentionDays: 30,
 	autoPurgeFavoritedTaskRetentionDays: null, // null = never purge
 	autoPurgeCompletedTaskRetentionDays: 30,
 	autoPurgeIncompleteTaskRetentionDays: 7,
-	// kilocode_change end
+	// meowcode_change end
 
 	rateLimitSeconds: 0,
 	maxOpenTabsContext: 20,
 	maxWorkspaceFiles: 200,
 	maxGitStatusFiles: 20,
 	showRooIgnoredFiles: true,
-	maxReadFileLine: 500 /*kilocode_change*/, // -1 to enable full file reading.
+	maxReadFileLine: 500 /*meowcode_change*/, // -1 to enable full file reading.
 
 	includeDiagnosticMessages: true,
 	maxDiagnosticMessages: 50,

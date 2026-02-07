@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Kilo Code is an open source AI coding agent for VS Code that generates code from natural language, automates tasks, and supports 500+ AI models.
+Meow Code is an open source AI coding agent for VS Code that generates code from natural language, automates tasks, and supports 500+ AI models.
 
 ## Project Structure
 
@@ -22,7 +22,7 @@ Key source directories:
 
 ## Agent Runtime Architecture
 
-The `@kilocode/agent-runtime` package enables running Kilo Code agents as isolated Node.js processes without VS Code.
+The `@meowcode/agent-runtime` package enables running Meow Code agents as isolated Node.js processes without VS Code.
 
 ### How It Works
 
@@ -33,7 +33,7 @@ The `@kilocode/agent-runtime` package enables running Kilo Code agents as isolat
 └─────────────────────┘                 └─────────────────────┘
 ```
 
-1. **ExtensionHost**: Hosts the Kilo Code extension with a complete VS Code API mock
+1. **ExtensionHost**: Hosts the Meow Code extension with a complete VS Code API mock
 2. **MessageBridge**: Bidirectional IPC communication (request/response with timeout)
 3. **ExtensionService**: Orchestrates host and bridge lifecycle
 
@@ -44,7 +44,7 @@ Agents are forked processes configured via the `AGENT_CONFIG` environment variab
 ```typescript
 import { fork } from "child_process"
 
-const agent = fork(require.resolve("@kilocode/agent-runtime/process"), [], {
+const agent = fork(require.resolve("@meowcode/agent-runtime/process"), [], {
 	env: {
 		AGENT_CONFIG: JSON.stringify({
 			workspace: "/path/to/project",
@@ -110,11 +110,11 @@ pnpm check-types      # TypeScript type checking
 
 ## Skills
 
-- **Translation**: `.kilocode/skills/translation/SKILL.md` - Translation and localization guidelines
+- **Translation**: `.meowcode/skills/translation/SKILL.md` - Translation and localization guidelines
 
 ## Workflows
 
-- **Add Missing Translations**: `.kilocode/workflows/add-missing-translations.md` - Run `/add-missing-translations` to find and fix missing translations
+- **Add Missing Translations**: `.meowcode/workflows/add-missing-translations.md` - Run `/add-missing-translations` to find and fix missing translations
 
 ## Changesets
 
@@ -128,14 +128,14 @@ Format (in `.changeset/<random-name>.md`):
 
 ```md
 ---
-"kilo-code": patch
+"meow-code": patch
 ---
 
 Brief description of the change
 ```
 
 - Use `patch` for fixes, `minor` for features, `major` for breaking changes
-- For CLI changes, use `"@kilocode/cli": patch` instead
+- For CLI changes, use `"@meowcode/cli": patch` instead
 
 Keep changesets concise and feature-oriented as they appear directly in release notes.
 
@@ -145,41 +145,41 @@ Keep changesets concise and feature-oriented as they appear directly in release 
 
 ## Fork Merge Process
 
-Kilo Code is a fork of [Roo Code](https://github.com/RooVetGit/Roo-Code). We periodically merge upstream changes using scripts in `scripts/kilocode/`.
+Meow Code is a fork of [Roo Code](https://github.com/RooVetGit/Roo-Code). We periodically merge upstream changes using scripts in `scripts/meowcode/`.
 
-## kilocode_change Markers
+## meowcode_change Markers
 
-To minimize merge conflicts when syncing with upstream, mark Kilo Code-specific changes in shared code with `kilocode_change` comments.
+To minimize merge conflicts when syncing with upstream, mark Meow Code-specific changes in shared code with `meowcode_change` comments.
 
 **Single line:**
 
 ```typescript
-const value = 42 // kilocode_change
+const value = 42 // meowcode_change
 ```
 
 **Multi-line:**
 
 ```typescript
-// kilocode_change start
+// meowcode_change start
 const foo = 1
 const bar = 2
-// kilocode_change end
+// meowcode_change end
 ```
 
 **New files:**
 
 ```typescript
-// kilocode_change - new file
+// meowcode_change - new file
 ```
 
 ### When markers are NOT needed
 
-Code in these directories is Kilo Code-specific and doesn't need markers:
+Code in these directories is Meow Code-specific and doesn't need markers:
 
 - `cli/` - CLI package
 - `jetbrains/` - JetBrains plugin
 - `agent-manager/` directories
-- Any path containing `kilocode` in filename or directory name
+- Any path containing `meowcode` in filename or directory name
 - `src/services/ghost/` - Ghost service
 
 ### When markers ARE needed

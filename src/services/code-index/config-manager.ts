@@ -12,10 +12,10 @@ import { getDefaultModelId, getModelDimension, getModelScoreThreshold } from "..
 export class CodeIndexConfigManager {
 	private codebaseIndexEnabled: boolean = false
 	private embedderProvider: EmbedderProvider = "openai"
-	// kilocode_change - start
+	// meowcode_change - start
 	private vectorStoreProvider: "lancedb" | "qdrant" = "qdrant"
 	private lancedbVectorStoreDirectory?: string
-	// kilocode_change - end
+	// meowcode_change - end
 	private modelId?: string
 	private modelDimension?: number
 	private openAiOptions?: ApiHandlerOptions
@@ -30,29 +30,29 @@ export class CodeIndexConfigManager {
 	private qdrantApiKey?: string
 	private searchMinScore?: number
 	private searchMaxResults?: number
-	// kilocode_change start
+	// meowcode_change start
 	private embeddingBatchSize?: number
 	private scannerMaxBatchRetries?: number
-	// kilocode_change end
+	// meowcode_change end
 
-	// kilocode_change start: Kilo org indexing props
+	// meowcode_change start: Kilo org indexing props
 	private _kiloOrgProps: {
 		organizationId: string
-		kilocodeToken: string
+		meowcodeToken: string
 		projectId: string
 	} | null = null
-	// kilocode_change end
+	// meowcode_change end
 
 	constructor(private readonly contextProxy: ContextProxy) {
 		// Initialize with current configuration to avoid false restart triggers
 		this._loadAndSetConfiguration()
 	}
 
-	// kilocode_change start: Kilo org indexing methods
+	// meowcode_change start: Kilo org indexing methods
 	/**
 	 * Sets Kilo organization properties for cloud-based indexing
 	 */
-	public setKiloOrgProps(props: { organizationId: string; kilocodeToken: string; projectId: string }) {
+	public setKiloOrgProps(props: { organizationId: string; meowcodeToken: string; projectId: string }) {
 		this._kiloOrgProps = props
 	}
 
@@ -69,11 +69,11 @@ export class CodeIndexConfigManager {
 	public get isKiloOrgMode(): boolean {
 		return !!(
 			this._kiloOrgProps?.organizationId &&
-			this._kiloOrgProps?.kilocodeToken &&
+			this._kiloOrgProps?.meowcodeToken &&
 			this._kiloOrgProps?.projectId
 		)
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	/**
 	 * Gets the context proxy instance
@@ -92,18 +92,18 @@ export class CodeIndexConfigManager {
 			codebaseIndexEnabled: false,
 			codebaseIndexQdrantUrl: "http://localhost:6333",
 			codebaseIndexEmbedderProvider: "openai",
-			// kilocode_change - start
+			// meowcode_change - start
 			codebaseIndexVectorStoreProvider: "qdrant",
 			codebaseIndexLancedbVectorStoreDirectory: undefined,
-			// kilocode_change - end
+			// meowcode_change - end
 			codebaseIndexEmbedderBaseUrl: "",
 			codebaseIndexEmbedderModelId: "",
 			codebaseIndexSearchMinScore: undefined,
 			codebaseIndexSearchMaxResults: undefined,
-			// kilocode_change start
+			// meowcode_change start
 			codebaseIndexEmbeddingBatchSize: undefined,
 			codebaseIndexScannerMaxBatchRetries: undefined,
-			// kilocode_change end
+			// meowcode_change end
 			codebaseIndexBedrockRegion: "us-east-1",
 			codebaseIndexBedrockProfile: "",
 		}
@@ -114,15 +114,15 @@ export class CodeIndexConfigManager {
 			codebaseIndexEmbedderProvider,
 			codebaseIndexEmbedderBaseUrl,
 			codebaseIndexEmbedderModelId,
-			codebaseIndexLancedbVectorStoreDirectory, // kilocode_change
+			codebaseIndexLancedbVectorStoreDirectory, // meowcode_change
 			codebaseIndexSearchMinScore,
 			codebaseIndexSearchMaxResults,
-			// kilocode_change start
+			// meowcode_change start
 			codebaseIndexEmbeddingBatchSize,
 			codebaseIndexScannerMaxBatchRetries,
-			// kilocode_change end
+			// meowcode_change end
 		} = codebaseIndexConfig
-		// kilocode_change
+		// meowcode_change
 		const codebaseIndexVectorStoreProvider = codebaseIndexConfig.codebaseIndexVectorStoreProvider ?? "qdrant"
 
 		const openAiKey = this.contextProxy?.getSecret("codeIndexOpenAiKey") ?? ""
@@ -140,18 +140,18 @@ export class CodeIndexConfigManager {
 
 		// Update instance variables with configuration
 		this.codebaseIndexEnabled = codebaseIndexEnabled ?? false
-		// kilocode_change - start
+		// meowcode_change - start
 		this.vectorStoreProvider = codebaseIndexVectorStoreProvider ?? "qdrant"
 		this.lancedbVectorStoreDirectory = codebaseIndexLancedbVectorStoreDirectory
-		// kilocode_change - end
+		// meowcode_change - end
 		this.qdrantUrl = codebaseIndexQdrantUrl
 		this.qdrantApiKey = qdrantApiKey ?? ""
 		this.searchMinScore = codebaseIndexSearchMinScore
 		this.searchMaxResults = codebaseIndexSearchMaxResults
-		// kilocode_change start
+		// meowcode_change start
 		this.embeddingBatchSize = codebaseIndexEmbeddingBatchSize
 		this.scannerMaxBatchRetries = codebaseIndexScannerMaxBatchRetries
-		// kilocode_change end
+		// meowcode_change end
 
 		// Validate and set model dimension
 		const rawDimension = codebaseIndexConfig.codebaseIndexEmbedderModelDimension
@@ -245,10 +245,10 @@ export class CodeIndexConfigManager {
 			enabled: this.codebaseIndexEnabled,
 			configured: this.isConfigured(),
 			embedderProvider: this.embedderProvider,
-			// kilocode_change - start
+			// meowcode_change - start
 			vectorStoreProvider: this.vectorStoreProvider,
 			lancedbVectorStoreDirectory: this.lancedbVectorStoreDirectory,
-			// kilocode_change - end
+			// meowcode_change - end
 			modelId: this.modelId,
 			modelDimension: this.modelDimension,
 			openAiKey: this.openAiOptions?.openAiNativeApiKey ?? "",
@@ -299,14 +299,14 @@ export class CodeIndexConfigManager {
 
 	/**
 	 * Checks if the service is properly configured based on the embedder type.
-	 * kilocode_change: Also returns true if Kilo org mode is available
+	 * meowcode_change: Also returns true if Kilo org mode is available
 	 */
 	public isConfigured(): boolean {
-		// kilocode_change start: Allow Kilo org mode as configured
+		// meowcode_change start: Allow Kilo org mode as configured
 		if (this.isKiloOrgMode) {
 			return true
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		if (this.embedderProvider === "openai") {
 			const openAiKey = this.openAiOptions?.openAiNativeApiKey
@@ -390,10 +390,10 @@ export class CodeIndexConfigManager {
 		const prevOpenRouterSpecificProvider = prev?.openRouterSpecificProvider ?? ""
 		const prevQdrantUrl = prev?.qdrantUrl ?? ""
 		const prevQdrantApiKey = prev?.qdrantApiKey ?? ""
-		// kilocode_change - start
+		// meowcode_change - start
 		const prevVectorStoreProvider = prev?.vectorStoreProvider ?? "qdrant"
 		const prevLocalDbPath = prev?.lancedbVectorStoreDirectory ?? ""
-		// kilocode_change - end
+		// meowcode_change - end
 
 		// 1. Transition from disabled/unconfigured to enabled/configured
 		if ((!prevEnabled || !prevConfigured) && this.codebaseIndexEnabled && nowConfigured) {
@@ -421,7 +421,7 @@ export class CodeIndexConfigManager {
 			return true
 		}
 
-		// kilocode_change - start
+		// meowcode_change - start
 		// Vector store provider change
 		if (prevVectorStoreProvider !== this.vectorStoreProvider) {
 			return true
@@ -431,7 +431,7 @@ export class CodeIndexConfigManager {
 		if (this.vectorStoreProvider === "lancedb" && prevLocalDbPath !== (this.lancedbVectorStoreDirectory ?? "")) {
 			return true
 		}
-		// kilocode_change - end
+		// meowcode_change - end
 
 		// Authentication changes (API keys)
 		const currentOpenAiKey = this.openAiOptions?.openAiNativeApiKey ?? ""
@@ -539,10 +539,10 @@ export class CodeIndexConfigManager {
 		return {
 			isConfigured: this.isConfigured(),
 			embedderProvider: this.embedderProvider,
-			// kilocode_change - start
+			// meowcode_change - start
 			vectorStoreProvider: this.vectorStoreProvider ?? "qdrant",
 			lancedbVectorStoreDirectoryPlaceholder: this.lancedbVectorStoreDirectory,
-			// kilocode_change - end
+			// meowcode_change - end
 			modelId: this.modelId,
 			modelDimension: this.modelDimension,
 			openAiOptions: this.openAiOptions,
@@ -557,10 +557,10 @@ export class CodeIndexConfigManager {
 			qdrantApiKey: this.qdrantApiKey,
 			searchMinScore: this.currentSearchMinScore,
 			searchMaxResults: this.currentSearchMaxResults,
-			// kilocode_change start
+			// meowcode_change start
 			embeddingBatchSize: this.currentEmbeddingBatchSize,
 			scannerMaxBatchRetries: this.currentScannerMaxBatchRetries,
-			// kilocode_change end
+			// meowcode_change end
 		}
 	}
 
@@ -643,7 +643,7 @@ export class CodeIndexConfigManager {
 		return this.searchMaxResults ?? DEFAULT_MAX_SEARCH_RESULTS
 	}
 
-	// kilocode_change start
+	// meowcode_change start
 	/**
 	 * Gets the configured embedding batch size.
 	 * Returns user setting if configured, otherwise returns undefined (will use default from constants).
@@ -659,5 +659,5 @@ export class CodeIndexConfigManager {
 	public get currentScannerMaxBatchRetries(): number | undefined {
 		return this.scannerMaxBatchRetries
 	}
-	// kilocode_change end
+	// meowcode_change end
 }

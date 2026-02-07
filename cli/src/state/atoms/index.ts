@@ -164,7 +164,7 @@ export {
 } from "./config-sync.js"
 
 // ============================================================================
-// Notifications Atoms - Kilocode notifications management
+// Notifications Atoms - meowcode notifications management
 // ============================================================================
 export {
 	// Core notifications atoms
@@ -264,4 +264,4 @@ export type {
 export type { CliMessage } from "../../types/cli.js"
 export type { CommandSuggestion, ArgumentSuggestion } from "../../services/autocomplete.js"
 export type { FollowupSuggestion } from "./ui.js"
-export type { KilocodeNotification } from "./notifications.js"
+export type { meowcodeNotification } from "./notifications.js"

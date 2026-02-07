@@ -38,10 +38,10 @@ import {
 	type ExtensionState,
 	type MarketplaceInstalledMetadata,
 	RooCodeEventName,
-	TelemetryEventName, // kilocode_change
+	TelemetryEventName, // meowcode_change
 	requestyDefaultModelId,
 	openRouterDefaultModelId,
-	glamaDefaultModelId, // kilocode_change
+	glamaDefaultModelId, // meowcode_change
 	DEFAULT_TERMINAL_OUTPUT_CHARACTER_LIMIT,
 	DEFAULT_WRITE_DELAY_MS,
 	ORGANIZATION_ALLOW_ALL,
@@ -76,7 +76,7 @@ import { ShadowCheckpointService } from "../../services/checkpoints/ShadowCheckp
 import { CodeIndexManager } from "../../services/code-index/manager"
 import type { IndexProgressUpdate } from "../../services/code-index/interfaces/manager"
 import { MdmService } from "../../services/mdm/MdmService"
-import { SessionManager } from "../../shared/kilocode/cli-sessions/core/SessionManager"
+import { SessionManager } from "../../shared/meowcode/cli-sessions/core/SessionManager"
 import { SkillsManager } from "../../services/skills/SkillsManager"
 
 import { fileExistsAtPath } from "../../utils/fs"
@@ -109,21 +109,21 @@ import { getUri } from "./getUri"
 import { REQUESTY_BASE_URL } from "../../shared/utils/requesty"
 import { validateAndFixToolResultIds } from "../task/validateToolResultIds"
 
-//kilocode_change start
-import { McpDownloadResponse, McpMarketplaceCatalog } from "../../shared/kilocode/mcp"
+//meowcode_change start
+import { McpDownloadResponse, McpMarketplaceCatalog } from "../../shared/meowcode/mcp"
 import { McpServer } from "../../shared/mcp"
 import { OpenRouterHandler } from "../../api/providers"
-import { stringifyError } from "../../shared/kilocode/errorUtils"
+import { stringifyError } from "../../shared/meowcode/errorUtils"
 import isWsl from "is-wsl"
-import { getKilocodeDefaultModel } from "../../api/providers/kilocode/getKilocodeDefaultModel"
-import { getEffectiveTelemetrySetting, getKiloCodeWrapperProperties } from "../../core/kilocode/wrapper"
-import { getKilocodeConfig, KilocodeConfig } from "../../utils/kilo-config-file"
+import { getmeowcodeDefaultModel } from "../../api/providers/meowcode/getmeowcodeDefaultModel"
+import { getEffectiveTelemetrySetting, getmeowcodeWrapperProperties } from "../../core/meowcode/wrapper"
+import { getmeowcodeConfig, meowcodeConfig } from "../../utils/kilo-config-file"
 import { resolveToolProtocol } from "../../utils/resolveToolProtocol"
-import { kilo_execIfExtension } from "../../shared/kilocode/cli-sessions/extension/session-manager-utils"
-import { DeviceAuthHandler } from "../kilocode/webview/deviceAuthHandler"
+import { kilo_execIfExtension } from "../../shared/meowcode/cli-sessions/extension/session-manager-utils"
+import { DeviceAuthHandler } from "../meowcode/webview/deviceAuthHandler"
 
 export type ClineProviderState = Awaited<ReturnType<ClineProvider["getState"]>>
-// kilocode_change end
+// meowcode_change end
 
 /**
  * https://github.com/microsoft/vscode-webview-ui-toolkit-samples/blob/main/default/weather-webview/src/providers/WeatherViewProvider.ts
@@ -168,8 +168,8 @@ export class ClineProvider
 	private taskCreationCallback: (task: Task) => void
 	private taskEventListeners: WeakMap<Task, Array<() => void>> = new WeakMap()
 	private currentWorkspacePath: string | undefined
-	private autoPurgeScheduler?: any // kilocode_change - (Any) Prevent circular import
-	private deviceAuthHandler?: DeviceAuthHandler // kilocode_change - Device auth handler
+	private autoPurgeScheduler?: any // meowcode_change - (Any) Prevent circular import
+	private deviceAuthHandler?: DeviceAuthHandler // meowcode_change - Device auth handler
 
 	private recentTasksCache?: string[]
 	private pendingOperations: Map<string, PendingEditOperation> = new Map()
@@ -245,7 +245,7 @@ export class ClineProvider
 					SessionManager.init()?.doSync(true)
 				})
 
-				return this.emit(RooCodeEventName.TaskCompleted, taskId, tokenUsage, toolUsage) // kilocode_change: return
+				return this.emit(RooCodeEventName.TaskCompleted, taskId, tokenUsage, toolUsage) // meowcode_change: return
 			}
 			const onTaskAborted = async () => {
 				this.emit(RooCodeEventName.TaskAborted, instance.taskId)
@@ -288,7 +288,7 @@ export class ClineProvider
 			const onTaskUserMessage = (taskId: string) => this.emit(RooCodeEventName.TaskUserMessage, taskId)
 			const onTaskTokenUsageUpdated = (taskId: string, tokenUsage: TokenUsage, toolUsage: ToolUsage) =>
 				this.emit(RooCodeEventName.TaskTokenUsageUpdated, taskId, tokenUsage, toolUsage)
-			const onModelChanged = () => this.postStateToWebview() // kilocode_change: Listen for model changes in virtual quota fallback
+			const onModelChanged = () => this.postStateToWebview() // meowcode_change: Listen for model changes in virtual quota fallback
 
 			// Attach the listeners.
 			instance.on(RooCodeEventName.TaskStarted, onTaskStarted)
@@ -305,7 +305,7 @@ export class ClineProvider
 			instance.on(RooCodeEventName.TaskSpawned, onTaskSpawned)
 			instance.on(RooCodeEventName.TaskUserMessage, onTaskUserMessage)
 			instance.on(RooCodeEventName.TaskTokenUsageUpdated, onTaskTokenUsageUpdated)
-			instance.on("modelChanged", onModelChanged) // kilocode_change: Listen for model changes in virtual quota fallback
+			instance.on("modelChanged", onModelChanged) // meowcode_change: Listen for model changes in virtual quota fallback
 
 			// Store the cleanup functions for later removal.
 			this.taskEventListeners.set(instance, [
@@ -323,7 +323,7 @@ export class ClineProvider
 				() => instance.off(RooCodeEventName.TaskUnpaused, onTaskUnpaused),
 				() => instance.off(RooCodeEventName.TaskSpawned, onTaskSpawned),
 				() => instance.off(RooCodeEventName.TaskTokenUsageUpdated, onTaskTokenUsageUpdated),
-				() => instance.off("modelChanged", onModelChanged), // kilocode_change: Clean up model change listener
+				() => instance.off("modelChanged", onModelChanged), // meowcode_change: Clean up model change listener
 			])
 		}
 
@@ -336,12 +336,12 @@ export class ClineProvider
 			this.log("CloudService not ready, deferring cloud profile sync")
 		}
 
-		// kilocode_change start - Initialize auto-purge scheduler
+		// meowcode_change start - Initialize auto-purge scheduler
 		this.initializeAutoPurgeScheduler()
-		// kilocode_change end
+		// meowcode_change end
 	}
 
-	// kilocode_change start
+	// meowcode_change start
 	/**
 	 * Initialize the auto-purge scheduler
 	 */
@@ -380,7 +380,7 @@ export class ClineProvider
 			)
 		}
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	/**
 	 * Override EventEmitter's on method to match TaskProviderLike interface
@@ -695,12 +695,12 @@ export class ClineProvider
 		this.marketplaceManager?.cleanup()
 		this.customModesManager?.dispose()
 
-		// kilocode_change start - Stop auto-purge scheduler and device auth service
+		// meowcode_change start - Stop auto-purge scheduler and device auth service
 		if (this.autoPurgeScheduler) {
 			this.autoPurgeScheduler.stop()
 			this.autoPurgeScheduler = undefined
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		this.log("Disposed all disposables")
 		ClineProvider.activeInstances.delete(this)
@@ -822,7 +822,7 @@ export class ClineProvider
 	async resolveWebviewView(webviewView: vscode.WebviewView | vscode.WebviewPanel) {
 		this.view = webviewView
 
-		// kilocode_change start: extract constant inTabMode
+		// meowcode_change start: extract constant inTabMode
 		// Set panel reference according to webview type
 		const inTabMode = "onDidChangeViewState" in webviewView
 
@@ -831,14 +831,14 @@ export class ClineProvider
 		} else if ("onDidChangeVisibility" in webviewView) {
 			setPanel(webviewView, "sidebar")
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		// Initialize out-of-scope variables that need to receive persistent
 		// global state values.
 		this.getState().then(
 			({
 				terminalShellIntegrationTimeout = Terminal.defaultShellIntegrationTimeout,
-				terminalShellIntegrationDisabled = true, // kilocode_change: default
+				terminalShellIntegrationDisabled = true, // meowcode_change: default
 				terminalCommandDelay = 0,
 				terminalZshClearEolMark = true,
 				terminalZshOhMy = false,
@@ -1065,7 +1065,7 @@ export class ClineProvider
 		} = await this.getState()
 
 		const task = new Task({
-			context: this.context, // kilocode_change
+			context: this.context, // meowcode_change
 			provider: this,
 			apiConfiguration,
 			enableDiff,
@@ -1248,7 +1248,7 @@ export class ClineProvider
 			"icons",
 		])
 		const imagesUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "images"])
-		const iconsUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "icons"]) // kilocode_change
+		const iconsUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "icons"]) // meowcode_change
 		const audioUri = getUri(webview, this.contextProxy.extensionUri, ["webview-ui", "audio"])
 
 		const file = "src/index.tsx"
@@ -1268,10 +1268,10 @@ export class ClineProvider
 			"default-src 'none'",
 			`font-src ${webview.cspSource} data:`,
 			`style-src ${webview.cspSource} 'unsafe-inline' https://* http://${localServerUrl} http://0.0.0.0:${localPort}`,
-			`img-src ${webview.cspSource} https://storage.googleapis.com https://img.clerk.com data: https://*.googleusercontent.com https://*.googleapis.com https://*.githubusercontent.com`, // kilocode_change: add https://*.googleusercontent.com and https://*.googleapis.com and https://*.githubusercontent.com
+			`img-src ${webview.cspSource} https://storage.googleapis.com https://img.clerk.com data: https://*.googleusercontent.com https://*.googleapis.com https://*.githubusercontent.com`, // meowcode_change: add https://*.googleusercontent.com and https://*.googleapis.com and https://*.githubusercontent.com
 			`media-src ${webview.cspSource}`,
 			`script-src 'unsafe-eval' ${webview.cspSource} https://* https://*.posthog.com http://${localServerUrl} http://0.0.0.0:${localPort} 'nonce-${nonce}'`,
-			`connect-src ${webview.cspSource} ${openRouterDomain} https://* http://localhost:3000 https://*.posthog.com ws://${localServerUrl} ws://0.0.0.0:${localPort} http://${localServerUrl} http://0.0.0.0:${localPort}`, // kilocode_change: add http://localhost:3000
+			`connect-src ${webview.cspSource} ${openRouterDomain} https://* http://localhost:3000 https://*.posthog.com ws://${localServerUrl} ws://0.0.0.0:${localPort} http://${localServerUrl} http://0.0.0.0:${localPort}`, // meowcode_change: add http://localhost:3000
 		]
 
 		return /*html*/ `
@@ -1288,9 +1288,9 @@ export class ClineProvider
 						window.ICONS_BASE_URI = "${iconsUri}"
 						window.AUDIO_BASE_URI = "${audioUri}"
 						window.MATERIAL_ICONS_BASE_URI = "${materialIconsUri}"
-						window.KILOCODE_BACKEND_BASE_URL = "${process.env.KILOCODE_BACKEND_BASE_URL ?? ""}"
+						window.meowcode_BACKEND_BASE_URL = "${process.env.meowcode_BACKEND_BASE_URL ?? ""}"
 					</script>
-					<title>Kilo Code</title>
+					<title>Meow Code</title>
 				</head>
 				<body>
 					<div id="root"></div>
@@ -1332,7 +1332,7 @@ export class ClineProvider
 			"icons",
 		])
 		const imagesUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "images"])
-		const iconsUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "icons"]) // kilocode_changes
+		const iconsUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "icons"]) // meowcode_changes
 		const audioUri = getUri(webview, this.contextProxy.extensionUri, ["webview-ui", "audio"])
 
 		// Use a nonce to only allow a specific script to be run.
@@ -1362,7 +1362,7 @@ export class ClineProvider
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
             <meta name="theme-color" content="#000000">
-			<!-- kilocode_change: add https://*.googleusercontent.com https://*.googleapis.com https://*.githubusercontent.com to img-src, https://*, http://localhost:3000 to connect-src -->
+			<!-- meowcode_change: add https://*.googleusercontent.com https://*.googleapis.com https://*.githubusercontent.com to img-src, https://*, http://localhost:3000 to connect-src -->
             <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src ${webview.cspSource} data:; style-src ${webview.cspSource} 'unsafe-inline'; img-src ${webview.cspSource} https://*.googleusercontent.com https://storage.googleapis.com https://*.githubusercontent.com https://img.clerk.com data: https://*.googleapis.com; media-src ${webview.cspSource}; script-src ${webview.cspSource} 'wasm-unsafe-eval' 'nonce-${nonce}' ${openRouterDomain} https://us-assets.i.posthog.com 'strict-dynamic'; connect-src ${webview.cspSource} https://* http://localhost:3000 https://api.requesty.ai https://us.i.posthog.com https://us-assets.i.posthog.com;">
             <link rel="stylesheet" type="text/css" href="${stylesUri}">
 			<link href="${codiconsUri}" rel="stylesheet" />
@@ -1371,9 +1371,9 @@ export class ClineProvider
 				window.ICONS_BASE_URI = "${iconsUri}"
 				window.AUDIO_BASE_URI = "${audioUri}"
 				window.MATERIAL_ICONS_BASE_URI = "${materialIconsUri}"
-				window.KILOCODE_BACKEND_BASE_URL = "${process.env.KILOCODE_BACKEND_BASE_URL ?? ""}"
+				window.meowcode_BACKEND_BASE_URL = "${process.env.meowcode_BACKEND_BASE_URL ?? ""}"
 			</script>
-            <title>Kilo Code</title>
+            <title>Meow Code</title>
           </head>
           <body>
             <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -1398,7 +1398,7 @@ export class ClineProvider
 		this.webviewDisposables.push(messageDisposable)
 	}
 
-	/* kilocode_change start */
+	/* meowcode_change start */
 	/**
 	 * Handle messages from CLI ExtensionHost
 	 * This method allows the CLI to send messages directly to the webviewMessageHandler
@@ -1411,7 +1411,7 @@ export class ClineProvider
 			throw error
 		}
 	}
-	/* kilocode_change end */
+	/* meowcode_change end */
 
 	/**
 	 * Handle switching to a new mode, including updating the associated API configuration
@@ -1496,11 +1496,11 @@ export class ClineProvider
 
 		await this.postStateToWebview()
 
-		// kilocode_change start: Review mode scope selection
+		// meowcode_change start: Review mode scope selection
 		if (newMode === "review") {
 			await this.triggerReviewScopeSelection()
 		}
-		// kilocode_change end
+		// meowcode_change end
 	}
 
 	// Provider Profile Management
@@ -1604,7 +1604,7 @@ export class ClineProvider
 					task.api = buildApiHandler(providerSettings)
 				}
 
-				await TelemetryService.instance.updateIdentity(providerSettings.kilocodeToken ?? "") // kilocode_change
+				await TelemetryService.instance.updateIdentity(providerSettings.meowcodeToken ?? "") // meowcode_change
 
 				this.updateTaskApiHandlerIfNeeded(providerSettings, { forceRebuild: true })
 
@@ -1708,7 +1708,7 @@ export class ClineProvider
 		}
 
 		await this.postStateToWebview()
-		await TelemetryService.instance.updateIdentity(providerSettings.kilocodeToken ?? "") // kilocode_change
+		await TelemetryService.instance.updateIdentity(providerSettings.meowcodeToken ?? "") // meowcode_change
 
 		if (providerSettings.apiProvider) {
 			this.emit(RooCodeEventName.ProviderProfileChanged, { name, provider: providerSettings.apiProvider })
@@ -1727,21 +1727,21 @@ export class ClineProvider
 		// Get platform-specific application data directory
 		let mcpServersDir: string
 		if (process.platform === "win32") {
-			// Windows: %APPDATA%\Kilo-Code\MCP
-			mcpServersDir = path.join(os.homedir(), "AppData", "Roaming", "Kilo-Code", "MCP")
+			// Windows: %APPDATA%\meow-code\MCP
+			mcpServersDir = path.join(os.homedir(), "AppData", "Roaming", "meow-code", "MCP")
 		} else if (process.platform === "darwin") {
-			// macOS: ~/Documents/Kilo-Code/MCP
-			mcpServersDir = path.join(os.homedir(), "Documents", "Kilo-Code", "MCP")
+			// macOS: ~/Documents/meow-code/MCP
+			mcpServersDir = path.join(os.homedir(), "Documents", "meow-code", "MCP")
 		} else {
-			// Linux: ~/.local/share/Kilo-Code/MCP
-			mcpServersDir = path.join(os.homedir(), ".local", "share", "Kilo-Code", "MCP")
+			// Linux: ~/.local/share/meow-code/MCP
+			mcpServersDir = path.join(os.homedir(), ".local", "share", "meow-code", "MCP")
 		}
 
 		try {
 			await fs.mkdir(mcpServersDir, { recursive: true })
 		} catch (error) {
 			// Fallback to a relative path if directory creation fails
-			return path.join(os.homedir(), ".kilocode", "mcp")
+			return path.join(os.homedir(), ".meowcode", "mcp")
 		}
 		return mcpServersDir
 	}
@@ -1788,7 +1788,7 @@ export class ClineProvider
 		await this.upsertProviderProfile(currentApiConfigName, newConfiguration)
 	}
 
-	// kilocode_change: Glama
+	// meowcode_change: Glama
 
 	async handleGlamaCallback(code: string) {
 		let apiKey: string
@@ -1820,7 +1820,7 @@ export class ClineProvider
 
 		await this.upsertProviderProfile(currentApiConfigName, newConfiguration)
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	// Requesty
 
@@ -1846,29 +1846,29 @@ export class ClineProvider
 		await this.upsertProviderProfile(profileName, newConfiguration)
 	}
 
-	// kilocode_change start
-	async handleKiloCodeCallback(token: string) {
-		const kilocode: ProviderName = "kilocode"
+	// meowcode_change start
+	async handlemeowcodeCallback(token: string) {
+		const meowcode: ProviderName = "meowcode"
 		let { apiConfiguration, currentApiConfigName = "default" } = await this.getState()
 
 		await this.upsertProviderProfile(currentApiConfigName, {
 			...apiConfiguration,
-			apiProvider: "kilocode",
-			kilocodeToken: token,
+			apiProvider: "meowcode",
+			meowcodeToken: token,
 		})
 
-		vscode.window.showInformationMessage("Kilo Code successfully configured!")
+		vscode.window.showInformationMessage("Meow Code successfully configured!")
 
 		if (this.getCurrentTask()) {
 			this.getCurrentTask()!.api = buildApiHandler({
-				apiProvider: kilocode,
-				kilocodeToken: token,
+				apiProvider: meowcode,
+				meowcodeToken: token,
 			})
 		}
 	}
-	// kilocode_change end
+	// meowcode_change end
 
-	// kilocode_change start - Device Auth Flow
+	// meowcode_change start - Device Auth Flow
 	async startDeviceAuth() {
 		if (!this.deviceAuthHandler) {
 			this.deviceAuthHandler = new DeviceAuthHandler({
@@ -1883,13 +1883,13 @@ export class ClineProvider
 	cancelDeviceAuth() {
 		this.deviceAuthHandler?.cancelDeviceAuth()
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	// Task history
 
 	async getTaskWithId(
 		id: string,
-		kilo_withMessage = true, // kilocode_change session manager uses this method in the background
+		kilo_withMessage = true, // meowcode_change session manager uses this method in the background
 	): Promise<{
 		historyItem: HistoryItem
 		taskDirPath: string
@@ -1922,24 +1922,24 @@ export class ClineProvider
 				if (kilo_withMessage) {
 					vscode.window.showErrorMessage(
 						`Task file not found for task ID: ${id} (file ${apiConversationHistoryFilePath})`,
-					) //kilocode_change show extra debugging information to debug task not found issues
+					) //meowcode_change show extra debugging information to debug task not found issues
 				}
 			}
 		} else {
 			if (kilo_withMessage) {
-				vscode.window.showErrorMessage(`Task with ID: ${id} not found in history.`) // kilocode_change show extra debugging information to debug task not found issues
+				vscode.window.showErrorMessage(`Task with ID: ${id} not found in history.`) // meowcode_change show extra debugging information to debug task not found issues
 			}
 		}
 
 		// if we tried to get a task that doesn't exist, remove it from state
 		// FIXME: this seems to happen sometimes when the json file doesnt save to disk for some reason
-		// kilocode_change start
+		// meowcode_change start
 		// commented out deleting the task, because in the previous version we made this task red
 		// instead of deleting, and people were confused because the task was actually working fine
 		// which leads us to believe that this is triggered to often somehow, or that the task will turn up later
-		// via some sync ( context https://github.com/Kilo-Org/kilocode/pull/4880 )
+		// via some sync ( context https://github.com/Meow-Org/meowcode/pull/4880 )
 		// await this.deleteTaskFromState(id)
-		// kilocode_change end
+		// meowcode_change end
 		throw new Error("Task not found")
 	}
 
@@ -1993,8 +1993,8 @@ export class ClineProvider
 		try {
 			// get the task directory full path
 			const { taskDirPath } = await this.getTaskWithId(id)
-	
-				// remove task from stack if it's the current task
+
+			// remove task from stack if it's the current task
 			if (id === this.getCurrentTask()?.taskId) {
 				// Close the current task instance; delegation flows will be handled via metadata if applicable.
 				await this.removeClineFromStack()
@@ -2039,7 +2039,7 @@ export class ClineProvider
 		const taskHistory = this.getGlobalState("taskHistory") ?? []
 		const updatedTaskHistory = taskHistory.filter((task) => task.id !== id)
 		await this.updateGlobalState("taskHistory", updatedTaskHistory)
-		this.kiloCodeTaskHistoryVersion++
+		this.meowcodeTaskHistoryVersion++
 		this.recentTasksCache = undefined
 		await this.postStateToWebview()
 	}
@@ -2067,7 +2067,7 @@ export class ClineProvider
 		}
 	}
 
-	// kilocode_change start
+	// meowcode_change start
 	async postRulesDataToWebview() {
 		const workspacePath = this.cwd
 		if (workspacePath) {
@@ -2082,7 +2082,7 @@ export class ClineProvider
 		const skills = this.skillsManager?.getAllSkills() ?? []
 		this.postMessageToWebview({ type: "skillsData", skills })
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	/**
 	 * Fetches marketplace dataon demand to avoid blocking main state updates
@@ -2202,7 +2202,7 @@ export class ClineProvider
 			alwaysAllowWrite,
 			alwaysAllowWriteOutsideWorkspace,
 			alwaysAllowWriteProtected,
-			alwaysAllowDelete, // kilocode_change
+			alwaysAllowDelete, // meowcode_change
 			alwaysAllowExecute,
 			allowedCommands,
 			deniedCommands,
@@ -2220,7 +2220,7 @@ export class ClineProvider
 			diffEnabled,
 			enableCheckpoints,
 			checkpointTimeout,
-			// taskHistory, // kilocode_change
+			// taskHistory, // meowcode_change
 			soundVolume,
 			browserViewportSize,
 			screenshotQuality,
@@ -2239,7 +2239,7 @@ export class ClineProvider
 			terminalZshP10k,
 			terminalZdotdir,
 			fuzzyMatchThreshold,
-			// mcpEnabled,  // kilocode_change: always true
+			// mcpEnabled,  // meowcode_change: always true
 			enableMcpServerCreation,
 			requestDelaySeconds,
 			currentApiConfigName,
@@ -2249,8 +2249,8 @@ export class ClineProvider
 			customModePrompts,
 			customSupportPrompts,
 			enhancementApiConfigId,
-			commitMessageApiConfigId, // kilocode_change
-			terminalCommandApiConfigId, // kilocode_change
+			commitMessageApiConfigId, // meowcode_change
+			terminalCommandApiConfigId, // meowcode_change
 			autoApprovalEnabled,
 			customModes,
 			experiments,
@@ -2261,11 +2261,11 @@ export class ClineProvider
 			showRooIgnoredFiles,
 			enableSubfolderRules,
 			language,
-			showAutoApproveMenu, // kilocode_change
-			showTaskTimeline, // kilocode_change
-			sendMessageOnEnter, // kilocode_change
-			showTimestamps, // kilocode_change
-			hideCostBelowThreshold, // kilocode_change
+			showAutoApproveMenu, // meowcode_change
+			showTaskTimeline, // meowcode_change
+			sendMessageOnEnter, // meowcode_change
+			showTimestamps, // meowcode_change
+			hideCostBelowThreshold, // meowcode_change
 			maxReadFileLine,
 			maxImageFileSize,
 			maxTotalImageSize,
@@ -2280,18 +2280,18 @@ export class ClineProvider
 			organizationAllowList,
 			organizationSettingsVersion,
 			maxConcurrentFileReads,
-			allowVeryLargeReads, // kilocode_change
-			ghostServiceSettings, // kilocode_changes
+			allowVeryLargeReads, // meowcode_change
+			ghostServiceSettings, // meowcode_changes
 			condensingApiConfigId,
 			customCondensingPrompt,
 			codebaseIndexConfig,
 			codebaseIndexModels,
 			profileThresholds,
-			systemNotificationsEnabled, // kilocode_change
-			dismissedNotificationIds, // kilocode_change
-			morphApiKey, // kilocode_change
-			fastApplyModel, // kilocode_change: Fast Apply model selection
-			fastApplyApiProvider, // kilocode_change: Fast Apply model api base url
+			systemNotificationsEnabled, // meowcode_change
+			dismissedNotificationIds, // meowcode_change
+			morphApiKey, // meowcode_change
+			fastApplyModel, // meowcode_change: Fast Apply model selection
+			fastApplyApiProvider, // meowcode_change: Fast Apply model api base url
 			alwaysAllowFollowupQuestions,
 			followupAutoApproveTimeoutMs,
 			includeDiagnosticMessages,
@@ -2304,16 +2304,16 @@ export class ClineProvider
 			remoteControlEnabled,
 			imageGenerationProvider,
 			openRouterImageApiKey,
-			kiloCodeImageApiKey,
+			meowcodeImageApiKey,
 			openRouterImageGenerationSelectedModel,
 			featureRoomoteControlEnabled,
-			yoloMode, // kilocode_change
-			yoloGatekeeperApiConfigId, // kilocode_change: AI gatekeeper for YOLO mode
-			selectedMicrophoneDevice, // kilocode_change: Selected microphone device for STT
+			yoloMode, // meowcode_change
+			yoloGatekeeperApiConfigId, // meowcode_change: AI gatekeeper for YOLO mode
+			selectedMicrophoneDevice, // meowcode_change: Selected microphone device for STT
 			isBrowserSessionActive,
 		} = await this.getState()
 
-		// kilocode_change start: Get active model for virtual quota fallback UI display
+		// meowcode_change start: Get active model for virtual quota fallback UI display
 		const virtualQuotaActiveModel =
 			apiConfiguration?.apiProvider === "virtual-quota-fallback" && this.getCurrentTask()
 				? {
@@ -2324,7 +2324,7 @@ export class ClineProvider
 								: undefined,
 					}
 				: undefined
-		// kilocode_change end
+		// meowcode_change end
 
 		let cloudOrganizations: CloudOrganizationMembership[] = []
 
@@ -2348,7 +2348,7 @@ export class ClineProvider
 			// Ignore this error.
 		}
 
-		const telemetryKey = process.env.KILOCODE_POSTHOG_API_KEY
+		const telemetryKey = process.env.meowcode_POSTHOG_API_KEY
 		const machineId = vscode.env.machineId
 
 		const mergedAllowedCommands = this.mergeAllowedCommands(allowedCommands)
@@ -2359,11 +2359,11 @@ export class ClineProvider
 		const currentMode = mode ?? defaultModeSlug
 		const hasSystemPromptOverride = await this.hasFileBasedSystemPromptOverride(currentMode)
 
-		// kilocode_change start wrapper information
-		const kiloCodeWrapperProperties = getKiloCodeWrapperProperties()
+		// meowcode_change start wrapper information
+		const meowcodeWrapperProperties = getmeowcodeWrapperProperties()
 		const taskHistory = this.getTaskHistory()
-		this.kiloCodeTaskHistorySizeForTelemetryOnly = taskHistory.length
-		// kilocode_change end
+		this.meowcodeTaskHistorySizeForTelemetryOnly = taskHistory.length
+		// meowcode_change end
 
 		return {
 			version: this.context.extension?.packageJSON?.version ?? "",
@@ -2374,23 +2374,23 @@ export class ClineProvider
 			alwaysAllowWrite: alwaysAllowWrite ?? true,
 			alwaysAllowWriteOutsideWorkspace: alwaysAllowWriteOutsideWorkspace ?? false,
 			alwaysAllowWriteProtected: alwaysAllowWriteProtected ?? false,
-			alwaysAllowDelete: alwaysAllowDelete ?? false, // kilocode_change
+			alwaysAllowDelete: alwaysAllowDelete ?? false, // meowcode_change
 			alwaysAllowExecute: alwaysAllowExecute ?? false,
 			alwaysAllowBrowser: alwaysAllowBrowser ?? false,
 			alwaysAllowMcp: alwaysAllowMcp ?? false,
 			alwaysAllowModeSwitch: alwaysAllowModeSwitch ?? false,
 			alwaysAllowSubtasks: alwaysAllowSubtasks ?? false,
 			isBrowserSessionActive,
-			yoloMode: yoloMode ?? false, // kilocode_change
+			yoloMode: yoloMode ?? false, // meowcode_change
 			allowedMaxRequests,
 			allowedMaxCost,
 			autoCondenseContext: autoCondenseContext ?? true,
 			autoCondenseContextPercent: autoCondenseContextPercent ?? 100,
 			uriScheme: vscode.env.uriScheme,
-			uiKind: vscode.UIKind[vscode.env.uiKind], // kilocode_change
-			kiloCodeWrapperProperties, // kilocode_change wrapper information
-			kilocodeDefaultModel: (
-				await getKilocodeDefaultModel(apiConfiguration.kilocodeToken, apiConfiguration.kilocodeOrganizationId)
+			uiKind: vscode.UIKind[vscode.env.uiKind], // meowcode_change
+			meowcodeWrapperProperties, // meowcode_change wrapper information
+			meowcodeDefaultModel: (
+				await getmeowcodeDefaultModel(apiConfiguration.meowcodeToken, apiConfiguration.meowcodeOrganizationId)
 			).defaultModel,
 			currentTaskItem: this.getCurrentTask()?.taskId
 				? (taskHistory || []).find((item: HistoryItem) => item.id === this.getCurrentTask()?.taskId)
@@ -2398,15 +2398,15 @@ export class ClineProvider
 			clineMessages: this.getCurrentTask()?.clineMessages || [],
 			currentTaskTodos: this.getCurrentTask()?.todoList || [],
 			messageQueue: this.getCurrentTask()?.messageQueueService?.messages,
-			taskHistoryFullLength: taskHistory.length, // kilocode_change
-			taskHistoryVersion: this.kiloCodeTaskHistoryVersion, // kilocode_change
+			taskHistoryFullLength: taskHistory.length, // meowcode_change
+			taskHistoryVersion: this.meowcodeTaskHistoryVersion, // meowcode_change
 			soundEnabled: soundEnabled ?? false,
 			ttsEnabled: ttsEnabled ?? false,
 			ttsSpeed: ttsSpeed ?? 1.0,
 			diffEnabled: diffEnabled ?? true,
 			enableCheckpoints: enableCheckpoints ?? true,
 			checkpointTimeout: checkpointTimeout ?? DEFAULT_CHECKPOINT_TIMEOUT_SECONDS,
-			shouldShowAnnouncement: false, // kilocode_change
+			shouldShowAnnouncement: false, // meowcode_change
 			allowedCommands: mergedAllowedCommands,
 			deniedCommands: mergedDeniedCommands,
 			soundVolume: soundVolume ?? 0.5,
@@ -2427,7 +2427,7 @@ export class ClineProvider
 			terminalZshP10k: terminalZshP10k ?? false,
 			terminalZdotdir: terminalZdotdir ?? false,
 			fuzzyMatchThreshold: fuzzyMatchThreshold ?? 1.0,
-			mcpEnabled: true, // kilocode_change: always true
+			mcpEnabled: true, // meowcode_change: always true
 			enableMcpServerCreation: enableMcpServerCreation ?? true,
 			currentApiConfigName: currentApiConfigName ?? "default",
 			listApiConfigMeta: listApiConfigMeta ?? [],
@@ -2436,8 +2436,8 @@ export class ClineProvider
 			customModePrompts: customModePrompts ?? {},
 			customSupportPrompts: customSupportPrompts ?? {},
 			enhancementApiConfigId,
-			commitMessageApiConfigId, // kilocode_change
-			terminalCommandApiConfigId, // kilocode_change
+			commitMessageApiConfigId, // meowcode_change
+			terminalCommandApiConfigId, // meowcode_change
 			autoApprovalEnabled: autoApprovalEnabled ?? true,
 			customModes,
 			experiments: experiments ?? experimentDefault,
@@ -2450,19 +2450,19 @@ export class ClineProvider
 			telemetryKey,
 			machineId,
 			showRooIgnoredFiles: showRooIgnoredFiles ?? false,
-			showAutoApproveMenu: showAutoApproveMenu ?? false, // kilocode_change
-			showTaskTimeline: showTaskTimeline ?? true, // kilocode_change
-			sendMessageOnEnter: sendMessageOnEnter ?? true, // kilocode_change
-			showTimestamps: showTimestamps ?? true, // kilocode_change
-			hideCostBelowThreshold, // kilocode_change
-			language, // kilocode_change
+			showAutoApproveMenu: showAutoApproveMenu ?? false, // meowcode_change
+			showTaskTimeline: showTaskTimeline ?? true, // meowcode_change
+			sendMessageOnEnter: sendMessageOnEnter ?? true, // meowcode_change
+			showTimestamps: showTimestamps ?? true, // meowcode_change
+			hideCostBelowThreshold, // meowcode_change
+			language, // meowcode_change
 			enableSubfolderRules: enableSubfolderRules ?? false,
 			renderContext: this.renderContext,
-			maxReadFileLine: maxReadFileLine ?? 500 /*kilocode_change*/,
+			maxReadFileLine: maxReadFileLine ?? 500 /*meowcode_change*/,
 			maxImageFileSize: maxImageFileSize ?? 5,
 			maxTotalImageSize: maxTotalImageSize ?? 20,
 			maxConcurrentFileReads: maxConcurrentFileReads ?? 5,
-			allowVeryLargeReads: allowVeryLargeReads ?? false, // kilocode_change
+			allowVeryLargeReads: allowVeryLargeReads ?? false, // meowcode_change
 			settingsImportedAt: this.settingsImportedAt,
 			terminalCompressProgressBar: terminalCompressProgressBar ?? true,
 			hasSystemPromptOverride,
@@ -2476,21 +2476,21 @@ export class ClineProvider
 			sharingEnabled: sharingEnabled ?? false,
 			publicSharingEnabled: publicSharingEnabled ?? false,
 			organizationAllowList,
-			// kilocode_change start
+			// meowcode_change start
 			ghostServiceSettings: ghostServiceSettings,
-			// kilocode_change end
+			// meowcode_change end
 			organizationSettingsVersion,
 			condensingApiConfigId,
 			customCondensingPrompt,
-			yoloGatekeeperApiConfigId, // kilocode_change: AI gatekeeper for YOLO mode
+			yoloGatekeeperApiConfigId, // meowcode_change: AI gatekeeper for YOLO mode
 			codebaseIndexModels: codebaseIndexModels ?? EMBEDDING_MODEL_PROFILES,
 			codebaseIndexConfig: {
 				codebaseIndexEnabled: codebaseIndexConfig?.codebaseIndexEnabled ?? false,
 				codebaseIndexQdrantUrl: codebaseIndexConfig?.codebaseIndexQdrantUrl ?? "http://localhost:6333",
-				// kilocode_change start
+				// meowcode_change start
 				codebaseIndexVectorStoreProvider: codebaseIndexConfig?.codebaseIndexVectorStoreProvider ?? "qdrant",
 				codebaseIndexLancedbVectorStoreDirectory: codebaseIndexConfig?.codebaseIndexLancedbVectorStoreDirectory,
-				// kilocode_change end
+				// meowcode_change end
 				codebaseIndexEmbedderProvider: codebaseIndexConfig?.codebaseIndexEmbedderProvider ?? "openai",
 				codebaseIndexEmbedderBaseUrl: codebaseIndexConfig?.codebaseIndexEmbedderBaseUrl ?? "",
 				codebaseIndexEmbedderModelId: codebaseIndexConfig?.codebaseIndexEmbedderModelId ?? "",
@@ -2498,10 +2498,10 @@ export class ClineProvider
 				codebaseIndexOpenAiCompatibleBaseUrl: codebaseIndexConfig?.codebaseIndexOpenAiCompatibleBaseUrl,
 				codebaseIndexSearchMaxResults: codebaseIndexConfig?.codebaseIndexSearchMaxResults,
 				codebaseIndexSearchMinScore: codebaseIndexConfig?.codebaseIndexSearchMinScore,
-				// kilocode_change start
+				// meowcode_change start
 				codebaseIndexEmbeddingBatchSize: codebaseIndexConfig?.codebaseIndexEmbeddingBatchSize,
 				codebaseIndexScannerMaxBatchRetries: codebaseIndexConfig?.codebaseIndexScannerMaxBatchRetries,
-				// kilocode_change end
+				// meowcode_change end
 				codebaseIndexBedrockRegion: codebaseIndexConfig?.codebaseIndexBedrockRegion,
 				codebaseIndexBedrockProfile: codebaseIndexConfig?.codebaseIndexBedrockProfile,
 				codebaseIndexOpenRouterSpecificProvider: codebaseIndexConfig?.codebaseIndexOpenRouterSpecificProvider,
@@ -2512,12 +2512,12 @@ export class ClineProvider
 			profileThresholds: profileThresholds ?? {},
 			cloudApiUrl: getRooCodeApiUrl(),
 			hasOpenedModeSelector: this.getGlobalState("hasOpenedModeSelector") ?? false,
-			hasCompletedOnboarding: this.getGlobalState("hasCompletedOnboarding"), // kilocode_change: Track onboarding completion - undefined means new user
-			systemNotificationsEnabled: systemNotificationsEnabled ?? false, // kilocode_change
-			dismissedNotificationIds: dismissedNotificationIds ?? [], // kilocode_change
-			morphApiKey, // kilocode_change
-			fastApplyModel: fastApplyModel ?? "auto", // kilocode_change: Fast Apply model selection
-			fastApplyApiProvider: fastApplyApiProvider ?? "current", // kilocode_change: Fast Apply model api base url
+			hasCompletedOnboarding: this.getGlobalState("hasCompletedOnboarding"), // meowcode_change: Track onboarding completion - undefined means new user
+			systemNotificationsEnabled: systemNotificationsEnabled ?? false, // meowcode_change
+			dismissedNotificationIds: dismissedNotificationIds ?? [], // meowcode_change
+			morphApiKey, // meowcode_change
+			fastApplyModel: fastApplyModel ?? "auto", // meowcode_change: Fast Apply model selection
+			fastApplyApiProvider: fastApplyApiProvider ?? "current", // meowcode_change: Fast Apply model api base url
 			alwaysAllowFollowupQuestions: alwaysAllowFollowupQuestions ?? false,
 			followupAutoApproveTimeoutMs: followupAutoApproveTimeoutMs ?? 60000,
 			includeDiagnosticMessages: includeDiagnosticMessages ?? true,
@@ -2530,7 +2530,7 @@ export class ClineProvider
 			remoteControlEnabled,
 			imageGenerationProvider,
 			openRouterImageApiKey,
-			// kilocode_change start - Auto-purge settings
+			// meowcode_change start - Auto-purge settings
 			autoPurgeEnabled: await this.getState().then((s) => s.autoPurgeEnabled),
 			autoPurgeDefaultRetentionDays: await this.getState().then((s) => s.autoPurgeDefaultRetentionDays),
 			autoPurgeFavoritedTaskRetentionDays: await this.getState().then(
@@ -2543,12 +2543,12 @@ export class ClineProvider
 				(s) => s.autoPurgeIncompleteTaskRetentionDays,
 			),
 			autoPurgeLastRunTimestamp: await this.getState().then((s) => s.autoPurgeLastRunTimestamp),
-			selectedMicrophoneDevice, // kilocode_change: Selected microphone device for STT
-			// kilocode_change end
-			kiloCodeImageApiKey,
+			selectedMicrophoneDevice, // meowcode_change: Selected microphone device for STT
+			// meowcode_change end
+			meowcodeImageApiKey,
 			openRouterImageGenerationSelectedModel,
 			featureRoomoteControlEnabled,
-			virtualQuotaActiveModel, // kilocode_change: Include virtual quota active model in state
+			virtualQuotaActiveModel, // meowcode_change: Include virtual quota active model in state
 			claudeCodeIsAuthenticated: await (async () => {
 				try {
 					const { claudeCodeOAuthManager } = await import("../../integrations/claude-code/oauth")
@@ -2581,21 +2581,21 @@ export class ClineProvider
 			| "clineMessages"
 			| "renderContext"
 			| "hasOpenedModeSelector"
-			| "hasCompletedOnboarding" // kilocode_change
+			| "hasCompletedOnboarding" // meowcode_change
 			| "version"
 			| "shouldShowAnnouncement"
 			| "hasSystemPromptOverride"
-			// kilocode_change start
+			// meowcode_change start
 			| "taskHistoryFullLength"
 			| "taskHistoryVersion"
-			// kilocode_change end
+			// meowcode_change end
 		>
 	> {
 		const stateValues = this.contextProxy.getValues()
 		const customModes = await this.customModesManager.getCustomModes()
 
 		// Determine apiProvider with the same logic as before.
-		const apiProvider: ProviderName = stateValues.apiProvider ? stateValues.apiProvider : "kilocode" // kilocode_change: fall back to kilocode
+		const apiProvider: ProviderName = stateValues.apiProvider ? stateValues.apiProvider : "meowcode" // meowcode_change: fall back to meowcode
 
 		// Build the apiConfiguration object combining state values and secrets.
 		const providerSettings = this.contextProxy.getProviderSettings()
@@ -2684,9 +2684,9 @@ export class ClineProvider
 		// Return the same structure as before.
 		return {
 			apiConfiguration: providerSettings,
-			kilocodeDefaultModel: (
-				await getKilocodeDefaultModel(providerSettings.kilocodeToken, providerSettings.kilocodeOrganizationId)
-			).defaultModel, // kilocode_change
+			meowcodeDefaultModel: (
+				await getmeowcodeDefaultModel(providerSettings.meowcodeToken, providerSettings.meowcodeOrganizationId)
+			).defaultModel, // meowcode_change
 			lastShownAnnouncementId: stateValues.lastShownAnnouncementId,
 			customInstructions: stateValues.customInstructions,
 			apiModelId: stateValues.apiModelId,
@@ -2695,7 +2695,7 @@ export class ClineProvider
 			alwaysAllowWrite: stateValues.alwaysAllowWrite ?? true,
 			alwaysAllowWriteOutsideWorkspace: stateValues.alwaysAllowWriteOutsideWorkspace ?? false,
 			alwaysAllowWriteProtected: stateValues.alwaysAllowWriteProtected ?? false,
-			alwaysAllowDelete: stateValues.alwaysAllowDelete ?? false, // kilocode_change
+			alwaysAllowDelete: stateValues.alwaysAllowDelete ?? false, // meowcode_change
 			alwaysAllowExecute: stateValues.alwaysAllowExecute ?? true,
 			alwaysAllowBrowser: stateValues.alwaysAllowBrowser ?? true,
 			alwaysAllowMcp: stateValues.alwaysAllowMcp ?? true,
@@ -2703,14 +2703,14 @@ export class ClineProvider
 			alwaysAllowSubtasks: stateValues.alwaysAllowSubtasks ?? true,
 			alwaysAllowFollowupQuestions: stateValues.alwaysAllowFollowupQuestions ?? false,
 			isBrowserSessionActive,
-			yoloMode: stateValues.yoloMode ?? false, // kilocode_change
+			yoloMode: stateValues.yoloMode ?? false, // meowcode_change
 			followupAutoApproveTimeoutMs: stateValues.followupAutoApproveTimeoutMs ?? 60000,
 			diagnosticsEnabled: stateValues.diagnosticsEnabled ?? true,
 			allowedMaxRequests: stateValues.allowedMaxRequests,
 			allowedMaxCost: stateValues.allowedMaxCost,
 			autoCondenseContext: stateValues.autoCondenseContext ?? true,
 			autoCondenseContextPercent: stateValues.autoCondenseContextPercent ?? 100,
-			// taskHistory: stateValues.taskHistory ?? [], // kilocode_change
+			// taskHistory: stateValues.taskHistory ?? [], // meowcode_change
 			allowedCommands: stateValues.allowedCommands,
 			deniedCommands: stateValues.deniedCommands,
 			soundEnabled: stateValues.soundEnabled ?? false,
@@ -2742,7 +2742,7 @@ export class ClineProvider
 			terminalCompressProgressBar: stateValues.terminalCompressProgressBar ?? true,
 			mode: stateValues.mode ?? defaultModeSlug,
 			language: stateValues.language ?? formatLanguage(vscode.env.language),
-			mcpEnabled: true, // kilocode_change: always true
+			mcpEnabled: true, // meowcode_change: always true
 			enableMcpServerCreation: stateValues.enableMcpServerCreation ?? true,
 			mcpServers: this.mcpHub?.getAllServers() ?? [],
 			currentApiConfigName: stateValues.currentApiConfigName ?? "default",
@@ -2752,44 +2752,44 @@ export class ClineProvider
 			customModePrompts: stateValues.customModePrompts ?? {},
 			customSupportPrompts: stateValues.customSupportPrompts ?? {},
 			enhancementApiConfigId: stateValues.enhancementApiConfigId,
-			commitMessageApiConfigId: stateValues.commitMessageApiConfigId, // kilocode_change
-			terminalCommandApiConfigId: stateValues.terminalCommandApiConfigId, // kilocode_change
-			// kilocode_change start
+			commitMessageApiConfigId: stateValues.commitMessageApiConfigId, // meowcode_change
+			terminalCommandApiConfigId: stateValues.terminalCommandApiConfigId, // meowcode_change
+			// meowcode_change start
 			ghostServiceSettings: stateValues.ghostServiceSettings,
-			// kilocode_change end
-			// kilocode_change start - Auto-purge settings
+			// meowcode_change end
+			// meowcode_change start - Auto-purge settings
 			autoPurgeEnabled: stateValues.autoPurgeEnabled ?? false,
 			autoPurgeDefaultRetentionDays: stateValues.autoPurgeDefaultRetentionDays ?? 30,
 			autoPurgeFavoritedTaskRetentionDays: stateValues.autoPurgeFavoritedTaskRetentionDays ?? null,
 			autoPurgeCompletedTaskRetentionDays: stateValues.autoPurgeCompletedTaskRetentionDays ?? 30,
 			autoPurgeIncompleteTaskRetentionDays: stateValues.autoPurgeIncompleteTaskRetentionDays ?? 7,
 			autoPurgeLastRunTimestamp: stateValues.autoPurgeLastRunTimestamp,
-			selectedMicrophoneDevice: stateValues.selectedMicrophoneDevice, // kilocode_change: Selected microphone device for STT
-			// kilocode_change end
+			selectedMicrophoneDevice: stateValues.selectedMicrophoneDevice, // meowcode_change: Selected microphone device for STT
+			// meowcode_change end
 			experiments: stateValues.experiments ?? experimentDefault,
 			autoApprovalEnabled: stateValues.autoApprovalEnabled ?? true,
 			customModes,
 			maxOpenTabsContext: stateValues.maxOpenTabsContext ?? 20,
 			maxWorkspaceFiles: stateValues.maxWorkspaceFiles ?? 200,
 			browserToolEnabled: stateValues.browserToolEnabled ?? true,
-			telemetrySetting: getEffectiveTelemetrySetting(stateValues.telemetrySetting), // kilocode_change
+			telemetrySetting: getEffectiveTelemetrySetting(stateValues.telemetrySetting), // meowcode_change
 			showRooIgnoredFiles: stateValues.showRooIgnoredFiles ?? false,
-			showAutoApproveMenu: stateValues.showAutoApproveMenu ?? false, // kilocode_change
-			showTaskTimeline: stateValues.showTaskTimeline ?? true, // kilocode_change
-			sendMessageOnEnter: stateValues.sendMessageOnEnter ?? true, // kilocode_change
-			showTimestamps: stateValues.showTimestamps ?? true, // kilocode_change
-			hideCostBelowThreshold: stateValues.hideCostBelowThreshold ?? 0, // kilocode_change
+			showAutoApproveMenu: stateValues.showAutoApproveMenu ?? false, // meowcode_change
+			showTaskTimeline: stateValues.showTaskTimeline ?? true, // meowcode_change
+			sendMessageOnEnter: stateValues.sendMessageOnEnter ?? true, // meowcode_change
+			showTimestamps: stateValues.showTimestamps ?? true, // meowcode_change
+			hideCostBelowThreshold: stateValues.hideCostBelowThreshold ?? 0, // meowcode_change
 			enableSubfolderRules: stateValues.enableSubfolderRules ?? false,
-			maxReadFileLine: stateValues.maxReadFileLine ?? 500 /*kilocode_change*/,
+			maxReadFileLine: stateValues.maxReadFileLine ?? 500 /*meowcode_change*/,
 			maxImageFileSize: stateValues.maxImageFileSize ?? 5,
 			maxTotalImageSize: stateValues.maxTotalImageSize ?? 20,
 			maxConcurrentFileReads: stateValues.maxConcurrentFileReads ?? 5,
-			allowVeryLargeReads: stateValues.allowVeryLargeReads ?? false, // kilocode_change
-			systemNotificationsEnabled: stateValues.systemNotificationsEnabled ?? true, // kilocode_change
-			dismissedNotificationIds: stateValues.dismissedNotificationIds ?? [], // kilocode_change
-			morphApiKey: stateValues.morphApiKey, // kilocode_change
-			fastApplyModel: stateValues.fastApplyModel ?? "auto", // kilocode_change: Fast Apply model selection
-			fastApplyApiProvider: stateValues.fastApplyApiProvider ?? "current", // kilocode_change: Fast Apply model api config id
+			allowVeryLargeReads: stateValues.allowVeryLargeReads ?? false, // meowcode_change
+			systemNotificationsEnabled: stateValues.systemNotificationsEnabled ?? true, // meowcode_change
+			dismissedNotificationIds: stateValues.dismissedNotificationIds ?? [], // meowcode_change
+			morphApiKey: stateValues.morphApiKey, // meowcode_change
+			fastApplyModel: stateValues.fastApplyModel ?? "auto", // meowcode_change: Fast Apply model selection
+			fastApplyApiProvider: stateValues.fastApplyApiProvider ?? "current", // meowcode_change: Fast Apply model api config id
 			historyPreviewCollapsed: stateValues.historyPreviewCollapsed ?? false,
 			reasoningBlockCollapsed: stateValues.reasoningBlockCollapsed ?? true,
 			enterBehavior: stateValues.enterBehavior ?? "send",
@@ -2801,7 +2801,7 @@ export class ClineProvider
 			organizationSettingsVersion,
 			condensingApiConfigId: stateValues.condensingApiConfigId,
 			customCondensingPrompt: stateValues.customCondensingPrompt,
-			yoloGatekeeperApiConfigId: stateValues.yoloGatekeeperApiConfigId, // kilocode_change: AI gatekeeper for YOLO mode
+			yoloGatekeeperApiConfigId: stateValues.yoloGatekeeperApiConfigId, // meowcode_change: AI gatekeeper for YOLO mode
 			codebaseIndexModels: stateValues.codebaseIndexModels ?? EMBEDDING_MODEL_PROFILES,
 			codebaseIndexConfig: {
 				codebaseIndexEnabled: stateValues.codebaseIndexConfig?.codebaseIndexEnabled ?? false,
@@ -2809,12 +2809,12 @@ export class ClineProvider
 					stateValues.codebaseIndexConfig?.codebaseIndexQdrantUrl ?? "http://localhost:6333",
 				codebaseIndexEmbedderProvider:
 					stateValues.codebaseIndexConfig?.codebaseIndexEmbedderProvider ?? "openai",
-				// kilocode_change start
+				// meowcode_change start
 				codebaseIndexVectorStoreProvider:
 					stateValues.codebaseIndexConfig?.codebaseIndexVectorStoreProvider ?? "qdrant",
 				codebaseIndexLancedbVectorStoreDirectory:
 					stateValues.codebaseIndexConfig?.codebaseIndexLancedbVectorStoreDirectory,
-				// kilocode_change end
+				// meowcode_change end
 				codebaseIndexEmbedderBaseUrl: stateValues.codebaseIndexConfig?.codebaseIndexEmbedderBaseUrl ?? "",
 				codebaseIndexEmbedderModelId: stateValues.codebaseIndexConfig?.codebaseIndexEmbedderModelId ?? "",
 				codebaseIndexEmbedderModelDimension:
@@ -2823,11 +2823,11 @@ export class ClineProvider
 					stateValues.codebaseIndexConfig?.codebaseIndexOpenAiCompatibleBaseUrl,
 				codebaseIndexSearchMaxResults: stateValues.codebaseIndexConfig?.codebaseIndexSearchMaxResults,
 				codebaseIndexSearchMinScore: stateValues.codebaseIndexConfig?.codebaseIndexSearchMinScore,
-				// kilocode_change start
+				// meowcode_change start
 				codebaseIndexEmbeddingBatchSize: stateValues.codebaseIndexConfig?.codebaseIndexEmbeddingBatchSize,
 				codebaseIndexScannerMaxBatchRetries:
 					stateValues.codebaseIndexConfig?.codebaseIndexScannerMaxBatchRetries,
-				// kilocode_change end
+				// meowcode_change end
 				codebaseIndexBedrockRegion: stateValues.codebaseIndexConfig?.codebaseIndexBedrockRegion,
 				codebaseIndexBedrockProfile: stateValues.codebaseIndexConfig?.codebaseIndexBedrockProfile,
 				codebaseIndexOpenRouterSpecificProvider:
@@ -2854,7 +2854,7 @@ export class ClineProvider
 			})(),
 			imageGenerationProvider: stateValues.imageGenerationProvider,
 			openRouterImageApiKey: stateValues.openRouterImageApiKey,
-			kiloCodeImageApiKey: stateValues.kiloCodeImageApiKey,
+			meowcodeImageApiKey: stateValues.meowcodeImageApiKey,
 			openRouterImageGenerationSelectedModel: stateValues.openRouterImageGenerationSelectedModel,
 			featureRoomoteControlEnabled: (() => {
 				try {
@@ -2868,7 +2868,7 @@ export class ClineProvider
 					return false
 				}
 			})(),
-			appendSystemPrompt: stateValues.appendSystemPrompt, // kilocode_change: CLI append system prompt
+			appendSystemPrompt: stateValues.appendSystemPrompt, // meowcode_change: CLI append system prompt
 		}
 	}
 
@@ -2889,7 +2889,7 @@ export class ClineProvider
 		}
 
 		await this.updateGlobalState("taskHistory", history)
-		this.kiloCodeTaskHistoryVersion++
+		this.meowcodeTaskHistoryVersion++
 		this.recentTasksCache = undefined
 
 		return history
@@ -2936,12 +2936,12 @@ export class ClineProvider
 			return
 		}
 
-		// Logout from Kilo Code provider before resetting (same approach as ProfileView logout)
+		// Logout from Meow Code provider before resetting (same approach as ProfileView logout)
 		const { apiConfiguration, currentApiConfigName = "default" } = await this.getState()
-		if (apiConfiguration.kilocodeToken) {
+		if (apiConfiguration.meowcodeToken) {
 			await this.upsertProviderProfile(currentApiConfigName, {
 				...apiConfiguration,
-				kilocodeToken: "",
+				meowcodeToken: "",
 			})
 		}
 
@@ -3241,7 +3241,7 @@ export class ClineProvider
 
 		const task = new Task({
 			provider: this,
-			context: this.context, // kilocode_change
+			context: this.context, // meowcode_change
 			apiConfiguration,
 			enableDiff,
 			enableCheckpoints,
@@ -3378,7 +3378,7 @@ export class ClineProvider
 		await this.setValues({ mode })
 	}
 
-	// kilocode_change start: Review mode
+	// meowcode_change start: Review mode
 	/**
 	 * Triggers the review scope selection UI
 	 * Called when user enters review mode
@@ -3434,7 +3434,7 @@ export class ClineProvider
 			this.log(`Error handling review scope selection: ${error instanceof Error ? error.message : String(error)}`)
 		}
 	}
-	// kilocode_change end: Review mode
+	// meowcode_change end: Review mode
 
 	// Provider Profiles
 
@@ -3460,31 +3460,31 @@ export class ClineProvider
 	private getAppProperties(): StaticAppProperties {
 		if (!this._appProperties) {
 			const packageJSON = this.context.extension?.packageJSON
-			// kilocode_change start
+			// meowcode_change start
 			const {
-				kiloCodeWrapped,
-				kiloCodeWrapper,
-				kiloCodeWrapperCode,
-				kiloCodeWrapperVersion,
-				kiloCodeWrapperTitle,
-			} = getKiloCodeWrapperProperties()
-			// kilocode_change end
+				meowcodeWrapped,
+				meowcodeWrapper,
+				meowcodeWrapperCode,
+				meowcodeWrapperVersion,
+				meowcodeWrapperTitle,
+			} = getmeowcodeWrapperProperties()
+			// meowcode_change end
 
 			this._appProperties = {
 				appName: packageJSON?.name ?? Package.name,
 				appVersion: packageJSON?.version ?? Package.version,
 				vscodeVersion: vscode.version,
-				platform: isWsl ? "wsl" /* kilocode_change */ : process.platform,
-				// kilocode_change start
-				editorName: kiloCodeWrapperTitle ? kiloCodeWrapperTitle : vscode.env.appName,
-				wrapped: kiloCodeWrapped,
-				wrapper: kiloCodeWrapper,
-				wrapperCode: kiloCodeWrapperCode,
-				wrapperVersion: kiloCodeWrapperVersion,
-				wrapperTitle: kiloCodeWrapperTitle,
+				platform: isWsl ? "wsl" /* meowcode_change */ : process.platform,
+				// meowcode_change start
+				editorName: meowcodeWrapperTitle ? meowcodeWrapperTitle : vscode.env.appName,
+				wrapped: meowcodeWrapped,
+				wrapper: meowcodeWrapper,
+				wrapperCode: meowcodeWrapperCode,
+				wrapperVersion: meowcodeWrapperVersion,
+				wrapperTitle: meowcodeWrapperTitle,
 				machineId: vscode.env.machineId,
 				vscodeIsTelemetryEnabled: vscode.env.isTelemetryEnabled,
-				// kilocode_change end
+				// meowcode_change end
 			}
 		}
 
@@ -3537,11 +3537,11 @@ export class ClineProvider
 			diffStrategy: task?.diffStrategy?.getName(),
 			isSubtask: task ? !!task.parentTaskId : undefined,
 			...(todos && { todos }),
-			// kilocode_change start
+			// meowcode_change start
 			currentTaskSize: task?.clineMessages.length,
-			taskHistorySize: this.kiloCodeTaskHistorySizeForTelemetryOnly || undefined,
+			taskHistorySize: this.meowcodeTaskHistorySizeForTelemetryOnly || undefined,
 			toolStyle: resolveToolProtocol(apiConfiguration, task?.api?.getModel().info),
-			// kilocode_change end
+			// meowcode_change end
 		}
 	}
 
@@ -3557,20 +3557,20 @@ export class ClineProvider
 		return this._gitProperties
 	}
 
-	// kilocode_change start
-	private _kiloConfig: KilocodeConfig | null = null
-	public async getKiloConfig(): Promise<KilocodeConfig | null> {
+	// meowcode_change start
+	private _kiloConfig: meowcodeConfig | null = null
+	public async getKiloConfig(): Promise<meowcodeConfig | null> {
 		if (this._kiloConfig === null) {
 			const { repositoryUrl } = await this.getGitProperties()
-			this._kiloConfig = await getKilocodeConfig(this.cwd, repositoryUrl)
+			this._kiloConfig = await getmeowcodeConfig(this.cwd, repositoryUrl)
 			console.log("getKiloConfig", this._kiloConfig)
 		}
 		return this._kiloConfig
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	public async getTelemetryProperties(): Promise<TelemetryProperties> {
-		// kilocode_change start
+		// meowcode_change start
 		const state = await this.getState()
 		const { apiConfiguration, experiments } = state
 		const task = this.getCurrentTask()
@@ -3592,7 +3592,7 @@ export class ClineProvider
 		function getOpenRouter() {
 			if (
 				apiConfiguration &&
-				(apiConfiguration.apiProvider === "openrouter" || apiConfiguration.apiProvider === "kilocode")
+				(apiConfiguration.apiProvider === "openrouter" || apiConfiguration.apiProvider === "meowcode")
 			) {
 				return {
 					openRouter: {
@@ -3649,7 +3649,7 @@ export class ClineProvider
 						alwaysAllowWrite: !!state.alwaysAllowWrite,
 						alwaysAllowWriteOutsideWorkspace: !!state.alwaysAllowWriteOutsideWorkspace,
 						alwaysAllowWriteProtected: !!state.alwaysAllowWriteProtected,
-						alwaysAllowDelete: !!state.alwaysAllowDelete, // kilocode_change
+						alwaysAllowDelete: !!state.alwaysAllowDelete, // meowcode_change
 						yoloMode: !!state.yoloMode,
 					},
 				}
@@ -3659,28 +3659,28 @@ export class ClineProvider
 				}
 			}
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		return {
 			...this.getAppProperties(),
-			// ...this.getCloudProperties(), kilocode_change: disable
-			// kilocode_change start
+			// ...this.getCloudProperties(), meowcode_change: disable
+			// meowcode_change start
 			...(await getModelId()),
 			...getMemory(),
 			...getFastApply(),
 			...getOpenRouter(),
 			...getAutoApproveSettings(),
 			// Add organization ID if available
-			...(apiConfiguration.kilocodeOrganizationId && {
-				kilocodeOrganizationId: apiConfiguration.kilocodeOrganizationId,
+			...(apiConfiguration.meowcodeOrganizationId && {
+				meowcodeOrganizationId: apiConfiguration.meowcodeOrganizationId,
 			}),
-			// kilocode_change end
+			// meowcode_change end
 			...(await this.getTaskProperties()),
 			...(await this.getGitProperties()),
 		}
 	}
 
-	// kilocode_change:
+	// meowcode_change:
 	// MCP Marketplace
 	private async fetchMcpMarketplaceFromApi(silent: boolean = false): Promise<McpMarketplaceCatalog | undefined> {
 		try {
@@ -3848,9 +3848,9 @@ Here is the project's README to help you get started:\n\n${mcpDetails.readmeCont
 			})
 		}
 	}
-	// end kilocode_change
+	// end meowcode_change
 
-	// kilocode_change start
+	// meowcode_change start
 	// Add new methods for favorite functionality
 	async toggleTaskFavorite(id: string) {
 		const history = this.getGlobalState("taskHistory") ?? []
@@ -3861,7 +3861,7 @@ Here is the project's README to help you get started:\n\n${mcpDetails.readmeCont
 			return item
 		})
 		await this.updateGlobalState("taskHistory", updatedHistory)
-		this.kiloCodeTaskHistoryVersion++
+		this.meowcodeTaskHistoryVersion++
 		await this.postStateToWebview()
 	}
 
@@ -3874,26 +3874,26 @@ Here is the project's README to help you get started:\n\n${mcpDetails.readmeCont
 	async deleteMultipleTasks(taskIds: string[], excludeFavorites?: boolean) {
 		const history = this.getGlobalState("taskHistory") ?? []
 
-		// kilocode_change start
+		// meowcode_change start
 		// Filter out favorited tasks if excludeFavorites is true
 		let idsToDelete = taskIds
 		if (excludeFavorites) {
 			idsToDelete = taskIds.filter((id) => !history.find((item) => item.id === id)?.isFavorited)
 		}
-		// kilocode_change end
+		// meowcode_change end
 
 		for (const id of idsToDelete) {
 			await this.deleteTaskWithId(id)
 		}
 	}
 
-	private kiloCodeTaskHistoryVersion = 0
-	private kiloCodeTaskHistorySizeForTelemetryOnly = 0
+	private meowcodeTaskHistoryVersion = 0
+	private meowcodeTaskHistorySizeForTelemetryOnly = 0
 
 	public getTaskHistory(): HistoryItem[] {
 		return this.getGlobalState("taskHistory") || []
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	public get cwd() {
 		return this.currentWorkspacePath || getWorkspacePath()

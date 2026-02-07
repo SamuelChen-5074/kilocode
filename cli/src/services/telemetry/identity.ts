@@ -6,7 +6,7 @@
 import * as fs from "fs-extra"
 import * as path from "path"
 import * as crypto from "crypto"
-import { KiloCodePaths } from "@kilocode/agent-runtime"
+import { meowcodePaths } from "@meowcode/agent-runtime"
 import { logs } from "../logs.js"
 import { getApiUrl } from "@roo-code/types"
 import { machineIdSync } from "node-machine-id"
@@ -15,14 +15,14 @@ import { machineIdSync } from "node-machine-id"
  * User identity structure
  */
 export interface UserIdentity {
-	/** Persistent CLI user ID (UUID stored in ~/.kilocode/cli/identity) */
+	/** Persistent CLI user ID (UUID stored in ~/.meowcode/cli/identity) */
 	cliUserId: string
 
 	/** Machine identifier (OS-level) */
 	machineId: string
 
-	/** Kilocode user ID (from authentication token) */
-	kilocodeUserId?: string
+	/** meowcode user ID (from authentication token) */
+	meowcodeUserId?: string
 
 	/** Current session ID (new UUID per CLI session) */
 	sessionId: string
@@ -49,7 +49,7 @@ export class IdentityManager {
 	private identityFilePath: string
 
 	private constructor() {
-		this.identityFilePath = path.join(KiloCodePaths.getKiloCodeDir(), "identity.json")
+		this.identityFilePath = path.join(meowcodePaths.getmeowcodeDir(), "identity.json")
 	}
 
 	/**
@@ -98,19 +98,19 @@ export class IdentityManager {
 	}
 
 	/**
-	 * Update Kilocode user ID from authentication token
+	 * Update meowcode user ID from authentication token
 	 */
-	public async updateKilocodeUserId(kilocodeToken: string): Promise<void> {
+	public async updatemeowcodeUserId(meowcodeToken: string): Promise<void> {
 		if (!this.identity) {
-			logs.warn("Cannot update Kilocode user ID: identity not initialized", "IdentityManager")
+			logs.warn("Cannot update meowcode user ID: identity not initialized", "IdentityManager")
 			return
 		}
 
 		try {
-			// Fetch user profile from Kilocode API
+			// Fetch user profile from meowcode API
 			const response = await fetch(getApiUrl("/api/profile"), {
 				headers: {
-					Authorization: `Bearer ${kilocodeToken}`,
+					Authorization: `Bearer ${meowcodeToken}`,
 					"Content-Type": "application/json",
 				},
 			})
@@ -122,29 +122,29 @@ export class IdentityManager {
 			const data = await response.json()
 
 			if (data?.user?.email) {
-				this.identity.kilocodeUserId = data.user.email
-				logs.debug("Kilocode user ID updated", "IdentityManager", {
+				this.identity.meowcodeUserId = data.user.email
+				logs.debug("meowcode user ID updated", "IdentityManager", {
 					userId: data.user.email.substring(0, 3) + "...",
 				})
 			} else {
 				throw new Error("Invalid API response: missing user email")
 			}
 		} catch (error) {
-			logs.warn("Failed to update Kilocode user ID", "IdentityManager", { error })
-			// Clear Kilocode user ID on error
-			if (this.identity.kilocodeUserId) {
-				delete this.identity.kilocodeUserId
+			logs.warn("Failed to update meowcode user ID", "IdentityManager", { error })
+			// Clear meowcode user ID on error
+			if (this.identity.meowcodeUserId) {
+				delete this.identity.meowcodeUserId
 			}
 		}
 	}
 
 	/**
-	 * Clear Kilocode user ID (on logout)
+	 * Clear meowcode user ID (on logout)
 	 */
-	public clearKilocodeUserId(): void {
-		if (this.identity && this.identity.kilocodeUserId) {
-			delete this.identity.kilocodeUserId
-			logs.debug("Kilocode user ID cleared", "IdentityManager")
+	public clearmeowcodeUserId(): void {
+		if (this.identity && this.identity.meowcodeUserId) {
+			delete this.identity.meowcodeUserId
+			logs.debug("meowcode user ID cleared", "IdentityManager")
 		}
 	}
 
@@ -156,15 +156,15 @@ export class IdentityManager {
 	}
 
 	/**
-	 * Get distinct ID for PostHog (prioritize Kilocode user ID)
+	 * Get distinct ID for PostHog (prioritize meowcode user ID)
 	 */
 	public getDistinctId(): string {
 		if (!this.identity) {
 			return "unknown"
 		}
 
-		// Use Kilocode user ID if available, otherwise use CLI user ID
-		return this.identity.kilocodeUserId || this.identity.cliUserId
+		// Use meowcode user ID if available, otherwise use CLI user ID
+		return this.identity.meowcodeUserId || this.identity.cliUserId
 	}
 
 	/**

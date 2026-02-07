@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// meowcode_change - new file
 import * as vscode from "vscode"
 import { t } from "../../i18n"
 import { getKeybindingForCommand } from "../../utils/keybindings"
@@ -34,13 +34,13 @@ export class TerminalWelcomeService {
 			return // Don't show the tip if already shown this session
 		}
 
-		this.tipShownThisSession = true // kilocode_change: Mark as shown for this session
+		this.tipShownThisSession = true // meowcode_change: Mark as shown for this session
 		setTimeout(() => this.showWelcomeMessage(terminal), 500)
 	}
 
 	private async showWelcomeMessage(terminal: vscode.Terminal): Promise<void> {
-		const shortcut = await getKeybindingForCommand("kilo-code.generateTerminalCommand")
-		const message = t("kilocode:terminalCommandGenerator.tipMessage", { shortcut })
+		const shortcut = await getKeybindingForCommand("meow-code.generateTerminalCommand")
+		const message = t("meowcode:terminalCommandGenerator.tipMessage", { shortcut })
 		vscode.window.showInformationMessage(message)
 	}
 

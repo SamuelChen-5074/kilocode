@@ -1,30 +1,30 @@
-# Kilo Code CLI
+# Meow Code CLI
 
-Terminal User Interface for Kilo Code
+Terminal User Interface for Meow Code
 
 ## Installation
 
 ```bash
-npm install -g @kilocode/cli
+npm install -g @meowcode/cli
 ```
 
-Then, make sure you place your Kilo Code API token in the CLI config:
+Then, make sure you place your Meow Code API token in the CLI config:
 
 ```bash
-kilocode config # this opens up your editor
+meowcode config # this opens up your editor
 ```
 
-You can find your Kilo Code API token on your profile page at [app.kilo.ai](https://app.kilo.ai), and place it in the `kilocodeToken` field in the CLI config.
+You can find your Meow Code API token on your profile page at [app.meow.ai](https://app.meow.ai), and place it in the `meowcodeToken` field in the CLI config.
 
 ## Known Issues
 
 ### Theme Detection
 
-We don't detect the theme of your terminal, and are aware the the current theme doesn't work well on light mode terminals. Switch to the light theme using using `kilocode config`.
+We don't detect the theme of your terminal, and are aware the the current theme doesn't work well on light mode terminals. Switch to the light theme using using `meowcode config`.
 
 ### Outdated dependency warnings
 
-When installing Kilo Code CLI you'll be greeted by some scary looking dependency deprecation warnings. We're aware of the issue and will resolve it shortly.
+When installing Meow Code CLI you'll be greeted by some scary looking dependency deprecation warnings. We're aware of the issue and will resolve it shortly.
 
 ### Windows Support
 
@@ -36,38 +36,38 @@ We've only tested the CLI on Mac and Linux, and are aware that there are some is
 
 ```bash
 # Start interactive chat session
-kilocode
+meowcode
 
 # Start with a specific mode
-kilocode --mode architect
+meowcode --mode architect
 
 # Start with a specific workspace
-kilocode --workspace /path/to/project
+meowcode --workspace /path/to/project
 
 # Resume the last conversation from this workspace
-kilocode -c
+meowcode -c
 # or
-kilocode --continue
+meowcode --continue
 ```
 
 ### Parallel mode
 
-Parallel mode allows multiple Kilo Code instances to work in parallel on the same directory, without conflicts. You can spawn as many Kilo Code instances as you need! Once finished, changes will be available on a separate git branch.
+Parallel mode allows multiple Meow Code instances to work in parallel on the same directory, without conflicts. You can spawn as many Meow Code instances as you need! Once finished, changes will be available on a separate git branch.
 
 ```bash
 # Prerequisite: must be within a valid git repository
 
 # In interactive mode, changes will be committed on /exit
 # Terminal 1
-kilocode --parallel "improve xyz"
+meowcode --parallel "improve xyz"
 # Terminal 2
-kilocode --parallel "improve abc"
+meowcode --parallel "improve abc"
 
 # Pairs great with auto mode 🚀
 # Terminal 1
-kilocode --parallel --auto "improve xyz"
+meowcode --parallel --auto "improve xyz"
 # Terminal 2
-kilocode --parallel --auto "improve abc"
+meowcode --parallel --auto "improve abc"
 ```
 
 ### Custom System Prompt
@@ -76,29 +76,29 @@ Append custom instructions to the system prompt:
 
 ```bash
 # Inline text
-kilocode --append-system-prompt "Always use TypeScript strict mode"
+meowcode --append-system-prompt "Always use TypeScript strict mode"
 
 # From a file
-kilocode --append-system-prompt-file ./prompts/custom-instructions.md
+meowcode --append-system-prompt-file ./prompts/custom-instructions.md
 
 # Both (inline text first, then file content)
-kilocode --append-system-prompt "Context: Production deployment" \
+meowcode --append-system-prompt "Context: Production deployment" \
          --append-system-prompt-file ./prompts/deploy-guidelines.md
 ```
 
 ### Autonomous mode (Non-Interactive)
 
-Autonomous mode allows Kilo Code to run in automated environments like CI/CD pipelines without requiring user interaction.
+Autonomous mode allows Meow Code to run in automated environments like CI/CD pipelines without requiring user interaction.
 
 ```bash
 # Run in autonomous mode with a prompt
-kilocode --auto "Implement feature X"
+meowcode --auto "Implement feature X"
 
 # Run in autonomous mode with piped input
-echo "Fix the bug in app.ts" | kilocode --auto
+echo "Fix the bug in app.ts" | meowcode --auto
 
 # Run in autonomous mode with timeout (in seconds)
-kilocode --auto "Run tests" --timeout 300
+meowcode --auto "Run tests" --timeout 300
 ```
 
 #### Task Completion Hook
@@ -107,13 +107,13 @@ Use `--on-task-completed` to send a follow-up prompt to the agent when the main 
 
 ```bash
 # Create a PR after the task completes
-kilocode --auto "Implement feature X" --on-task-completed "Create a pull request with a descriptive title and body"
+meowcode --auto "Implement feature X" --on-task-completed "Create a pull request with a descriptive title and body"
 
 # Run tests and report results
-kilocode --auto "Fix the failing tests" --on-task-completed "Summarize what was fixed and verify all tests pass"
+meowcode --auto "Fix the failing tests" --on-task-completed "Summarize what was fixed and verify all tests pass"
 
 # Commit changes with a specific message format
-kilocode --auto "Refactor the auth module" --on-task-completed "Commit all changes with a conventional commit message"
+meowcode --auto "Refactor the auth module" --on-task-completed "Commit all changes with a conventional commit message"
 ```
 
 **Requirements:**
@@ -139,7 +139,7 @@ When running in Autonomous mode (`--auto` flag):
 
 #### Auto-Approval Configuration
 
-Autonomous mode respects your auto-approval configuration. Edit your config file with `kilocode config` to customize:
+Autonomous mode respects your auto-approval configuration. Edit your config file with `meowcode config` to customize:
 
 ```json
 {
@@ -285,9 +285,9 @@ This instructs the AI to proceed without user input.
 
 ```yaml
 # GitHub Actions example
-- name: Run Kilo Code
+- name: Run Meow Code
   run: |
-      echo "Implement the new feature" | kilocode --auto --timeout 600
+      echo "Implement the new feature" | meowcode --auto --timeout 600
 ```
 
 ## Local Development

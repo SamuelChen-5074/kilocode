@@ -7,7 +7,7 @@ const __dirname = dirname(__filename)
 const cliDir = join(__dirname, "..")
 
 const source = join(cliDir, "..", "bin-unpacked", "extension")
-const dest = join(cliDir, "dist", "kilocode")
+const dest = join(cliDir, "dist", "meowcode")
 
 console.log(`Copying from: ${source}`)
 console.log(`Copying to: ${dest}`)

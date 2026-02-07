@@ -1,10 +1,10 @@
 export type ApiStream = AsyncGenerator<ApiStreamChunk>
 
 export type ApiStreamChunk =
-	// kilocode_change start
+	// meowcode_change start
 	| ApiStreamAnthropicThinkingChunk
 	| ApiStreamAnthropicRedactedThinkingChunk
-	// kilocode_change end
+	// meowcode_change end
 	| ApiStreamTextChunk
 	| ApiStreamUsageChunk
 	| ApiStreamReasoningChunk
@@ -59,7 +59,7 @@ export interface ApiStreamThinkingCompleteChunk {
 	signature: string
 }
 
-// kilocode_change start
+// meowcode_change start
 export interface ApiStreamAnthropicThinkingChunk {
 	type: "ant_thinking"
 	thinking: string
@@ -70,7 +70,7 @@ export interface ApiStreamAnthropicRedactedThinkingChunk {
 	type: "ant_redacted_thinking"
 	data: string
 }
-// kilocode_change end
+// meowcode_change end
 
 export interface ApiStreamUsageChunk {
 	type: "usage"
@@ -80,7 +80,7 @@ export interface ApiStreamUsageChunk {
 	cacheReadTokens?: number
 	reasoningTokens?: number
 	totalCost?: number
-	inferenceProvider?: string // kilocode_change
+	inferenceProvider?: string // meowcode_change
 }
 
 export interface ApiStreamGroundingChunk {

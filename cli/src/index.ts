@@ -21,7 +21,7 @@ import { DEBUG_MODES, DEBUG_FUNCTIONS } from "./debug/index.js"
 import { logs } from "./services/logs.js"
 import { validateAttachments, validateAttachRequiresAuto, accumulateAttachments } from "./validation/attachments.js"
 
-// Log CLI location for debugging (visible in VS Code "Kilo-Code" output channel)
+// Log CLI location for debugging (visible in VS Code "meow-code" output channel)
 logs.info(`CLI started from: ${import.meta.url}`)
 
 const program = new Command()
@@ -32,8 +32,8 @@ let cli: CLI | null = null
 const validModes = DEFAULT_MODES.map((mode) => mode.slug)
 
 program
-	.name("kilocode")
-	.description("Kilo Code Terminal User Interface - AI-powered coding assistant")
+	.name("meowcode")
+	.description("Meow Code Terminal User Interface - AI-powered coding assistant")
 	.version(Package.version)
 	.option("-m, --mode <mode>", `Set the mode of operation (${validModes.join(", ")})`)
 	.option("-w, --workspace <path>", "Path to the workspace directory", process.cwd())
@@ -48,7 +48,7 @@ program
 		"Run in parallel mode - the agent will create a separate git branch, unless you provide the --existing-branch option",
 	)
 	.option("-e, --existing-branch <branch>", "(Parallel mode only) Instructs the agent to work on an existing branch")
-	.option("-P, --provider <id>", "Select provider by ID (e.g., 'kilocode-1')")
+	.option("-P, --provider <id>", "Select provider by ID (e.g., 'meowcode-1')")
 	.option("-M, --model <model>", "Override model for the selected provider")
 	.option("-s, --session <sessionId>", "Restore a session by ID")
 	.option("-f, --fork <shareId>", "Fork a session by ID")
@@ -254,8 +254,8 @@ program
 			// Check if running in agent-manager mode (spawned from VS Code extension)
 			if (process.env.KILO_PLATFORM === "agent-manager") {
 				// Output a welcome message with instructions that the agent manager can detect.
-				// The agent manager will show a localized error dialog with "Run kilocode auth"
-				// and "Run kilocode config" buttons. The instructions here are just for
+				// The agent manager will show a localized error dialog with "Run meowcode auth"
+				// and "Run meowcode config" buttons. The instructions here are just for
 				// triggering the cli_configuration_error handler and providing log context.
 				const welcomeMessage = {
 					type: "welcome",
@@ -271,7 +271,7 @@ program
 			}
 
 			// Interactive mode - show auth wizard
-			console.info("Welcome to the Kilo Code CLI! 🎉\n")
+			console.info("Welcome to the Meow Code CLI! 🎉\n")
 			console.info("To get you started, please fill out these following questions.")
 			await authWizard()
 		} else if (!hasConfig && hasEnvConfig) {
@@ -285,7 +285,7 @@ program
 					console.error(`\nError: Missing required environment variables for provider "${providerType}":`)
 					console.error(`  ${missing.join("\n  ")}`)
 					console.error(
-						`\nPlease set these environment variables or run 'kilocode auth' to configure via wizard.\n`,
+						`\nPlease set these environment variables or run 'meowcode auth' to configure via wizard.\n`,
 					)
 					process.exit(1)
 				}
@@ -316,7 +316,7 @@ program
 			)
 		}
 
-		logs.debug("Starting Kilo Code CLI", "Index", { options })
+		logs.debug("Starting Meow Code CLI", "Index", { options })
 
 		const jsonIoMode = options.jsonIo
 
@@ -349,7 +349,7 @@ program
 
 program
 	.command("auth")
-	.description("Manage authentication for the Kilo Code CLI")
+	.description("Manage authentication for the Meow Code CLI")
 	.action(async () => {
 		await authWizard()
 	})
@@ -370,7 +370,7 @@ program
 // Debug command - checks hardware and OS compatibility
 program
 	.command("debug")
-	.description("Run a system compatibility check for the Kilo Code CLI")
+	.description("Run a system compatibility check for the Meow Code CLI")
 	.argument("[mode]", `The mode to debug (${DEBUG_MODES.join(", ")})`, "")
 	.action(async (mode: string) => {
 		// If no mode is provided, show available debug modes (helpful UX)

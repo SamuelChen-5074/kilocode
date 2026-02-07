@@ -1,6 +1,52 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="Kilo_Code_Branding" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 39.9997627 39.9999944">
-  <g transform="scale(0.8)" transform-origin="center">
-    <path fill="#f8f674" d="M27.9998324,34.6666921h6.6666279v5.3333023h-8.3809037l-3.6190266-3.6190266v-8.3809037h5.3333023v6.6666279ZM39.9997627,26.2857884l-3.6190266-3.6190266h-8.3809037v5.3333023h6.6666279v6.6666279h5.3333023v-8.3809037ZM17.3332326,22.6667578h-5.3333023v5.3333023h5.3333023v-5.3333023ZM0,36.3809638l3.6190266,3.6190266h13.714206v-5.3333023H5.3333023v-11.9999302H0v13.714206ZM33.9600959,11.9999247V3.619021L30.3410693-.0000056h-7.6745392v5.3333023h5.9602634v6.6666279h-5.9602634v5.3333023h17.3332326v-5.3333023h-6.0396668ZM5.3333023,0H0v17.3332326h5.3333023v-5.9999651h6.6666279v5.9999651h5.3333023v-5.9999651l-5.3333023-5.3333023h-6.6666279V0ZM17.3332326,0h-5.3333023v5.9999651h5.3333023V0Z" />
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle - dark theme version -->
+  <defs>
+    <linearGradient id="logoGradientDark" x1="0" y1="0" x2="256" y2="256">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="catGradientDark" x1="0" y1="0" x2="0" y2="256">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="128" cy="128" r="120" fill="url(#logoGradientDark)"/>
+  
+  <!-- Cat face -->
+  <g transform="translate(48, 24)">
+    <!-- Ears -->
+    <path d="M30 20 L40 0 L60 20" fill="#f59e0b" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M70 20 L80 0 L90 20" fill="#f59e0b" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/>
+    
+    <!-- Head shape -->
+    <path d="M30 30 C20 60 20 90 30 110 L90 110 C100 90 100 60 90 30 Z" fill="url(#catGradientDark)"/>
+    
+    <!-- Inner ears -->
+    <path d="M40 5 L50 18 L45 20 Z" fill="#fefce8"/>
+    <path d="M80 5 L90 18 L85 20 Z" fill="#fefce8"/>
+    
+    <!-- Eyes -->
+    <ellipse cx="45" cy="55" rx="8" ry="10" fill="#f8fafc"/>
+    <ellipse cx="75" cy="55" rx="8" ry="10" fill="#f8fafc"/>
+    <circle cx="48" cy="52" r="3" fill="#1e293b"/>
+    <circle cx="78" cy="52" r="3" fill="#1e293b"/>
+    
+    <!-- Nose -->
+    <path d="M55 70 L65 70 L60 78 Z" fill="#f8fafc"/>
+    
+    <!-- Mouth -->
+    <path d="M60 78 C60 85 50 85 50 85" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+    <path d="M60 78 C60 85 70 85 70 85" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Whiskers -->
+    <line x1="25" y1="65" x2="10" y2="60" stroke="#fef3c7" stroke-width="2"/>
+    <line x1="25" y1="70" x2="10" y2="70" stroke="#fef3c7" stroke-width="2"/>
+    <line x1="25" y1="75" x2="10" y2="80" stroke="#fef3c7" stroke-width="2"/>
+    
+    <line x1="105" y1="65" x2="120" y2="60" stroke="#fef3c7" stroke-width="2"/>
+    <line x1="105" y1="70" x2="120" y2="70" stroke="#fef3c7" stroke-width="2"/>
+    <line x1="105" y1="75" x2="120" y2="80" stroke="#fef3c7" stroke-width="2"/>
   </g>
 </svg>

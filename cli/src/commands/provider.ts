@@ -11,7 +11,7 @@ import { getModelIdForProvider } from "../config/mapper.js"
  * Show current provider information
  */
 async function showCurrentProvider(context: CommandContext): Promise<void> {
-	const { config, currentProvider, routerModels, kilocodeDefaultModel, addMessage } = context
+	const { config, currentProvider, routerModels, meowcodeDefaultModel, addMessage } = context
 
 	if (!currentProvider) {
 		addMessage({
@@ -34,7 +34,7 @@ async function showCurrentProvider(context: CommandContext): Promise<void> {
 	const currentModelId = getCurrentModelId({
 		providerConfig: currentProvider,
 		routerModels,
-		kilocodeDefaultModel,
+		meowcodeDefaultModel,
 	})
 
 	if (currentModelId) {

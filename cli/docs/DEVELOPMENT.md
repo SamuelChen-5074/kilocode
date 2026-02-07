@@ -54,10 +54,10 @@ node cli/dist/index.js
 - Merge the latest `Changeset version bump` PR to make sure that all changes are included in the CHANGELOG.
 - Wait for the `Build CLI Package` job to finish building on `main`.
 - When the job is done, an artifact will be attached to the action, download and extract the `.tgz` file inside of it.
-- Install the CLI through `npm install -g ./kilocode-cli-1.1.1.tgz`.
+- Install the CLI through `npm install -g ./meowcode-cli-1.1.1.tgz`.
 - Make sure that the CLI works (Changes in the extension can sometimes conflict with the CLI):
-    - A pretty simple manual testing plan you can run locally within the kilocode folder:
+    - A pretty simple manual testing plan you can run locally within the meowcode folder:
         - Make the CLI increase a number in a JSON file.
-        - Ask the CLI to describe the `kilocode` project.
+        - Ask the CLI to describe the `meowcode` project.
     - If you're happy w/ the output then continue to the publish step.
 - Run `npm publish` to publish the version after testing is complete.

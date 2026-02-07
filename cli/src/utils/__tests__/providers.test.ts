@@ -3,23 +3,23 @@ import { getSelectedModelId } from "../providers.js"
 
 describe("getSelectedModelId", () => {
 	it("should return 'unknown' when apiConfiguration is undefined", () => {
-		const result = getSelectedModelId("kilocode", undefined)
+		const result = getSelectedModelId("meowcode", undefined)
 		expect(result).toBe("unknown")
 	})
 
 	it("should return 'unknown' when provider is unknown", () => {
-		const result = getSelectedModelId("unknown", { kilocodeModel: "test-model" })
+		const result = getSelectedModelId("unknown", { meowcodeModel: "test-model" })
 		expect(result).toBe("unknown")
 	})
 
 	it("should return 'unknown' when provider is empty", () => {
-		const result = getSelectedModelId("", { kilocodeModel: "test-model" })
+		const result = getSelectedModelId("", { meowcodeModel: "test-model" })
 		expect(result).toBe("unknown")
 	})
 
-	it("should return correct model for kilocode provider", () => {
-		const apiConfig = { kilocodeModel: "anthropic/claude-sonnet-4" }
-		const result = getSelectedModelId("kilocode", apiConfig)
+	it("should return correct model for meowcode provider", () => {
+		const apiConfig = { meowcodeModel: "anthropic/claude-sonnet-4" }
+		const result = getSelectedModelId("meowcode", apiConfig)
 		expect(result).toBe("anthropic/claude-sonnet-4")
 	})
 
@@ -73,7 +73,7 @@ describe("getSelectedModelId", () => {
 
 	it("should return 'unknown' when model field is not set", () => {
 		const apiConfig = { someOtherField: "value" }
-		const result = getSelectedModelId("kilocode", apiConfig)
+		const result = getSelectedModelId("meowcode", apiConfig)
 		expect(result).toBe("unknown")
 	})
 
@@ -103,8 +103,8 @@ describe("getSelectedModelId", () => {
 	})
 
 	it("should handle mixed case provider names", () => {
-		const apiConfig = { kilocodeModel: "test-model" }
-		const result = getSelectedModelId("KiloCode", apiConfig)
+		const apiConfig = { meowcodeModel: "test-model" }
+		const result = getSelectedModelId("meowcode", apiConfig)
 		expect(result).toBe("default") // Will be treated as unknown provider
 	})
 })

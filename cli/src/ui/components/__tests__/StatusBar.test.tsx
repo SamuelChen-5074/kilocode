@@ -34,7 +34,7 @@ describe("StatusBar", () => {
 
 		// Setup default mock implementations
 		vi.mocked(useAtomValue).mockImplementation((atom: unknown) => {
-			if (atom === atoms.cwdAtom) return "/home/user/kilocode"
+			if (atom === atoms.cwdAtom) return "/home/user/meowcode"
 			if (atom === atoms.isParallelModeAtom) return false
 			if (atom === atoms.extensionModeAtom) return "code"
 			if (atom === atoms.apiConfigurationAtom)
@@ -65,7 +65,7 @@ describe("StatusBar", () => {
 
 	it("should render project name", () => {
 		const { lastFrame } = render(<StatusBar />)
-		expect(lastFrame()).toContain("kilocode")
+		expect(lastFrame()).toContain("meowcode")
 	})
 
 	it("should render git branch when in a repo", () => {
@@ -96,7 +96,7 @@ describe("StatusBar", () => {
 		const { lastFrame } = render(<StatusBar />)
 		const frame = lastFrame()
 		// Should only contain project name, not branch
-		expect(frame).toContain("kilocode")
+		expect(frame).toContain("meowcode")
 		expect(frame).not.toContain("main")
 	})
 
@@ -189,7 +189,7 @@ describe("StatusBar", () => {
 		const { lastFrame } = render(<StatusBar />)
 		const frame = lastFrame()
 		// Should contain project name
-		expect(frame).toContain("kilocode")
+		expect(frame).toContain("meowcode")
 		// Should contain context percentage
 		expect(frame).toContain("45%")
 	})
@@ -239,10 +239,10 @@ describe("StatusBar", () => {
 			isGitWorktreeMock.mockResolvedValue(true)
 
 			// Mock process.cwd() to return the actual project directory
-			process.cwd = vi.fn(() => "/home/user/kilocode")
+			process.cwd = vi.fn(() => "/home/user/meowcode")
 
 			vi.mocked(useAtomValue).mockImplementation((atom: unknown) => {
-				if (atom === atoms.cwdAtom) return "/tmp/worktree/kilocode-task-123"
+				if (atom === atoms.cwdAtom) return "/tmp/worktree/meowcode-task-123"
 				if (atom === atoms.isParallelModeAtom) return true
 				if (atom === atoms.extensionModeAtom) return "code"
 				if (atom === atoms.apiConfigurationAtom)
@@ -275,7 +275,7 @@ describe("StatusBar", () => {
 			await vi.waitFor(
 				() => {
 					const frame = lastFrame()
-					expect(frame).toContain("kilocode ⎇")
+					expect(frame).toContain("meowcode ⎇")
 				},
 				{ timeout: 1000, interval: 50 },
 			)

@@ -73,15 +73,15 @@ vi.mock("fs/promises", () => ({
 	mkdir: vi.fn(),
 }))
 
-// kilocode_change start - Mocks necessary for skills
+// meowcode_change start - Mocks necessary for skills
 vi.mock("../../roo-config", () => ({
-	getGlobalRooDirectory: () => "/home/user/.kilocode",
+	getGlobalRooDirectory: () => "/home/user/.meowcode",
 }))
 
 vi.mock("../../../utils/globalContext", () => ({
-	ensureSettingsDirectoryExists: vi.fn().mockResolvedValue("/home/user/.kilocode"),
+	ensureSettingsDirectoryExists: vi.fn().mockResolvedValue("/home/user/.meowcode"),
 }))
-// kilocode_change end
+// meowcode_change end
 
 // Mock yaml
 vi.mock("yaml", () => ({

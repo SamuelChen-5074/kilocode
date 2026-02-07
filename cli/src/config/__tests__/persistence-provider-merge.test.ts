@@ -43,8 +43,8 @@ describe("Provider Merging", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					// Missing kilocodeToken and kilocodeModel - should be filled from defaults
+					provider: "meowcode",
+					// Missing meowcodeToken and meowcodeModel - should be filled from defaults
 				},
 			],
 			theme: "dark",
@@ -57,11 +57,11 @@ describe("Provider Merging", () => {
 
 		// Check that missing fields were added from defaults
 		expect(result.config.providers[0]).toHaveProperty("provider")
-		expect(result.config.providers[0].provider).toBe("kilocode")
+		expect(result.config.providers[0].provider).toBe("meowcode")
 		expect(result.config.providers[0].id).toBe("default")
-		expect(result.config.providers[0]).toHaveProperty("kilocodeToken")
-		expect(result.config.providers[0]).toHaveProperty("kilocodeModel")
-		expect(result.config.providers[0].kilocodeModel).toBe("x-ai/grok-code-fast-1")
+		expect(result.config.providers[0]).toHaveProperty("meowcodeToken")
+		expect(result.config.providers[0]).toHaveProperty("meowcodeModel")
+		expect(result.config.providers[0].meowcodeModel).toBe("x-ai/grok-code-fast-1")
 		expect(result.validation.valid).toBe(true)
 	})
 
@@ -75,9 +75,9 @@ describe("Provider Merging", () => {
 			providers: [
 				{
 					id: "default",
-					provider: "kilocode",
-					kilocodeToken: "test-token-1234567890",
-					kilocodeModel: "anthropic/claude-sonnet-4.5",
+					provider: "meowcode",
+					meowcodeToken: "test-token-1234567890",
+					meowcodeModel: "anthropic/claude-sonnet-4.5",
 				},
 			],
 			theme: "dark",
@@ -89,14 +89,14 @@ describe("Provider Merging", () => {
 		const result = await loadConfig()
 
 		// Check that the provider field is preserved
-		expect(result.config.providers[0].provider).toBe("kilocode")
+		expect(result.config.providers[0].provider).toBe("meowcode")
 		expect(result.config.providers[0].id).toBe("default")
-		expect(result.config.providers[0].kilocodeToken).toBe("test-token-1234567890")
+		expect(result.config.providers[0].meowcodeToken).toBe("test-token-1234567890")
 		expect(result.validation.valid).toBe(true)
 	})
 
 	it("should not merge fields when provider types don't match", async () => {
-		// Create a config with anthropic provider - should not get kilocode fields
+		// Create a config with anthropic provider - should not get meowcode fields
 		const configWithDifferentProvider = {
 			version: "1.0.0",
 			mode: "code",
@@ -107,7 +107,7 @@ describe("Provider Merging", () => {
 					id: "anthropic-custom",
 					provider: "anthropic",
 					apiKey: "test-anthropic-key",
-					// Should not get kilocodeToken or kilocodeModel
+					// Should not get meowcodeToken or meowcodeModel
 				},
 			],
 			theme: "dark",
@@ -118,17 +118,17 @@ describe("Provider Merging", () => {
 		// Load the config
 		const result = await loadConfig()
 
-		// Check that anthropic provider doesn't have kilocode-specific fields
+		// Check that anthropic provider doesn't have meowcode-specific fields
 		expect(result.config.providers[0].provider).toBe("anthropic")
 		expect(result.config.providers[0].apiKey).toBe("test-anthropic-key")
-		expect(result.config.providers[0]).not.toHaveProperty("kilocodeToken")
-		expect(result.config.providers[0]).not.toHaveProperty("kilocodeModel")
+		expect(result.config.providers[0]).not.toHaveProperty("meowcodeToken")
+		expect(result.config.providers[0]).not.toHaveProperty("meowcodeModel")
 		expect(result.validation.valid).toBe(true)
 	})
 
 	it("should only merge when provider field matches between loaded and default config", async () => {
-		// Create a config with kilocode provider that has custom values
-		const configWithKilocodeProvider = {
+		// Create a config with meowcode provider that has custom values
+		const configWithmeowcodeProvider = {
 			version: "1.0.0",
 			mode: "code",
 			telemetry: true,
@@ -136,24 +136,24 @@ describe("Provider Merging", () => {
 			providers: [
 				{
 					id: "custom-kilo",
-					provider: "kilocode",
-					kilocodeToken: "custom-token-xyz",
-					kilocodeModel: "anthropic/claude-opus-4",
+					provider: "meowcode",
+					meowcodeToken: "custom-token-xyz",
+					meowcodeModel: "anthropic/claude-opus-4",
 				},
 			],
 			theme: "dark",
 		}
 
-		await fs.writeFile(testFile, JSON.stringify(configWithKilocodeProvider, null, 2))
+		await fs.writeFile(testFile, JSON.stringify(configWithmeowcodeProvider, null, 2))
 
 		// Load the config
 		const result = await loadConfig()
 
 		// Check that custom values are preserved (not overwritten by defaults)
-		expect(result.config.providers[0].provider).toBe("kilocode")
+		expect(result.config.providers[0].provider).toBe("meowcode")
 		expect(result.config.providers[0].id).toBe("custom-kilo")
-		expect(result.config.providers[0].kilocodeToken).toBe("custom-token-xyz")
-		expect(result.config.providers[0].kilocodeModel).toBe("anthropic/claude-opus-4")
+		expect(result.config.providers[0].meowcodeToken).toBe("custom-token-xyz")
+		expect(result.config.providers[0].meowcodeModel).toBe("anthropic/claude-opus-4")
 		expect(result.validation.valid).toBe(true)
 	})
 })

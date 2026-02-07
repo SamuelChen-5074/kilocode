@@ -21,10 +21,10 @@ describe("/teams command", () => {
 			addMessage: addMessageMock,
 			currentProvider: {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			},
-			kilocodeDefaultModel: "test-model",
+			meowcodeDefaultModel: "test-model",
 			updateProvider: updateProviderMock,
 		})
 	})
@@ -61,7 +61,7 @@ describe("/teams command", () => {
 	})
 
 	describe("Authentication check", () => {
-		it("should show error when not using Kilocode provider", async () => {
+		it("should show error when not using meowcode provider", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
 				provider: "anthropic",
@@ -72,13 +72,13 @@ describe("/teams command", () => {
 			expect(addMessageMock).toHaveBeenCalledTimes(1)
 			const message = addMessageMock.mock.calls[0][0]
 			expect(message.type).toBe("error")
-			expect(message.content).toContain("Teams command requires Kilocode provider")
+			expect(message.content).toContain("Teams command requires meowcode provider")
 		})
 
 		it("should show error when not authenticated", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
+				provider: "meowcode",
 			}
 
 			await teamsCommand.handler(mockContext)
@@ -94,8 +94,8 @@ describe("/teams command", () => {
 		it("should show loading message when profile is loading", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileLoading = true
 
@@ -112,8 +112,8 @@ describe("/teams command", () => {
 		it("should direct user to create a new organization when they don't have any", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				user: {},
@@ -125,14 +125,14 @@ describe("/teams command", () => {
 
 			const message = addMessageMock.mock.calls[0][0]
 			expect(message.type).toBe("system")
-			expect(message.content).toContain("https://app.kilo.ai/get-started/teams")
+			expect(message.content).toContain("https://app.meow.ai/get-started/teams")
 		})
 
 		it("should list all teams including organizations", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				user: {},
@@ -162,9 +162,9 @@ describe("/teams command", () => {
 		it("should mark current organization with arrow", async () => {
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
-				kilocodeOrganizationId: "org-1",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
+				meowcodeOrganizationId: "org-1",
 			}
 			mockContext.profileData = {
 				user: {},
@@ -190,14 +190,14 @@ describe("/teams command", () => {
 			mockContext.args = ["select", "personal"]
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 
 			await teamsCommand.handler(mockContext)
 
 			expect(updateProviderMock).toHaveBeenCalledWith("test-provider", {
-				kilocodeOrganizationId: undefined,
+				meowcodeOrganizationId: undefined,
 			})
 
 			const successMessage = addMessageMock.mock.calls.find((call: unknown[]) => {
@@ -215,8 +215,8 @@ describe("/teams command", () => {
 			mockContext.args = ["select", "org-123"]
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				user: {},
@@ -232,7 +232,7 @@ describe("/teams command", () => {
 			await teamsCommand.handler(mockContext)
 
 			expect(updateProviderMock).toHaveBeenCalledWith("test-provider", {
-				kilocodeOrganizationId: "org-123",
+				meowcodeOrganizationId: "org-123",
 			})
 
 			const successMessage = addMessageMock.mock.calls.find((call: unknown[]) => {
@@ -247,18 +247,18 @@ describe("/teams command", () => {
 		})
 
 		it("should switch to organization by normalized name", async () => {
-			mockContext.args = ["select", "kilo-code"]
+			mockContext.args = ["select", "meow-code"]
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				user: {},
 				organizations: [
 					{
 						id: "org-456",
-						name: "Kilo Code",
+						name: "Meow Code",
 						role: "admin",
 					},
 				],
@@ -267,7 +267,7 @@ describe("/teams command", () => {
 			await teamsCommand.handler(mockContext)
 
 			expect(updateProviderMock).toHaveBeenCalledWith("test-provider", {
-				kilocodeOrganizationId: "org-456",
+				meowcodeOrganizationId: "org-456",
 			})
 
 			const successMessage = addMessageMock.mock.calls.find((call: unknown[]) => {
@@ -277,7 +277,7 @@ describe("/teams command", () => {
 			expect(successMessage).toBeDefined()
 			if (successMessage) {
 				const msg = successMessage[0] as { content: string }
-				expect(msg.content).toContain("Kilo Code")
+				expect(msg.content).toContain("Meow Code")
 			}
 		})
 
@@ -285,8 +285,8 @@ describe("/teams command", () => {
 			mockContext.args = ["select", "my-awesome-team"]
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				user: {},
@@ -302,7 +302,7 @@ describe("/teams command", () => {
 			await teamsCommand.handler(mockContext)
 
 			expect(updateProviderMock).toHaveBeenCalledWith("test-provider", {
-				kilocodeOrganizationId: "org-789",
+				meowcodeOrganizationId: "org-789",
 			})
 
 			const successMessage = addMessageMock.mock.calls.find((call: unknown[]) => {
@@ -320,8 +320,8 @@ describe("/teams command", () => {
 			mockContext.args = ["select", "invalid-org"]
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = {
 				user: {},
@@ -341,8 +341,8 @@ describe("/teams command", () => {
 			mockContext.args = ["select"]
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 
 			await teamsCommand.handler(mockContext)
@@ -359,8 +359,8 @@ describe("/teams command", () => {
 			mockContext.args = ["select", "org-123"]
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 			mockContext.profileData = null
 
@@ -379,8 +379,8 @@ describe("/teams command", () => {
 			mockContext.args = ["unknown"]
 			mockContext.currentProvider = {
 				id: "test-provider",
-				provider: "kilocode",
-				kilocodeToken: "test-token",
+				provider: "meowcode",
+				meowcodeToken: "test-token",
 			}
 
 			await teamsCommand.handler(mockContext)

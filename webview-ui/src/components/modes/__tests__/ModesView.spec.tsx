@@ -20,8 +20,8 @@ const mockExtensionState = {
 	],
 	enhancementApiConfigId: "",
 	setEnhancementApiConfigId: vitest.fn(),
-	commitMessageApiConfigId: "", // kilocode_change
-	setCommitMessageApiConfigId: vitest.fn(), // kilocode_change
+	commitMessageApiConfigId: "", // meowcode_change
+	setCommitMessageApiConfigId: vitest.fn(), // meowcode_change
 	mode: "code",
 	customModes: [],
 	customSupportPrompts: [],

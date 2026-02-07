@@ -18,7 +18,7 @@ import type { ContextFile } from "./test-cases.js"
 
 /**
  * Check if a model supports FIM (Fill-In-Middle) completions.
- * This mirrors the logic in KilocodeOpenrouterHandler.supportsFim()
+ * This mirrors the logic in meowcodeOpenrouterHandler.supportsFim()
  */
 export function modelSupportsFim(modelId: string): boolean {
 	return modelId.includes("codestral")
@@ -35,7 +35,7 @@ export function createTestGhostModel(llmClient: LLMClient, modelId: string): Gho
 
 		supportsFim: () => supportsFim,
 		getModelName: () => modelId,
-		getProviderDisplayName: () => "kilocode",
+		getProviderDisplayName: () => "meowcode",
 		hasValidCredentials: () => true,
 		getRolloutHash_IfLoggedInToKilo: () => undefined,
 

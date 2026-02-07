@@ -74,10 +74,10 @@ describe("detectInputState", () => {
 									highlightedValue: "personal",
 								},
 								{
-									value: "kilo-code",
-									description: "Kilo Code team",
+									value: "meow-code",
+									description: "Meow Code team",
 									matchScore: 1,
-									highlightedValue: "kilo-code",
+									highlightedValue: "meow-code",
 								},
 							],
 						},

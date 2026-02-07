@@ -7,7 +7,7 @@ import type { UserOrganization } from "../state/atoms/profile.js"
 
 /**
  * Normalize team name to lowercase with dashes
- * Example: "Kilo Code" -> "kilo-code"
+ * Example: "Meow Code" -> "meow-code"
  */
 function normalizeTeamName(name: string): string {
 	return name
@@ -25,22 +25,22 @@ function normalizeTeamName(name: string): string {
 async function listTeams(context: CommandContext): Promise<void> {
 	const { currentProvider, addMessage, profileData, profileLoading } = context
 
-	// Check if user is authenticated with Kilocode
-	if (!currentProvider || currentProvider.provider !== "kilocode") {
+	// Check if user is authenticated with meowcode
+	if (!currentProvider || currentProvider.provider !== "meowcode") {
 		addMessage({
 			id: Date.now().toString(),
 			type: "error",
-			content: "Teams command requires Kilocode provider. Please configure Kilocode as your provider.",
+			content: "Teams command requires meowcode provider. Please configure meowcode as your provider.",
 			ts: Date.now(),
 		})
 		return
 	}
 
-	if (!currentProvider.kilocodeToken) {
+	if (!currentProvider.meowcodeToken) {
 		addMessage({
 			id: Date.now().toString(),
 			type: "error",
-			content: "Not authenticated. Please configure your Kilocode token first.",
+			content: "Not authenticated. Please configure your meowcode token first.",
 			ts: Date.now(),
 		})
 		return
@@ -58,13 +58,13 @@ async function listTeams(context: CommandContext): Promise<void> {
 	}
 
 	const organizations = profileData?.organizations || []
-	const currentOrgId = currentProvider.kilocodeOrganizationId
+	const currentOrgId = currentProvider.meowcodeOrganizationId
 
 	if (organizations.length < 1) {
 		addMessage({
 			id: Date.now().toString(),
 			type: "system",
-			content: `You're currently not a part of any Kilo Code teams. Go to https://app.kilo.ai/get-started/teams to get started with Kilo Code for Teams!`,
+			content: `You're currently not a part of any Meow Code teams. Go to https://app.meow.ai/get-started/teams to get started with Meow Code for Teams!`,
 			ts: Date.now(),
 		})
 		return
@@ -100,22 +100,22 @@ async function listTeams(context: CommandContext): Promise<void> {
 async function selectTeam(context: CommandContext, teamId: string): Promise<void> {
 	const { currentProvider, addMessage, updateProvider, profileData, refreshRouterModels } = context
 
-	// Check if user is authenticated with Kilocode
-	if (!currentProvider || currentProvider.provider !== "kilocode") {
+	// Check if user is authenticated with meowcode
+	if (!currentProvider || currentProvider.provider !== "meowcode") {
 		addMessage({
 			id: Date.now().toString(),
 			type: "error",
-			content: "Teams command requires Kilocode provider. Please configure Kilocode as your provider.",
+			content: "Teams command requires meowcode provider. Please configure meowcode as your provider.",
 			ts: Date.now(),
 		})
 		return
 	}
 
-	if (!currentProvider.kilocodeToken) {
+	if (!currentProvider.meowcodeToken) {
 		addMessage({
 			id: Date.now().toString(),
 			type: "error",
-			content: "Not authenticated. Please configure your Kilocode token first.",
+			content: "Not authenticated. Please configure your meowcode token first.",
 			ts: Date.now(),
 		})
 		return
@@ -126,7 +126,7 @@ async function selectTeam(context: CommandContext, teamId: string): Promise<void
 		if (teamId.toLowerCase() === "personal") {
 			// Update provider configuration to remove organization ID
 			await updateProvider(currentProvider.id, {
-				kilocodeOrganizationId: undefined,
+				meowcodeOrganizationId: undefined,
 			})
 			await refreshRouterModels()
 
@@ -165,7 +165,7 @@ async function selectTeam(context: CommandContext, teamId: string): Promise<void
 
 			// Update provider configuration with new organization ID
 			await updateProvider(currentProvider.id, {
-				kilocodeOrganizationId: targetOrg.id,
+				meowcodeOrganizationId: targetOrg.id,
 			})
 
 			await refreshRouterModels()
@@ -205,12 +205,12 @@ async function teamAutocompleteProvider(context: ArgumentProviderContext): Promi
 
 	const { currentProvider, profileData, profileLoading } = context.commandContext
 
-	// Check if user is authenticated with Kilocode
-	if (!currentProvider || currentProvider.provider !== "kilocode") {
+	// Check if user is authenticated with meowcode
+	if (!currentProvider || currentProvider.provider !== "meowcode") {
 		return []
 	}
 
-	if (!currentProvider.kilocodeToken) {
+	if (!currentProvider.meowcodeToken) {
 		return []
 	}
 
@@ -260,7 +260,7 @@ export const teamsCommand: Command = {
 	aliases: ["team", "org", "orgs"],
 	description: "Manage team/organization selection",
 	usage: "/teams [subcommand] [args]",
-	examples: ["/teams", "/teams list", "/teams select personal", "/teams select kilo-code", "/teams select my-team"],
+	examples: ["/teams", "/teams list", "/teams select personal", "/teams select meow-code", "/teams select my-team"],
 	category: "settings",
 	priority: 10,
 	arguments: [
@@ -276,7 +276,7 @@ export const teamsCommand: Command = {
 		{
 			name: "team-name",
 			description:
-				"Team name in lowercase with dashes (e.g., 'kilo-code' for 'Kilo Code') or 'personal' (for select subcommand)",
+				"Team name in lowercase with dashes (e.g., 'meow-code' for 'Meow Code') or 'personal' (for select subcommand)",
 			required: false,
 			conditionalProviders: [
 				{

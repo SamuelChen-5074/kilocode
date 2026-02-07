@@ -1,4 +1,4 @@
-// kilocode_change - new file: Microphone button component for speech-to-text recording
+// meowcode_change - new file: Microphone button component for speech-to-text recording
 import React, { useEffect, useCallback } from "react"
 import { Mic, Square } from "lucide-react"
 import { useTranslation } from "react-i18next"
@@ -50,18 +50,18 @@ export const MicrophoneButton: React.FC<MicrophoneButtonProps> = ({
 	})
 
 	const tooltipContent = disabled
-		? t("kilocode:speechToText.misconfiguredState")
+		? t("meowcode:speechToText.misconfiguredState")
 		: hasError
-			? t("kilocode:speechToText.errorState")
+			? t("meowcode:speechToText.errorState")
 			: isRecording
-				? t("kilocode:speechToText.stopRecording")
-				: t("kilocode:speechToText.startRecording")
+				? t("meowcode:speechToText.stopRecording")
+				: t("meowcode:speechToText.startRecording")
 
 	return (
 		<StandardTooltip content={tooltipContent}>
 			<button
 				aria-label={
-					isRecording ? t("kilocode:speechToText.stopRecording") : t("kilocode:speechToText.startRecording")
+					isRecording ? t("meowcode:speechToText.stopRecording") : t("meowcode:speechToText.startRecording")
 				}
 				onClick={onClick}
 				onMouseEnter={checkAvailability}

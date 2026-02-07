@@ -95,13 +95,13 @@ describe("VercelAiGatewayHandler", () => {
 		expect(OpenAI).toHaveBeenCalledWith({
 			baseURL: "https://ai-gateway.vercel.sh/v1",
 			apiKey: mockOptions.vercelAiGatewayApiKey,
-			// kilocode_change start
+			// meowcode_change start
 			defaultHeaders: expect.objectContaining({
-				"HTTP-Referer": "https://kilocode.ai",
-				"X-Title": "Kilo Code",
-				"User-Agent": expect.stringContaining("Kilo-Code/"),
+				"HTTP-Referer": "https://meowcode.ai",
+				"X-Title": "Meow Code",
+				"User-Agent": expect.stringContaining("meow-code/"),
 			}),
-			// kilocode_change end
+			// meowcode_change end
 		})
 	})
 

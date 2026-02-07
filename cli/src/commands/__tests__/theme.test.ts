@@ -256,7 +256,7 @@ describe("/theme command", () => {
 			addMessage: addMessageMock,
 			setTheme: setThemeMock,
 			refreshTerminal: refreshTerminalMock,
-			kilocodeDefaultModel: "default-model",
+			meowcodeDefaultModel: "default-model",
 		})
 	})
 

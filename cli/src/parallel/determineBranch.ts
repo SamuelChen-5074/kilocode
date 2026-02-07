@@ -63,7 +63,7 @@ export async function determineParallelBranch({
 
 	// Create worktree directory path in OS temp directory
 	const tempDir = os.tmpdir()
-	const worktreePath = path.join(tempDir, `kilocode-worktree-${worktreeBranch}`)
+	const worktreePath = path.join(tempDir, `meowcode-worktree-${worktreeBranch}`)
 
 	// Create worktree with appropriate git command
 	try {

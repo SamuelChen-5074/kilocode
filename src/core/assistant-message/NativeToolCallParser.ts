@@ -10,7 +10,7 @@ import {
 	type NativeToolArgs,
 	toolParamNames,
 } from "../../shared/tools"
-import { resolveToolAlias } from "../../shared/tool-aliases" // kilocode_change: prevent circular dependency
+import { resolveToolAlias } from "../../shared/tool-aliases" // meowcode_change: prevent circular dependency
 import type {
 	ApiStreamToolCallStartChunk,
 	ApiStreamToolCallDeltaChunk,
@@ -310,11 +310,11 @@ export class NativeToolCallParser {
 	private static convertFileEntries(files: any[]): FileEntry[] {
 		return files.map((file: any) => {
 			const entry: FileEntry = { path: file.path }
-			// kilocode_change: support lineRanges spelling, often preferred by Claude
+			// meowcode_change: support lineRanges spelling, often preferred by Claude
 			const lineRanges = file.line_ranges ?? file.lineRanges
 			if (lineRanges && Array.isArray(lineRanges)) {
 				entry.lineRanges = lineRanges
-					// kilocode_change end
+					// meowcode_change end
 					.map((range: any) => {
 						// Handle tuple format: [start, end]
 						if (Array.isArray(range) && range.length >= 2) {
@@ -333,7 +333,7 @@ export class NativeToolCallParser {
 						}
 						return null
 					})
-					.filter((range) => range !== null) // kilocode_change
+					.filter((range) => range !== null) // meowcode_change
 			}
 			return entry
 		})
@@ -546,7 +546,7 @@ export class NativeToolCallParser {
 				}
 				break
 
-			// kilocode_change start: Fast Apply
+			// meowcode_change start: Fast Apply
 			case "fast_edit_file":
 				if (
 					partialArgs.target_file !== undefined ||
@@ -560,7 +560,7 @@ export class NativeToolCallParser {
 					}
 				}
 				break
-			// kilocode_change end
+			// meowcode_change end
 
 			default:
 				break
@@ -676,14 +676,14 @@ export class NativeToolCallParser {
 					}
 					break
 
-				// kilocode_change start
+				// meowcode_change start
 				// case "edit_file":
 				case "condense":
 				case "delete_file":
 				case "new_rule":
 				case "report_bug":
 					break
-				// kilocode_change end
+				// meowcode_change end
 
 				case "apply_diff":
 					if (args.path !== undefined && args.diff !== undefined) {
@@ -853,7 +853,7 @@ export class NativeToolCallParser {
 					}
 					break
 
-				// kilocode_change start: Fast Apply
+				// meowcode_change start: Fast Apply
 				case "fast_edit_file":
 					if (
 						args.target_file !== undefined &&
@@ -867,7 +867,7 @@ export class NativeToolCallParser {
 						} as NativeArgsFor<TName>
 					}
 					break
-				// kilocode_change end
+				// meowcode_change end
 
 				default:
 					if (customToolRegistry.has(resolvedName)) {

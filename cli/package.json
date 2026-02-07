@@ -1,11 +1,11 @@
 {
-	"name": "@kilocode/cli",
+	"name": "@meowcode/cli",
 	"version": "0.26.1",
-	"description": "Terminal User Interface for Kilo Code",
+	"description": "Terminal User Interface for Meow Code",
 	"type": "module",
 	"main": "dist/index.js",
 	"bin": {
-		"kilocode": "dist/index.js",
+		"meowcode": "dist/index.js",
 		"kilo": "dist/index.js"
 	},
 	"scripts": {
@@ -25,10 +25,10 @@
 		"test:integration:verbose": "VERBOSE=true pnpm test:integration",
 		"check-types": "tsc --noEmit",
 		"format": "prettier --write src",
-		"logs": "clear && tail -f ~/.kilocode/cli/logs/cli.txt",
-		"logs:clear": "rimraf ~/.kilocode/cli/logs/* && touch ~/.kilocode/cli/logs/cli.txt",
-		"clean:kilocode": "npx del-cli ./dist/kilocode --force && npx mkdirp ./dist/kilocode",
-		"copy:kilocode": "node scripts/copy-extension.mjs",
+		"logs": "clear && tail -f ~/.meowcode/cli/logs/cli.txt",
+		"logs:clear": "rimraf ~/.meowcode/cli/logs/* && touch ~/.meowcode/cli/logs/cli.txt",
+		"clean:meowcode": "npx del-cli ./dist/meowcode --force && npx mkdirp ./dist/meowcode",
+		"copy:meowcode": "node scripts/copy-extension.mjs",
 		"lint": "eslint .",
 		"changeset:version": "jq --arg version \"$(jq -r '.version' package.json)\" '.version = $version' package.dist.json > tmp.json && mv tmp.json package.dist.json && prettier --write package.dist.json"
 	},
@@ -40,8 +40,8 @@
 		"@aws-sdk/credential-providers": "^3.966.0",
 		"@google/genai": "^1.35.0",
 		"@inquirer/prompts": "^8.2.0",
-		"@kilocode/agent-runtime": "workspace:^",
-		"@kilocode/core-schemas": "workspace:^",
+		"@meowcode/agent-runtime": "workspace:^",
+		"@meowcode/core-schemas": "workspace:^",
 		"@lmstudio/sdk": "^1.5.0",
 		"@mistralai/mistralai": "^1.11.0",
 		"@modelcontextprotocol/sdk": "^1.25.2",
@@ -175,7 +175,7 @@
 		"terminal",
 		"ai",
 		"assistant",
-		"kilo-code",
+		"meow-code",
 		"ink",
 		"react"
 	]

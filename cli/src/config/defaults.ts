@@ -53,9 +53,9 @@ export const DEFAULT_CONFIG = {
 	providers: [
 		{
 			id: "default",
-			provider: "kilocode",
-			kilocodeToken: "",
-			kilocodeModel: "x-ai/grok-code-fast-1",
+			provider: "meowcode",
+			meowcodeToken: "",
+			meowcodeModel: "x-ai/grok-code-fast-1",
 		},
 	],
 	autoApproval: DEFAULT_AUTO_APPROVAL,

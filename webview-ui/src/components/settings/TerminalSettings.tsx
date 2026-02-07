@@ -11,7 +11,7 @@ import { type ExtensionMessage } from "@roo-code/types"
 import { cn } from "@/lib/utils"
 import { Slider } from "@/components/ui"
 
-import { TerminalCommandGeneratorSettings } from "./TerminalCommandGeneratorSettings" // kilocode_change
+import { TerminalCommandGeneratorSettings } from "./TerminalCommandGeneratorSettings" // meowcode_change
 import { SetCachedStateField } from "./types"
 import { SectionHeader } from "./SectionHeader"
 import { Section } from "./Section"
@@ -29,7 +29,7 @@ type TerminalSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	terminalZshP10k?: boolean
 	terminalZdotdir?: boolean
 	terminalCompressProgressBar?: boolean
-	terminalCommandApiConfigId?: string // kilocode_change
+	terminalCommandApiConfigId?: string // meowcode_change
 	setCachedStateField: SetCachedStateField<
 		| "terminalOutputLineLimit"
 		| "terminalOutputCharacterLimit"
@@ -42,7 +42,7 @@ type TerminalSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "terminalZshP10k"
 		| "terminalZdotdir"
 		| "terminalCompressProgressBar"
-		| "terminalCommandApiConfigId" // kilocode_change
+		| "terminalCommandApiConfigId" // meowcode_change
 	>
 }
 
@@ -58,7 +58,7 @@ export const TerminalSettings = ({
 	terminalZshP10k,
 	terminalZdotdir,
 	terminalCompressProgressBar,
-	terminalCommandApiConfigId, // kilocode_change
+	terminalCommandApiConfigId, // meowcode_change
 	setCachedStateField,
 	className,
 	...props
@@ -472,12 +472,12 @@ export const TerminalSettings = ({
 						)}
 					</div>
 				</div>
-				{/* kilocode_change start */}
+				{/* meowcode_change start */}
 				<TerminalCommandGeneratorSettings
 					terminalCommandApiConfigId={terminalCommandApiConfigId}
 					setCachedStateField={setCachedStateField}
 				/>
-				{/* kilocode_change end */}
+				{/* meowcode_change end */}
 			</Section>
 		</div>
 	)

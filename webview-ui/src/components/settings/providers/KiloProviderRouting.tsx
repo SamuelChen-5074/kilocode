@@ -42,7 +42,7 @@ const getProviderPreference = (apiConfiguration: ProviderSettings): ProviderPref
 interface Props {
 	apiConfiguration: ProviderSettings
 	setApiConfigurationField: <K extends keyof ProviderSettings>(field: K, value: ProviderSettings[K]) => void
-	kilocodeDefaultModel: string
+	meowcodeDefaultModel: string
 }
 
 export const KiloProviderRoutingManagedByOrganization = (props: { organizationId: string }) => {
@@ -51,7 +51,7 @@ export const KiloProviderRoutingManagedByOrganization = (props: { organizationId
 		<div className="flex flex-col gap-1">
 			<div className="flex justify-between items-center">
 				<label className="block font-medium mb-1">
-					{t("kilocode:settings.provider.providerRouting.title")}
+					{t("meowcode:settings.provider.providerRouting.title")}
 				</label>
 			</div>
 			<div className="text-sm text-vscode-descriptionForeground">
@@ -59,16 +59,16 @@ export const KiloProviderRoutingManagedByOrganization = (props: { organizationId
 					href={getAppUrl(`/organizations/${props.organizationId}`)}
 					appearance="secondary"
 					className="text-sm w-full whitespace-normal h-auto py-3">
-					{t("kilocode:settings.provider.providerRouting.managedByOrganization")}
+					{t("meowcode:settings.provider.providerRouting.managedByOrganization")}
 				</VSCodeButtonLink>
 			</div>
 		</div>
 	)
 }
 
-export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField, kilocodeDefaultModel }: Props) => {
+export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField, meowcodeDefaultModel }: Props) => {
 	const { t } = useAppTranslation()
-	const providers = Object.values(useModelProviders(kilocodeDefaultModel, apiConfiguration).data ?? {})
+	const providers = Object.values(useModelProviders(meowcodeDefaultModel, apiConfiguration).data ?? {})
 
 	const onValueChange = (value: string) => {
 		const preference = safeJsonParse<ProviderPreference>(value)
@@ -92,7 +92,7 @@ export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField
 		<div className="flex flex-col gap-1">
 			<div className="flex justify-between items-center">
 				<label className="block font-medium mb-1">
-					{t("kilocode:settings.provider.providerRouting.title")}
+					{t("meowcode:settings.provider.providerRouting.title")}
 				</label>
 			</div>
 			<Select value={JSON.stringify(getProviderPreference(apiConfiguration))} onValueChange={onValueChange}>
@@ -101,16 +101,16 @@ export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField
 				</SelectTrigger>
 				<SelectContent>
 					<ProviderSelectItem value={{ type: DEFAULT_VALUE_KEY }}>
-						{t("kilocode:settings.provider.providerRouting.sorting.default")}
+						{t("meowcode:settings.provider.providerRouting.sorting.default")}
 					</ProviderSelectItem>
 					<ProviderSelectItem value={{ type: openRouterProviderSortSchema.Values.price }}>
-						{t("kilocode:settings.provider.providerRouting.sorting.price")}
+						{t("meowcode:settings.provider.providerRouting.sorting.price")}
 					</ProviderSelectItem>
 					<ProviderSelectItem value={{ type: openRouterProviderSortSchema.Values.throughput }}>
-						{t("kilocode:settings.provider.providerRouting.sorting.throughput")}
+						{t("meowcode:settings.provider.providerRouting.sorting.throughput")}
 					</ProviderSelectItem>
 					<ProviderSelectItem value={{ type: openRouterProviderSortSchema.Values.latency }}>
-						{t("kilocode:settings.provider.providerRouting.sorting.latency")}
+						{t("meowcode:settings.provider.providerRouting.sorting.latency")}
 					</ProviderSelectItem>
 					<SelectSeparator />
 					{specificProviderIsInvalid && (
@@ -145,22 +145,22 @@ export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField
 				</SelectTrigger>
 				<SelectContent>
 					<SelectItem value={DEFAULT_VALUE_KEY}>
-						{apiConfiguration.apiProvider === "kilocode"
-							? t("kilocode:settings.provider.providerRouting.dataCollection.allowFree")
-							: t("kilocode:settings.provider.providerRouting.dataCollection.default")}
+						{apiConfiguration.apiProvider === "meowcode"
+							? t("meowcode:settings.provider.providerRouting.dataCollection.allowFree")
+							: t("meowcode:settings.provider.providerRouting.dataCollection.default")}
 					</SelectItem>
 					<SelectItem value={openRouterProviderDataCollectionSchema.Values.allow}>
-						{t("kilocode:settings.provider.providerRouting.dataCollection.allow")}
+						{t("meowcode:settings.provider.providerRouting.dataCollection.allow")}
 					</SelectItem>
 					<SelectItem value={openRouterProviderDataCollectionSchema.Values.deny}>
-						{t("kilocode:settings.provider.providerRouting.dataCollection.deny")}
+						{t("meowcode:settings.provider.providerRouting.dataCollection.deny")}
 					</SelectItem>
 					<SelectItem value={ZERO_DATA_RETENTION_KEY}>
-						{t("kilocode:settings.provider.providerRouting.dataCollection.zdr")}
+						{t("meowcode:settings.provider.providerRouting.dataCollection.zdr")}
 					</SelectItem>
 				</SelectContent>
 			</Select>
-			{apiConfiguration.apiProvider === "kilocode" && (
+			{apiConfiguration.apiProvider === "meowcode" && (
 				<VSCodeButtonLink
 					onClick={() => {
 						telemetryClient.capture(TelemetryEventName.CREATE_ORGANIZATION_LINK_CLICKED, {
@@ -170,7 +170,7 @@ export const KiloProviderRouting = ({ apiConfiguration, setApiConfigurationField
 					href={getAppUrl("/organizations/new")}
 					appearance="primary"
 					className="text-sm w-full whitespace-normal h-auto py-3">
-					{t("kilocode:settings.provider.providerRouting.createOrganization")}
+					{t("meowcode:settings.provider.providerRouting.createOrganization")}
 				</VSCodeButtonLink>
 			)}
 		</div>

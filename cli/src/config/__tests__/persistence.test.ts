@@ -54,7 +54,7 @@ vi.mock("fs/promises", async () => {
 })
 
 // Define test paths
-const TEST_CONFIG_DIR = path.join(homedir(), ".kilocode", "cli-test")
+const TEST_CONFIG_DIR = path.join(homedir(), ".meowcode", "cli-test")
 const TEST_CONFIG_FILE = path.join(TEST_CONFIG_DIR, "config.json")
 
 describe("Config Persistence", () => {
@@ -124,9 +124,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "test-provider",
-						provider: "kilocode",
-						kilocodeToken: "test-token-1234567890",
-						kilocodeModel: "anthropic/claude-sonnet-4.5",
+						provider: "meowcode",
+						meowcodeToken: "test-token-1234567890",
+						meowcodeModel: "anthropic/claude-sonnet-4.5",
 					},
 				],
 			}
@@ -260,9 +260,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "test",
-						provider: "kilocode",
-						kilocodeToken: "test-token-1234567890",
-						kilocodeModel: "test-model",
+						provider: "meowcode",
+						meowcodeToken: "test-token-1234567890",
+						meowcodeModel: "test-model",
 					},
 				],
 			}
@@ -279,9 +279,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "default",
-						provider: "kilocode",
-						kilocodeToken: "valid-token-1234567890",
-						kilocodeModel: "anthropic/claude-sonnet-4.5",
+						provider: "meowcode",
+						meowcodeToken: "valid-token-1234567890",
+						meowcodeModel: "anthropic/claude-sonnet-4.5",
 					},
 				],
 			}
@@ -304,9 +304,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "default",
-						provider: "kilocode",
-						kilocodeToken: "valid-token-1234567890",
-						kilocodeModel: "anthropic/claude-sonnet-4.5",
+						provider: "meowcode",
+						meowcodeToken: "valid-token-1234567890",
+						meowcodeModel: "anthropic/claude-sonnet-4.5",
 					},
 				],
 			}
@@ -317,7 +317,7 @@ describe("Config Persistence", () => {
 	})
 
 	describe("getKiloToken", () => {
-		it("should extract kilocodeToken from kilocode provider", async () => {
+		it("should extract meowcodeToken from meowcode provider", async () => {
 			const config = {
 				version: "1.0.0",
 				mode: "code",
@@ -326,9 +326,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "default",
-						provider: "kilocode",
-						kilocodeToken: "provider-token-1234567890",
-						kilocodeModel: "anthropic/claude-sonnet-4.5",
+						provider: "meowcode",
+						meowcodeToken: "provider-token-1234567890",
+						meowcodeModel: "anthropic/claude-sonnet-4.5",
 					},
 				],
 				autoApproval: DEFAULT_CONFIG.autoApproval,
@@ -339,7 +339,7 @@ describe("Config Persistence", () => {
 			expect(token).toBe("provider-token-1234567890")
 		})
 
-		it("should return null when provider is not kilocode", async () => {
+		it("should return null when provider is not meowcode", async () => {
 			const config = {
 				version: "1.0.0",
 				mode: "code",
@@ -361,7 +361,7 @@ describe("Config Persistence", () => {
 			expect(token).toBeNull()
 		})
 
-		it("should return null when provider is kilocode but kilocodeToken doesn't exist", async () => {
+		it("should return null when provider is meowcode but meowcodeToken doesn't exist", async () => {
 			const config = {
 				version: "1.0.0",
 				mode: "code",
@@ -370,8 +370,8 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "default",
-						provider: "kilocode",
-						kilocodeModel: "anthropic/claude-sonnet-4.5",
+						provider: "meowcode",
+						meowcodeModel: "anthropic/claude-sonnet-4.5",
 					},
 				],
 				autoApproval: DEFAULT_CONFIG.autoApproval,
@@ -382,7 +382,7 @@ describe("Config Persistence", () => {
 			expect(token).toBeNull()
 		})
 
-		it("should return empty string when provider has empty kilocodeToken", async () => {
+		it("should return empty string when provider has empty meowcodeToken", async () => {
 			const config = {
 				version: "1.0.0",
 				mode: "code",
@@ -391,9 +391,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "default",
-						provider: "kilocode",
-						kilocodeToken: "",
-						kilocodeModel: "anthropic/claude-sonnet-4.5",
+						provider: "meowcode",
+						meowcodeToken: "",
+						meowcodeModel: "anthropic/claude-sonnet-4.5",
 					},
 				],
 				autoApproval: DEFAULT_CONFIG.autoApproval,
@@ -404,7 +404,7 @@ describe("Config Persistence", () => {
 			expect(token).toBe("")
 		})
 
-		it("should return null when no kilocode provider exists", async () => {
+		it("should return null when no meowcode provider exists", async () => {
 			const config = {
 				version: "1.0.0",
 				mode: "code",
@@ -440,9 +440,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "test",
-						provider: "kilocode",
-						kilocodeToken: "env-token-should-not-be-saved",
-						kilocodeModel: "test-model",
+						provider: "meowcode",
+						meowcodeToken: "env-token-should-not-be-saved",
+						meowcodeModel: "test-model",
 					},
 				],
 			}
@@ -471,9 +471,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "test",
-						provider: "kilocode",
-						kilocodeToken: "real-token-should-be-saved",
-						kilocodeModel: "test-model",
+						provider: "meowcode",
+						meowcodeToken: "real-token-should-be-saved",
+						meowcodeModel: "test-model",
 					},
 				],
 			}
@@ -488,7 +488,7 @@ describe("Config Persistence", () => {
 			// Verify content was written correctly
 			const content = await fs.readFile(TEST_CONFIG_FILE, "utf-8")
 			const parsed = JSON.parse(content)
-			expect(parsed.providers[0].kilocodeToken).toBe("real-token-should-be-saved")
+			expect(parsed.providers[0].meowcodeToken).toBe("real-token-should-be-saved")
 		})
 
 		it("should not persist merged config during loadConfig when in ephemeral mode", async () => {
@@ -506,9 +506,9 @@ describe("Config Persistence", () => {
 				providers: [
 					{
 						id: "test",
-						provider: "kilocode",
-						kilocodeToken: "original-token-1234567890",
-						kilocodeModel: "test-model",
+						provider: "meowcode",
+						meowcodeToken: "original-token-1234567890",
+						meowcodeModel: "test-model",
 					},
 				],
 				autoApproval: DEFAULT_CONFIG.autoApproval,
@@ -522,12 +522,12 @@ describe("Config Persistence", () => {
 
 			// Load the config - this would normally trigger a save after merging
 			const result = await loadConfig()
-			expect(result.config.providers[0]).toHaveProperty("kilocodeToken", "original-token-1234567890")
+			expect(result.config.providers[0]).toHaveProperty("meowcodeToken", "original-token-1234567890")
 
 			// Verify the file still has the original content (not re-saved in ephemeral mode)
 			const content = await fs.readFile(TEST_CONFIG_FILE, "utf-8")
 			const parsed = JSON.parse(content)
-			expect(parsed.providers[0].kilocodeToken).toBe("original-token-1234567890")
+			expect(parsed.providers[0].meowcodeToken).toBe("original-token-1234567890")
 
 			// Reset mock
 			vi.mocked(envConfig.isEphemeralMode).mockReturnValue(false)

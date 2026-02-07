@@ -1,5 +1,5 @@
 import * as vscode from "vscode"
-import type { ILogger } from "../../shared/kilocode/cli-sessions/types/ILogger"
+import type { ILogger } from "../../shared/meowcode/cli-sessions/types/ILogger"
 
 export class ExtensionLoggerAdapter implements ILogger {
 	constructor(private readonly outputChannel: vscode.OutputChannel) {}

@@ -20,7 +20,7 @@ import { RooIgnoreController } from "../ignore/RooIgnoreController"
 import { getCommand, type Command } from "../../services/command/commands"
 
 import { t } from "../../i18n"
-import { isSupportedImageFormat } from "../tools/helpers/imageHelpers" // kilocode_change
+import { isSupportedImageFormat } from "../tools/helpers/imageHelpers" // meowcode_change
 
 function getUrlErrorMessage(error: unknown): string {
 	const errorMessage = error instanceof Error ? error.message : String(error)
@@ -292,13 +292,13 @@ async function getFileOrFolderContent(
 				return `(Binary file ${mentionPath} omitted)`
 			}
 			if (rooIgnoreController && !rooIgnoreController.validateAccess(unescapedPath)) {
-				return `(File ${mentionPath} is ignored by .kilocodeignore)`
+				return `(File ${mentionPath} is ignored by .meowcodeignore)`
 			}
-			// kilocode_change start
+			// meowcode_change start
 			if (isSupportedImageFormat(path.extname(absPath))) {
 				return `(Image of size ${stats.size} bytes, the read_file tool may be able to read it)`
 			}
-			// kilocode_change end
+			// meowcode_change end
 			try {
 				const content = await extractTextFromFile(absPath, maxReadFileLine)
 				return content

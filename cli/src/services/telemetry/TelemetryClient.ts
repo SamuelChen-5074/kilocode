@@ -106,20 +106,20 @@ export class TelemetryClient {
 	}
 
 	/**
-	 * Update Kilocode user ID
+	 * Update meowcode user ID
 	 */
-	public async updateKilocodeUserId(kilocodeToken: string): Promise<void> {
+	public async updatemeowcodeUserId(meowcodeToken: string): Promise<void> {
 		const identityManager = getIdentityManager()
-		await identityManager.updateKilocodeUserId(kilocodeToken)
+		await identityManager.updatemeowcodeUserId(meowcodeToken)
 		this.identity = identityManager.getIdentity()
 	}
 
 	/**
-	 * Clear Kilocode user ID
+	 * Clear meowcode user ID
 	 */
-	public clearKilocodeUserId(): void {
+	public clearmeowcodeUserId(): void {
 		const identityManager = getIdentityManager()
-		identityManager.clearKilocodeUserId()
+		identityManager.clearmeowcodeUserId()
 		this.identity = identityManager.getIdentity()
 	}
 
@@ -347,9 +347,9 @@ export class TelemetryClient {
 			cliUserId: this.identity.cliUserId,
 		}
 
-		// Only include kilocodeUserId if it exists
-		if (this.identity.kilocodeUserId) {
-			baseProps.kilocodeUserId = this.identity.kilocodeUserId
+		// Only include meowcodeUserId if it exists
+		if (this.identity.meowcodeUserId) {
+			baseProps.meowcodeUserId = this.identity.meowcodeUserId
 		}
 
 		return baseProps

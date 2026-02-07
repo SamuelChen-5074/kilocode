@@ -23,7 +23,7 @@ import { sendWebviewMessageAtom } from "./state/atoms/actions.js"
 import { taskResumedViaContinueOrSessionAtom, currentTaskAtom } from "./state/atoms/extension.js"
 import { getTelemetryService, getIdentityManager } from "./services/telemetry/index.js"
 import { notificationsAtom, notificationsErrorAtom, notificationsLoadingAtom } from "./state/atoms/notifications.js"
-import { fetchKilocodeNotifications } from "./utils/notifications.js"
+import { fetchmeowcodeNotifications } from "./utils/notifications.js"
 import { finishParallelMode } from "./parallel/parallel.js"
 import { finishWithOnTaskCompleted } from "./pr/on-task-completed.js"
 import { isGitWorktree } from "./utils/git.js"
@@ -33,9 +33,9 @@ import type { CLIConfig, ProviderConfig } from "./config/types.js"
 import { getModelIdKey } from "./constants/providers/models.js"
 import type { ProviderName } from "./types/messages.js"
 import { getSelectedModelId } from "./utils/providers.js"
-import { KiloCodePathProvider, ExtensionMessengerAdapter } from "./services/session-adapters.js"
+import { meowcodePathProvider, ExtensionMessengerAdapter } from "./services/session-adapters.js"
 import { getKiloToken } from "./config/persistence.js"
-import { SessionManager } from "../../src/shared/kilocode/cli-sessions/core/SessionManager.js"
+import { SessionManager } from "../../src/shared/meowcode/cli-sessions/core/SessionManager.js"
 import { triggerExitConfirmationAtom } from "./state/atoms/keyboard.js"
 import { randomUUID } from "crypto"
 
@@ -67,7 +67,7 @@ export class CLI {
 		}
 
 		try {
-			logs.info("Initializing Kilo Code CLI...", "CLI")
+			logs.info("Initializing Meow Code CLI...", "CLI")
 			logs.info(`Version: ${Package.version}`, "CLI")
 
 			// Initialize syntax highlighter early so it's ready when diffs are displayed
@@ -80,7 +80,7 @@ export class CLI {
 			const titleWorkspace = this.options.parallel ? process.cwd() : this.options.workspace || process.cwd()
 			const folderName = `${basename(titleWorkspace)}${(await isGitWorktree(this.options.workspace || "")) ? " ⎇" : ""}`
 			if (supportsTitleSetting()) {
-				process.stdout.write(`\x1b]0;Kilo Code - ${folderName}\x07`)
+				process.stdout.write(`\x1b]0;Meow Code - ${folderName}\x07`)
 			}
 
 			// Create Jotai store
@@ -163,7 +163,7 @@ export class CLI {
 				await this.injectConfigurationToExtension()
 				logs.debug("CLI configuration injected into extension", "CLI")
 
-				const pathProvider = new KiloCodePathProvider()
+				const pathProvider = new meowcodePathProvider()
 				const extensionMessenger = new ExtensionMessengerAdapter(this.service)
 
 				this.sessionService = SessionManager.init({
@@ -194,7 +194,7 @@ export class CLI {
 					platform: "cli",
 					getOrganizationId: async () => {
 						const state = this.service?.getState()
-						const result = state?.apiConfiguration?.kilocodeOrganizationId
+						const result = state?.apiConfiguration?.meowcodeOrganizationId
 
 						logs.debug(`Resolved organization ID: "${result}"`, "SessionManager")
 
@@ -317,7 +317,7 @@ export class CLI {
 			void this.requestRouterModels()
 
 			if (!this.options.ci && !this.options.prompt) {
-				// Fetch Kilocode notifications if provider is kilocode
+				// Fetch meowcode notifications if provider is meowcode
 				void this.fetchNotifications()
 			}
 
@@ -327,7 +327,7 @@ export class CLI {
 			}
 
 			this.isInitialized = true
-			logs.info("Kilo Code CLI initialized successfully", "CLI")
+			logs.info("Meow Code CLI initialized successfully", "CLI")
 		} catch (error) {
 			logs.error("Failed to initialize CLI", "CLI", { error })
 			throw error
@@ -450,7 +450,7 @@ export class CLI {
 		let beforeExit: (() => Promise<void>) | (() => void) = async () => {}
 
 		try {
-			logs.info("Disposing Kilo Code CLI...", "CLI")
+			logs.info("Disposing Meow Code CLI...", "CLI")
 
 			await this.sessionService?.doSync(true)
 
@@ -525,7 +525,7 @@ export class CLI {
 			this.store = null
 
 			this.isInitialized = false
-			logs.info("Kilo Code CLI disposed", "CLI")
+			logs.info("Meow Code CLI disposed", "CLI")
 		} catch (error) {
 			logs.error("Error disposing CLI", "CLI", { error })
 
@@ -592,7 +592,7 @@ export class CLI {
 	}
 
 	/**
-	 * Fetch notifications from Kilocode backend if provider is kilocode
+	 * Fetch notifications from meowcode backend if provider is meowcode
 	 */
 	private async fetchNotifications(): Promise<void> {
 		if (!this.store) {
@@ -603,7 +603,7 @@ export class CLI {
 		try {
 			const providers = this.store.get(providersAtom)
 
-			const provider = providers.find(({ provider }) => provider === "kilocode")
+			const provider = providers.find(({ provider }) => provider === "meowcode")
 
 			if (!provider) {
 				logs.debug("No provider configured, skipping notification fetch", "CLI")
@@ -611,7 +611,7 @@ export class CLI {
 			}
 
 			this.store.set(notificationsLoadingAtom, true)
-			const notifications = await fetchKilocodeNotifications(provider)
+			const notifications = await fetchmeowcodeNotifications(provider)
 			this.store.set(notificationsAtom, notifications)
 		} catch (error) {
 			const err = error instanceof Error ? error : new Error(String(error))

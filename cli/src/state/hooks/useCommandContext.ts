@@ -109,7 +109,7 @@ export function useCommandContext(): UseCommandContextReturn {
 	const routerModels = useAtomValue(routerModelsAtom)
 	const currentProvider = useAtomValue(providerAtom)
 	const extensionState = useAtomValue(extensionStateAtom)
-	const kilocodeDefaultModel = (extensionState?.kilocodeDefaultModel as string) || ""
+	const meowcodeDefaultModel = (extensionState?.meowcodeDefaultModel as string) || ""
 	const customModes = extensionState?.customModes || []
 	const isParallelMode = useAtomValue(isParallelModeAtom)
 	const config = useAtomValue(configAtom)
@@ -200,7 +200,7 @@ export function useCommandContext(): UseCommandContextReturn {
 				// Model-related context
 				routerModels,
 				currentProvider: currentProvider || null,
-				kilocodeDefaultModel,
+				meowcodeDefaultModel,
 				updateProviderModel: async (modelId: string) => {
 					if (!currentProvider) {
 						throw new Error("No provider configured")
@@ -264,7 +264,7 @@ export function useCommandContext(): UseCommandContextReturn {
 			refreshTerminal,
 			routerModels,
 			currentProvider,
-			kilocodeDefaultModel,
+			meowcodeDefaultModel,
 			updateProvider,
 			selectProvider,
 			refreshRouterModels,

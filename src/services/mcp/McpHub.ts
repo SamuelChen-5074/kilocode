@@ -28,7 +28,7 @@ import type {
 	McpToolCallResponse,
 } from "@roo-code/types"
 
-import { McpAuthStatus, McpAuthDebugInfo } from "../../shared/mcp" // kilocode_change
+import { McpAuthStatus, McpAuthDebugInfo } from "../../shared/mcp" // meowcode_change
 import { t } from "../../i18n"
 
 import { ClineProvider } from "../../core/webview/ClineProvider"
@@ -38,12 +38,12 @@ import { GlobalFileNames } from "../../shared/globalFileNames"
 import { fileExistsAtPath } from "../../utils/fs"
 import { arePathsEqual, getWorkspacePath } from "../../utils/path"
 import { injectVariables } from "../../utils/config"
-import { NotificationService } from "./kilocode/NotificationService"
+import { NotificationService } from "./meowcode/NotificationService"
 import { safeWriteJson } from "../../utils/safeWriteJson"
 import { sanitizeMcpName } from "../../utils/mcp-name"
-// kilocode_change start - MCP OAuth Authorization
+// meowcode_change start - MCP OAuth Authorization
 import { McpOAuthService, OAuthTokens } from "./oauth"
-// kilocode_change end
+// meowcode_change end
 // Discriminated union for connection states
 export type ConnectedMcpConnection = {
 	type: "connected"
@@ -68,7 +68,7 @@ export enum DisableReason {
 }
 
 // OAuth configuration schema for HTTP-based transports
-// kilocode_change start - MCP OAuth Authorization
+// meowcode_change start - MCP OAuth Authorization
 const OAuthConfigSchema = z
 	.object({
 		// Override client_id if pre-registered
@@ -82,7 +82,7 @@ const OAuthConfigSchema = z
 		disabled: z.boolean().optional(),
 	})
 	.optional()
-// kilocode_change end
+// meowcode_change end
 
 // Base configuration schema for common settings
 const BaseConfigSchema = z.object({
@@ -130,7 +130,7 @@ const createServerTypeSchema = () => {
 			type: z.enum(["sse"]).optional(),
 			url: z.string().url("URL must be a valid URL format"),
 			headers: z.record(z.string()).optional(),
-			oauth: OAuthConfigSchema, // kilocode_change - MCP OAuth Authorization
+			oauth: OAuthConfigSchema, // meowcode_change - MCP OAuth Authorization
 			// Ensure no stdio fields are present
 			command: z.undefined().optional(),
 			args: z.undefined().optional(),
@@ -146,7 +146,7 @@ const createServerTypeSchema = () => {
 			type: z.enum(["streamable-http"]).optional(),
 			url: z.string().url("URL must be a valid URL format"),
 			headers: z.record(z.string()).optional(),
-			oauth: OAuthConfigSchema, // kilocode_change - MCP OAuth Authorization
+			oauth: OAuthConfigSchema, // meowcode_change - MCP OAuth Authorization
 			// Ensure no stdio fields are present
 			command: z.undefined().optional(),
 			args: z.undefined().optional(),
@@ -185,22 +185,22 @@ export class McpHub {
 	private isProgrammaticUpdate: boolean = false
 	private flagResetTimer?: NodeJS.Timeout
 	private sanitizedNameRegistry: Map<string, string> = new Map()
-	// kilocode_change start - MCP OAuth Authorization
+	// meowcode_change start - MCP OAuth Authorization
 	private oauthService?: McpOAuthService
-	// kilocode_change end
-	// kilocode_change start - Auto-reconnect on disconnect
+	// meowcode_change end
+	// meowcode_change start - Auto-reconnect on disconnect
 	private reconnectAttempts: Map<string, number> = new Map()
 	private reconnectTimers: Map<string, NodeJS.Timeout> = new Map()
 	private static readonly MAX_RECONNECT_ATTEMPTS = 5
 	private static readonly INITIAL_RECONNECT_DELAY_MS = 1000
 	private static readonly MAX_RECONNECT_DELAY_MS = 30000
-	// kilocode_change end
+	// meowcode_change end
 
 	constructor(provider: ClineProvider) {
 		this.providerRef = new WeakRef(provider)
-		// kilocode_change start - MCP OAuth Authorization
+		// meowcode_change start - MCP OAuth Authorization
 		this.initializeOAuthService()
-		// kilocode_change end
+		// meowcode_change end
 		this.watchMcpSettingsFile()
 		this.watchProjectMcpFile().catch(console.error)
 		this.setupWorkspaceFoldersWatcher()
@@ -208,7 +208,7 @@ export class McpHub {
 		this.initializeProjectMcpServers()
 	}
 
-	// kilocode_change start - MCP OAuth Authorization
+	// meowcode_change start - MCP OAuth Authorization
 	/**
 	 * Initializes the OAuth service if a context is available
 	 */
@@ -612,7 +612,7 @@ export class McpHub {
 		const key = `${source}-${serverName}`
 		this.reconnectAttempts.delete(key)
 	}
-	// kilocode_change end
+	// meowcode_change end
 	/**
 	 * Registers a client (e.g., ClineProvider) using this hub.
 	 * Increments the reference count.
@@ -808,7 +808,7 @@ export class McpHub {
 		}
 
 		const workspaceFolder = this.providerRef.deref()?.cwd ?? getWorkspacePath()
-		const projectMcpPattern = new vscode.RelativePattern(workspaceFolder, ".kilocode/mcp.json")
+		const projectMcpPattern = new vscode.RelativePattern(workspaceFolder, ".meowcode/mcp.json")
 
 		// Create a file system watcher for the project MCP file pattern
 		this.projectMcpWatcher = vscode.workspace.createFileSystemWatcher(projectMcpPattern)
@@ -1022,7 +1022,7 @@ export class McpHub {
 		await this.initializeMcpServers("global")
 	}
 
-	// kilocode_change start
+	// meowcode_change start
 	// Check alternative MCP configuration paths (for compatibility with other tools)
 	private async checkAlternativeMcpPaths(workspacePath: string): Promise<string | null> {
 		const alternativePaths = [
@@ -1041,22 +1041,22 @@ export class McpHub {
 
 		return null
 	}
-	// kilocode_change end
+	// meowcode_change end
 
 	// Get project-level MCP configuration path
 	private async getProjectMcpPath(): Promise<string | null> {
 		const workspacePath = this.providerRef.deref()?.cwd ?? getWorkspacePath()
-		const projectMcpDir = path.join(workspacePath, ".kilocode")
+		const projectMcpDir = path.join(workspacePath, ".meowcode")
 		const projectMcpPath = path.join(projectMcpDir, "mcp.json")
 
 		try {
 			await fs.access(projectMcpPath)
 			return projectMcpPath
 		} catch {
-			// kilocode_change
+			// meowcode_change
 			return this.checkAlternativeMcpPaths(workspacePath)
 
-			// If not found in .kilocode/, fall back to .mcp.json in root directory
+			// If not found in .meowcode/, fall back to .mcp.json in root directory
 			const rootMcpPath = path.join(workspacePath, ".mcp.json")
 			try {
 				await fs.access(rootMcpPath)
@@ -1150,7 +1150,7 @@ export class McpHub {
 		try {
 			const client = new Client(
 				{
-					name: "Kilo Code",
+					name: "Meow Code",
 					version: this.providerRef.deref()?.context.extension?.packageJSON?.version ?? "1.0.0",
 				},
 				{
@@ -1203,7 +1203,7 @@ export class McpHub {
 						this.appendErrorMessage(connection, error instanceof Error ? error.message : `${error}`)
 					}
 					await this.notifyWebviewOfServerChanges()
-					// kilocode_change - Schedule auto-reconnect on error
+					// meowcode_change - Schedule auto-reconnect on error
 					this.scheduleReconnect(name, source)
 				}
 
@@ -1213,7 +1213,7 @@ export class McpHub {
 						connection.server.status = "disconnected"
 					}
 					await this.notifyWebviewOfServerChanges()
-					// kilocode_change - Schedule auto-reconnect on close
+					// meowcode_change - Schedule auto-reconnect on close
 					this.scheduleReconnect(name, source)
 				}
 
@@ -1247,7 +1247,7 @@ export class McpHub {
 				}
 			} else if (configInjected.type === "streamable-http") {
 				// Streamable HTTP connection
-				// kilocode_change start - MCP OAuth Authorization: Inject OAuth tokens if available
+				// meowcode_change start - MCP OAuth Authorization: Inject OAuth tokens if available
 				let httpHeaders: Record<string, string> = { ...(configInjected.headers || {}) }
 				const oauthConfig = (configInjected as any).oauth
 				if (!oauthConfig?.disabled) {
@@ -1257,7 +1257,7 @@ export class McpHub {
 							`${this.normalizeTokenType(oauthTokens.tokenType)} ${oauthTokens.accessToken}`
 					}
 				}
-				// kilocode_change end
+				// meowcode_change end
 
 				transport = new StreamableHTTPClientTransport(new URL(configInjected.url), {
 					requestInit: {
@@ -1274,7 +1274,7 @@ export class McpHub {
 						this.appendErrorMessage(connection, error instanceof Error ? error.message : `${error}`)
 					}
 					await this.notifyWebviewOfServerChanges()
-					// kilocode_change - Schedule auto-reconnect on error
+					// meowcode_change - Schedule auto-reconnect on error
 					this.scheduleReconnect(name, source)
 				}
 
@@ -1284,12 +1284,12 @@ export class McpHub {
 						connection.server.status = "disconnected"
 					}
 					await this.notifyWebviewOfServerChanges()
-					// kilocode_change - Schedule auto-reconnect on close
+					// meowcode_change - Schedule auto-reconnect on close
 					this.scheduleReconnect(name, source)
 				}
 			} else if (configInjected.type === "sse") {
 				// SSE connection
-				// kilocode_change start - MCP OAuth Authorization: Inject OAuth tokens if available
+				// meowcode_change start - MCP OAuth Authorization: Inject OAuth tokens if available
 				let sseHeaders: Record<string, string> = { ...(configInjected.headers || {}) }
 				const sseOauthConfig = (configInjected as any).oauth
 				if (!sseOauthConfig?.disabled) {
@@ -1299,7 +1299,7 @@ export class McpHub {
 							`${this.normalizeTokenType(sseOauthTokens.tokenType)} ${sseOauthTokens.accessToken}`
 					}
 				}
-				// kilocode_change end
+				// meowcode_change end
 
 				const sseOptions = {
 					requestInit: {
@@ -1336,7 +1336,7 @@ export class McpHub {
 						this.appendErrorMessage(connection, error instanceof Error ? error.message : `${error}`)
 					}
 					await this.notifyWebviewOfServerChanges()
-					// kilocode_change - Schedule auto-reconnect on error
+					// meowcode_change - Schedule auto-reconnect on error
 					this.scheduleReconnect(name, source)
 				}
 
@@ -1346,7 +1346,7 @@ export class McpHub {
 						connection.server.status = "disconnected"
 					}
 					await this.notifyWebviewOfServerChanges()
-					// kilocode_change - Schedule auto-reconnect on close
+					// meowcode_change - Schedule auto-reconnect on close
 					this.scheduleReconnect(name, source)
 				}
 			} else {
@@ -1359,7 +1359,7 @@ export class McpHub {
 				transport.start = async () => {}
 			}
 
-			// kilocode_change start - MCP OAuth Authorization: Build auth status for HTTP-based transports
+			// meowcode_change start - MCP OAuth Authorization: Build auth status for HTTP-based transports
 			let authStatus: McpAuthStatus | undefined
 			if (configInjected.type === "streamable-http" || configInjected.type === "sse") {
 				const httpOauthConfig = (configInjected as any).oauth
@@ -1391,7 +1391,7 @@ export class McpHub {
 					debugInfo,
 				)
 			}
-			// kilocode_change end
+			// meowcode_change end
 
 			// Create a connected connection
 			const connection: ConnectedMcpConnection = {
@@ -1404,9 +1404,9 @@ export class McpHub {
 					source,
 					projectPath: source === "project" ? vscode.workspace.workspaceFolders?.[0]?.uri.fsPath : undefined,
 					errorHistory: [],
-					// kilocode_change start - MCP OAuth Authorization
+					// meowcode_change start - MCP OAuth Authorization
 					authStatus,
-					// kilocode_change end
+					// meowcode_change end
 				},
 				client,
 				transport,
@@ -1418,15 +1418,15 @@ export class McpHub {
 			connection.server.status = "connected"
 			connection.server.error = ""
 			connection.server.instructions = client.getInstructions()
-			// kilocode_change - Reset reconnect attempts on successful connection
+			// meowcode_change - Reset reconnect attempts on successful connection
 			this.resetReconnectAttempts(name, source)
 
 			this.kiloNotificationService.connect(name, connection.client)
 
 			// Initial fetch of tools and resources
-			await this.fetchAvailableServerCapabilities(name, source) // kilocode_change: logic moved into method
+			await this.fetchAvailableServerCapabilities(name, source) // meowcode_change: logic moved into method
 		} catch (error) {
-			// kilocode_change start - MCP OAuth Authorization: Handle 401 errors
+			// meowcode_change start - MCP OAuth Authorization: Handle 401 errors
 			// Check if this is an HTTP-based transport and if the error indicates OAuth is required
 			// Instead of automatically opening the auth flow, we just set the status to "required"
 			// and let the user click "Sign in" to trigger the OAuth flow
@@ -1454,7 +1454,7 @@ export class McpHub {
 				await this.notifyWebviewOfServerChanges()
 				return
 			}
-			// kilocode_change end
+			// meowcode_change end
 
 			// Update status with error
 			const connection = this.findConnection(name, source)
@@ -1518,7 +1518,7 @@ export class McpHub {
 		)
 	}
 
-	// kilocode_change start: method added
+	// meowcode_change start: method added
 	/**
 	 * Helper method to set the supported server capabilities
 	 * @param serverName The name of the server to find
@@ -1540,7 +1540,7 @@ export class McpHub {
 			connection.server.resourceTemplates = await this.fetchResourceTemplatesList(serverName, source)
 		}
 	}
-	// kilocode_change end
+	// meowcode_change end
 	/**
 	 * Find a connection by sanitized server name.
 	 * This is used when parsing MCP tool responses where the server name has been
@@ -1566,12 +1566,12 @@ export class McpHub {
 				return []
 			}
 
-			// kilocode_change start
+			// meowcode_change start
 			// Only proceed of the server defined the tools capability.
 			if (!connection.client.getServerCapabilities()?.tools) {
 				return []
 			}
-			// kilocode_change end
+			// meowcode_change end
 
 			const response = await connection.client.request({ method: "tools/list" }, ListToolsResultSchema)
 
@@ -1628,12 +1628,12 @@ export class McpHub {
 				return []
 			}
 
-			// kilocode_change start
+			// meowcode_change start
 			// Only proceed of the server defined the resources capability.
 			if (!connection.client.getServerCapabilities()?.resources) {
 				return []
 			}
-			// kilocode_change end
+			// meowcode_change end
 
 			const response = await connection.client.request({ method: "resources/list" }, ListResourcesResultSchema)
 			return response?.resources || []
@@ -1653,12 +1653,12 @@ export class McpHub {
 				return []
 			}
 
-			// kilocode_change start
+			// meowcode_change start
 			// Only proceed of the server defined the resources capability.
 			if (!connection.client.getServerCapabilities()?.resources) {
 				return []
 			}
-			// kilocode_change end
+			// meowcode_change end
 
 			const response = await connection.client.request(
 				{ method: "resources/templates/list" },
@@ -1675,7 +1675,7 @@ export class McpHub {
 		// Clean up file watchers for this server
 		this.removeFileWatchersForServer(name)
 
-		// kilocode_change - Cancel any pending reconnect attempts
+		// meowcode_change - Cancel any pending reconnect attempts
 		if (source) {
 			this.cancelReconnect(name, source)
 		} else {
@@ -1692,7 +1692,7 @@ export class McpHub {
 		for (const connection of connections) {
 			try {
 				if (connection.type === "connected") {
-					// kilocode_change start
+					// meowcode_change start
 					// Fire-and-forget: don't await close() calls as they can block
 					// waiting for the subprocess to exit. The MCP SDK's transport.close()
 					// waits up to 2 seconds for the process to exit gracefully before
@@ -1704,7 +1704,7 @@ export class McpHub {
 					connection.client.close().catch((err) => {
 						console.error(`Error closing client for ${name}:`, err)
 					})
-					// kilocode_change end
+					// meowcode_change end
 				}
 			} catch (error) {
 				console.error(`Failed to close transport for ${name}:`, error)
@@ -2086,7 +2086,7 @@ export class McpHub {
 						await this.connectToServer(serverName, updatedConfig, serverSource)
 					} else if (connection.server.status === "connected") {
 						// Only refresh capabilities if connected
-						await this.fetchAvailableServerCapabilities(serverName, serverSource) // kilocode_change: logic moved into method
+						await this.fetchAvailableServerCapabilities(serverName, serverSource) // meowcode_change: logic moved into method
 					}
 				} catch (error) {
 					console.error(`Failed to refresh capabilities for ${serverName}:`, error)
@@ -2583,13 +2583,13 @@ export class McpHub {
 		}
 
 		this.isProgrammaticUpdate = false
-		// kilocode_change start: - Clear all reconnect timers
+		// meowcode_change start: - Clear all reconnect timers
 		for (const timer of this.reconnectTimers.values()) {
 			clearTimeout(timer)
 		}
 		this.reconnectTimers.clear()
 		this.reconnectAttempts.clear()
-		// kilocode_change end
+		// meowcode_change end
 
 		this.removeAllFileWatchers()
 

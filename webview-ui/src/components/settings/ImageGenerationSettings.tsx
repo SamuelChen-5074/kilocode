@@ -13,11 +13,11 @@ interface ImageGenerationSettingsProps {
 	setImageGenerationProvider: (provider: ImageGenerationProvider) => void
 	setOpenRouterImageApiKey: (apiKey: string) => void
 	setImageGenerationSelectedModel: (model: string) => void
-	// kilocode_change start
-	kiloCodeImageApiKey?: string
-	setKiloCodeImageApiKey: (apiKey: string) => void
-	currentProfileKilocodeToken?: string
-	// kilocode_change end
+	// meowcode_change start
+	meowcodeImageApiKey?: string
+	setmeowcodeImageApiKey: (apiKey: string) => void
+	currentProfilemeowcodeToken?: string
+	// meowcode_change end
 }
 
 export const ImageGenerationSettings = ({
@@ -29,11 +29,11 @@ export const ImageGenerationSettings = ({
 	setImageGenerationProvider,
 	setOpenRouterImageApiKey,
 	setImageGenerationSelectedModel,
-	// kilocode_change start
-	kiloCodeImageApiKey,
-	setKiloCodeImageApiKey,
-	currentProfileKilocodeToken,
-	// kilocode_change end
+	// meowcode_change start
+	meowcodeImageApiKey,
+	setmeowcodeImageApiKey,
+	currentProfilemeowcodeToken,
+	// meowcode_change end
 }: ImageGenerationSettingsProps) => {
 	const { t } = useAppTranslation()
 
@@ -43,7 +43,7 @@ export const ImageGenerationSettings = ({
 		!!openRouterImageGenerationSelectedModel,
 	)
 
-	// kilocode_change start
+	// meowcode_change start
 	useEffect(() => {
 		if (!enabled) {
 			return
@@ -52,7 +52,7 @@ export const ImageGenerationSettings = ({
 			setOpenRouterImageApiKey("")
 		}
 	}, [enabled, currentProvider, openRouterImageApiKey, setOpenRouterImageApiKey])
-	// kilocode_change end
+	// meowcode_change end
 
 	const availableModels = useMemo(() => {
 		return IMAGE_GENERATION_MODELS.filter((model) => model.provider === currentProvider)
@@ -76,7 +76,7 @@ export const ImageGenerationSettings = ({
 	}, [openRouterImageGenerationSelectedModel, availableModels, currentProvider])
 
 	// Handle provider changes
-	// kilocode_change: unused for now
+	// meowcode_change: unused for now
 	const handleProviderChange = (value: string) => {
 		const newProvider = value as ImageGenerationProvider
 		setImageGenerationProvider(newProvider)
@@ -106,7 +106,7 @@ export const ImageGenerationSettings = ({
 	}
 
 	const handleKiloApiKeyChange = (value: string) => {
-		setKiloCodeImageApiKey(value)
+		setmeowcodeImageApiKey(value)
 	}
 
 	// Handle model selection changes
@@ -114,7 +114,7 @@ export const ImageGenerationSettings = ({
 		setImageGenerationSelectedModel(value)
 	}
 
-	const isConfigured = currentProvider === "openrouter" ? openRouterImageApiKey : kiloCodeImageApiKey // kilocode_change
+	const isConfigured = currentProvider === "openrouter" ? openRouterImageApiKey : meowcodeImageApiKey // meowcode_change
 
 	return (
 		<div className="space-y-4">
@@ -140,7 +140,7 @@ export const ImageGenerationSettings = ({
 							value={currentProvider}
 							onChange={(e: any) => handleProviderChange(e.target.value)}
 							className="w-full">
-							<VSCodeOption value="kilocode" className="py-2 px-3">
+							<VSCodeOption value="meowcode" className="py-2 px-3">
 								Kilo Gateway
 							</VSCodeOption>
 							<VSCodeOption value="openrouter" className="py-2 px-3">
@@ -153,49 +153,49 @@ export const ImageGenerationSettings = ({
 					</div>
 
 					{/* {
-						// kilocode_change start
+						// meowcode_change start
 						<div>
 							<label className="block font-medium mb-1">
 								{t("settings:experimental.IMAGE_GENERATION.apiProvider")}
 							</label>
 							<VSCodeDropdown
-								value={isUsingOpenRouter ? "openrouter" : "kilocode"}
+								value={isUsingOpenRouter ? "openrouter" : "meowcode"}
 								onChange={(e: any) => {
 									console.log("onChange", Boolean(e.target.value))
 									setIsUsingOpenRouter(e.target.value === "openrouter")
 								}}
 								className="w-full">
-								<VSCodeOption className="py-2 px-3" value="kilocode">
-									Kilo Code
+								<VSCodeOption className="py-2 px-3" value="meowcode">
+									Meow Code
 								</VSCodeOption>
 								<VSCodeOption className="py-2 px-3" value="openrouter">
 									OpenRouter
 								</VSCodeOption>
 							</VSCodeDropdown>
 						</div>
-						// kilocode_change end
+						// meowcode_change end
 					} */}
 
 					{
-						// kilocode_change start
+						// meowcode_change start
 						<div style={{ display: currentProvider === "openrouter" ? "none" : undefined }}>
 							<label className="block font-medium mb-1">
-								{t("settings:experimental.IMAGE_GENERATION.kiloCodeApiKeyLabel")}
+								{t("settings:experimental.IMAGE_GENERATION.meowcodeApiKeyLabel")}
 							</label>
 							<VSCodeTextField
-								value={kiloCodeImageApiKey}
+								value={meowcodeImageApiKey}
 								onInput={(e: any) => handleKiloApiKeyChange(e.target.value)}
-								placeholder={t("settings:experimental.IMAGE_GENERATION.kiloCodeApiKeyPlaceholder")}
+								placeholder={t("settings:experimental.IMAGE_GENERATION.meowcodeApiKeyPlaceholder")}
 								className="w-full"
 								type="password"
 							/>
 							<p className="text-vscode-descriptionForeground text-xs mt-1">
-								{currentProfileKilocodeToken ? (
+								{currentProfilemeowcodeToken ? (
 									<a
 										href="#"
-										onClick={() => handleKiloApiKeyChange(currentProfileKilocodeToken)}
+										onClick={() => handleKiloApiKeyChange(currentProfilemeowcodeToken)}
 										className="text-vscode-textLink-foreground hover:text-vscode-textLink-activeForeground">
-										{t("settings:experimental.IMAGE_GENERATION.kiloCodeApiKeyPaste")}
+										{t("settings:experimental.IMAGE_GENERATION.meowcodeApiKeyPaste")}
 									</a>
 								) : (
 									<>
@@ -211,7 +211,7 @@ export const ImageGenerationSettings = ({
 								)}
 							</p>
 						</div>
-						// kilocode_change end
+						// meowcode_change end
 					}
 
 					{/* API Key Configuration (only for OpenRouter) */}

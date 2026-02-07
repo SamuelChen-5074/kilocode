@@ -1,4 +1,4 @@
-// kilocode_change - file added
+// meowcode_change - file added
 import type { ModelInfo } from "../model.js"
 
 // https://endpoints.ai.cloud.ovh.net/docs

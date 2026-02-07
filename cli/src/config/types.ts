@@ -1,11 +1,11 @@
 /**
  * CLI Configuration Types
  *
- * Re-exports types from @kilocode/core-schemas for runtime validation
+ * Re-exports types from @meowcode/core-schemas for runtime validation
  * and backward compatibility with existing code.
  */
 
-import type { ProviderConfig as CoreProviderConfig, CLIConfig as CoreCLIConfig } from "@kilocode/core-schemas"
+import type { ProviderConfig as CoreProviderConfig, CLIConfig as CoreCLIConfig } from "@meowcode/core-schemas"
 
 // ProviderConfig with index signature for dynamic property access (backward compatibility)
 export type ProviderConfig = CoreProviderConfig & { [key: string]: unknown }
@@ -19,7 +19,7 @@ export interface CLIConfig extends Omit<CoreCLIConfig, "providers"> {
 export {
 	// Provider schemas
 	providerConfigSchema,
-	kilocodeProviderSchema,
+	meowcodeProviderSchema,
 	anthropicProviderSchema,
 	openAINativeProviderSchema,
 	openAIProviderSchema,
@@ -62,7 +62,7 @@ export {
 	humanRelayProviderSchema,
 	fakeAIProviderSchema,
 	// Provider types (ProviderConfig and CLIConfig are defined locally with index signature)
-	type KilocodeProviderConfig,
+	type meowcodeProviderConfig,
 	type AnthropicProviderConfig,
 	type OpenAINativeProviderConfig,
 	type OpenAIProviderConfig,
@@ -139,4 +139,4 @@ export {
 	historyDataSchema,
 	type HistoryEntry,
 	type HistoryData,
-} from "@kilocode/core-schemas"
+} from "@meowcode/core-schemas"

@@ -24,9 +24,9 @@ describe("envConfigExists", () => {
 })
 
 describe("getRequiredEnvVars", () => {
-	it("should return required vars for kilocode provider", () => {
-		const required = getRequiredEnvVars("kilocode")
-		expect(required).toEqual(["KILOCODE_TOKEN", "KILOCODE_MODEL"])
+	it("should return required vars for meowcode provider", () => {
+		const required = getRequiredEnvVars("meowcode")
+		expect(required).toEqual(["meowcode_TOKEN", "meowcode_MODEL"])
 	})
 
 	it("should return required vars for anthropic provider", () => {
@@ -110,8 +110,8 @@ describe("getMissingEnvVars", () => {
 	beforeEach(() => {
 		process.env = { ...originalEnv }
 		// Clear all relevant env vars
-		delete process.env.KILOCODE_TOKEN
-		delete process.env.KILOCODE_MODEL
+		delete process.env.meowcode_TOKEN
+		delete process.env.meowcode_MODEL
 		delete process.env.KILO_API_KEY
 		delete process.env.KILO_API_MODEL_ID
 		delete process.env.KILO_OPENAI_NATIVE_API_KEY
@@ -142,22 +142,22 @@ describe("getMissingEnvVars", () => {
 		process.env = originalEnv
 	})
 
-	describe("kilocode provider", () => {
+	describe("meowcode provider", () => {
 		it("should return all missing vars when none are set", () => {
-			const missing = getMissingEnvVars("kilocode")
-			expect(missing).toEqual(["KILOCODE_TOKEN", "KILOCODE_MODEL"])
+			const missing = getMissingEnvVars("meowcode")
+			expect(missing).toEqual(["meowcode_TOKEN", "meowcode_MODEL"])
 		})
 
 		it("should return only missing vars when some are set", () => {
-			process.env.KILOCODE_TOKEN = "test-token"
-			const missing = getMissingEnvVars("kilocode")
-			expect(missing).toEqual(["KILOCODE_MODEL"])
+			process.env.meowcode_TOKEN = "test-token"
+			const missing = getMissingEnvVars("meowcode")
+			expect(missing).toEqual(["meowcode_MODEL"])
 		})
 
 		it("should return empty array when all vars are set", () => {
-			process.env.KILOCODE_TOKEN = "test-token"
-			process.env.KILOCODE_MODEL = "test-model"
-			const missing = getMissingEnvVars("kilocode")
+			process.env.meowcode_TOKEN = "test-token"
+			process.env.meowcode_MODEL = "test-model"
+			const missing = getMissingEnvVars("meowcode")
 			expect(missing).toEqual([])
 		})
 	})

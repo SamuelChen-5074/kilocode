@@ -1,4 +1,4 @@
-// kilocode_change - new file
+// meowcode_change - new file
 /**
  * Git utility functions for managed codebase indexing
  *

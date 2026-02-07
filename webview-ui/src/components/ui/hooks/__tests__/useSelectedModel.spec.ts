@@ -16,7 +16,7 @@ import {
 import { useSelectedModel } from "../useSelectedModel"
 import { useRouterModels } from "../useRouterModels"
 import { useOpenRouterModelProviders } from "../useOpenRouterModelProviders"
-import { ExtensionStateContextProvider } from "@src/context/ExtensionStateContext" // kilocode_change
+import { ExtensionStateContextProvider } from "@src/context/ExtensionStateContext" // meowcode_change
 
 vi.mock("../useRouterModels")
 vi.mock("../useOpenRouterModelProviders")
@@ -32,14 +32,14 @@ const createWrapper = () => {
 			},
 		},
 	})
-	// kilocode_change start: wrap with ExtensionStateContextProvider
+	// meowcode_change start: wrap with ExtensionStateContextProvider
 	return ({ children }: { children: React.ReactNode }) =>
 		React.createElement(
 			ExtensionStateContextProvider,
 			null,
 			React.createElement(QueryClientProvider, { client: queryClient }, children),
 		)
-	// kilocode_change end
+	// meowcode_change end
 }
 
 describe("useSelectedModel", () => {
@@ -68,7 +68,7 @@ describe("useSelectedModel", () => {
 						"test-model": baseModelInfo,
 					},
 					requesty: {},
-					glama: {}, // kilocode_change
+					glama: {}, // meowcode_change
 					unbound: {},
 					litellm: {},
 					"io-intelligence": {},
@@ -132,7 +132,7 @@ describe("useSelectedModel", () => {
 						},
 					},
 					requesty: {},
-					glama: {}, // kilocode_change
+					glama: {}, // meowcode_change
 					unbound: {},
 					litellm: {},
 					"io-intelligence": {},
@@ -200,7 +200,7 @@ describe("useSelectedModel", () => {
 						"test-model": baseModelInfo,
 					},
 					requesty: {},
-					glama: {}, // kilocode_change
+					glama: {}, // meowcode_change
 					unbound: {},
 					litellm: {},
 					"io-intelligence": {},
@@ -255,7 +255,7 @@ describe("useSelectedModel", () => {
 				data: {
 					openrouter: { "test-model": baseModelInfo },
 					requesty: {},
-					glama: {}, // kilocode_change
+					glama: {}, // meowcode_change
 					unbound: {},
 					litellm: {},
 					"io-intelligence": {},
@@ -299,7 +299,7 @@ describe("useSelectedModel", () => {
 						},
 					},
 					requesty: {},
-					glama: {}, // kilocode_change
+					glama: {}, // meowcode_change
 					unbound: {},
 					litellm: {},
 					"io-intelligence": {},
@@ -362,7 +362,7 @@ describe("useSelectedModel", () => {
 
 		it("should NOT set loading when openrouter provider metadata is loading but provider is static (anthropic)", () => {
 			mockUseRouterModels.mockReturnValue({
-				data: { openrouter: {}, requesty: {}, glama: {}, unbound: {}, litellm: {}, "io-intelligence": {} }, // kilocode_change
+				data: { openrouter: {}, requesty: {}, glama: {}, unbound: {}, litellm: {}, "io-intelligence": {} }, // meowcode_change
 				isLoading: false,
 				isError: false,
 			} as any)
@@ -430,7 +430,7 @@ describe("useSelectedModel", () => {
 				data: {
 					openrouter: {},
 					requesty: {},
-					glama: {}, // kilocode_change
+					glama: {}, // meowcode_change
 					unbound: {},
 					litellm: {},
 					"io-intelligence": {},
@@ -468,7 +468,7 @@ describe("useSelectedModel", () => {
 				data: {
 					openrouter: {},
 					requesty: {},
-					glama: {}, // kilocode_change
+					glama: {}, // meowcode_change
 					unbound: {},
 					litellm: {},
 					"io-intelligence": {},
@@ -497,7 +497,7 @@ describe("useSelectedModel", () => {
 		})
 	})
 
-	// kilocode_change start
+	// meowcode_change start
 	describe("litellm provider", () => {
 		beforeEach(() => {
 			mockUseRouterModels.mockReturnValue({
@@ -571,7 +571,7 @@ describe("useSelectedModel", () => {
 			expect(result.current.info).toEqual(modelInfo)
 		})
 	})
-	// kilocode_change end
+	// meowcode_change end
 
 	describe("bedrock provider with 1M context", () => {
 		beforeEach(() => {
@@ -579,7 +579,7 @@ describe("useSelectedModel", () => {
 				data: {
 					openrouter: {},
 					requesty: {},
-					glama: {}, // kilocode_change
+					glama: {}, // meowcode_change
 					unbound: {},
 					litellm: {},
 					"io-intelligence": {},

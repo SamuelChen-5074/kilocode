@@ -10,7 +10,7 @@ export type OpenRouterReasoningParams = {
 	effort?: ReasoningEffortExtended
 	max_tokens?: number
 	exclude?: boolean
-	enabled?: boolean // kilocode_change
+	enabled?: boolean // meowcode_change
 }
 
 export type RooReasoningParams = {
@@ -18,9 +18,9 @@ export type RooReasoningParams = {
 	effort?: ReasoningEffortExtended
 }
 
-// kilocode_change start
+// meowcode_change start
 export type AnthropicReasoningParams = BetaThinkingConfigParam | { type: "adaptive" }
-// kilocode_change end
+// meowcode_change end
 
 export type OpenAiReasoningParams = { reasoning_effort: OpenAI.Chat.ChatCompletionCreateParams["reasoning_effort"] }
 
@@ -112,11 +112,11 @@ export const getAnthropicReasoning = ({
 	reasoningBudget,
 	settings,
 }: GetModelReasoningOptions): AnthropicReasoningParams | undefined => {
-	// kilocode_change start
+	// meowcode_change start
 	if (model.supportsAdaptiveThinking && settings?.enableReasoningEffort !== false) {
 		return { type: "adaptive" }
 	}
-	// kilocode_change end
+	// meowcode_change end
 	return shouldUseReasoningBudget({ model, settings })
 		? { type: "enabled", budget_tokens: reasoningBudget! }
 		: undefined

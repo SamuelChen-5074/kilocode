@@ -1,16 +1,16 @@
-// kilocode_change - new file
+// meowcode_change - new file
 import * as vscode from "vscode"
 import { z } from "zod"
 import { GhostServiceManager } from "./GhostServiceManager"
 import { ClineProvider } from "../../core/webview/ClineProvider"
-import { getKiloCodeWrapperProperties } from "../../core/kilocode/wrapper"
+import { getmeowcodeWrapperProperties } from "../../core/meowcode/wrapper"
 import { languageForFilepath } from "../continuedev/core/autocomplete/constants/AutocompleteLanguageInfo"
 import { GhostContextProvider } from "./types"
 import { FimPromptBuilder } from "./classic-auto-complete/FillInTheMiddle"
 import { HoleFiller } from "./classic-auto-complete/HoleFiller"
 import { MockTextDocument } from "../mocking/MockTextDocument"
 
-const GET_INLINE_COMPLETIONS_COMMAND = "kilo-code.jetbrains.getInlineCompletions"
+const GET_INLINE_COMPLETIONS_COMMAND = "meow-code.jetbrains.getInlineCompletions"
 
 // Zod schemas for validation
 const PositionSchema = z.object({
@@ -276,8 +276,8 @@ export const registerGhostJetbrainsBridge = (
 	ghost: GhostServiceManager,
 ) => {
 	// Check if we are running inside JetBrains IDE
-	const { kiloCodeWrapped, kiloCodeWrapperJetbrains } = getKiloCodeWrapperProperties()
-	if (!kiloCodeWrapped || !kiloCodeWrapperJetbrains) {
+	const { meowcodeWrapped, meowcodeWrapperJetbrains } = getmeowcodeWrapperProperties()
+	if (!meowcodeWrapped || !meowcodeWrapperJetbrains) {
 		return
 	}
 

@@ -19,19 +19,19 @@ import { GeminiHandler } from "../gemini"
 
 const GEMINI_MODEL_NAME = geminiDefaultModelId
 
-// kilocode_change start
+// meowcode_change start
 const getGeminiModelsMock = vi.hoisted(() => vi.fn())
 
 vi.mock("../fetchers/gemini", () => ({
 	getGeminiModels: getGeminiModelsMock,
 }))
-// kilocode_change end
+// meowcode_change end
 
 describe("GeminiHandler", () => {
 	let handler: GeminiHandler
 
 	beforeEach(() => {
-		// kilocode_change start
+		// meowcode_change start
 		getGeminiModelsMock.mockReset()
 		getGeminiModelsMock.mockResolvedValue({
 			[geminiDefaultModelId]: {
@@ -40,7 +40,7 @@ describe("GeminiHandler", () => {
 				supportsPromptCache: false,
 			},
 		})
-		// kilocode_change end
+		// meowcode_change end
 		// Reset mocks
 		mockCaptureException.mockClear()
 

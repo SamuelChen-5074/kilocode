@@ -92,7 +92,7 @@ export class GhostServiceManager {
 			...this.settings,
 			provider: this.getCurrentProviderName(),
 			model: this.getCurrentModelName(),
-			hasKilocodeProfileWithNoBalance: this.model.hasKilocodeProfileWithNoBalance,
+			hasmeowcodeProfileWithNoBalance: this.model.hasmeowcodeProfileWithNoBalance,
 		}
 		await ContextProxy.instance.setValues({ ghostServiceSettings: settingsWithModelInfo })
 		await this.cline.postStateToWebview()
@@ -285,7 +285,7 @@ export class GhostServiceManager {
 	private async updateGlobalContext() {
 		await vscode.commands.executeCommand(
 			"setContext",
-			"kilocode.ghost.enableSmartInlineTaskKeybinding",
+			"meowcode.ghost.enableSmartInlineTaskKeybinding",
 			this.settings?.enableSmartInlineTaskKeybinding || false,
 		)
 	}
@@ -317,8 +317,8 @@ export class GhostServiceManager {
 
 	private hasNoUsableProvider(): boolean {
 		// We have no usable provider if the model is loaded but has no valid credentials
-		// and it's not because of a kilocode profile with no balance (that's a different error)
-		return this.model.loaded && !this.model.hasValidCredentials() && !this.model.hasKilocodeProfileWithNoBalance
+		// and it's not because of a meowcode profile with no balance (that's a different error)
+		return this.model.loaded && !this.model.hasValidCredentials() && !this.model.hasmeowcodeProfileWithNoBalance
 	}
 
 	private updateCostTracking(cost: number, inputTokens: number, outputTokens: number): void {
@@ -338,7 +338,7 @@ export class GhostServiceManager {
 			model: this.getCurrentModelName(),
 			provider: this.getCurrentProviderName(),
 			profileName: this.model.profileName,
-			hasKilocodeProfileWithNoBalance: this.model.hasKilocodeProfileWithNoBalance,
+			hasmeowcodeProfileWithNoBalance: this.model.hasmeowcodeProfileWithNoBalance,
 			hasNoUsableProvider: this.hasNoUsableProvider(),
 			totalSessionCost: this.sessionCost,
 			completionCount: this.completionCount,
@@ -347,15 +347,15 @@ export class GhostServiceManager {
 	}
 
 	public async showIncompatibilityExtensionPopup() {
-		const message = t("kilocode:ghost.incompatibilityExtensionPopup.message")
-		const disableCopilot = t("kilocode:ghost.incompatibilityExtensionPopup.disableCopilot")
-		const disableInlineAssist = t("kilocode:ghost.incompatibilityExtensionPopup.disableInlineAssist")
+		const message = t("meowcode:ghost.incompatibilityExtensionPopup.message")
+		const disableCopilot = t("meowcode:ghost.incompatibilityExtensionPopup.disableCopilot")
+		const disableInlineAssist = t("meowcode:ghost.incompatibilityExtensionPopup.disableInlineAssist")
 		const response = await vscode.window.showErrorMessage(message, disableCopilot, disableInlineAssist)
 
 		if (response === disableCopilot) {
 			await vscode.commands.executeCommand<any>("github.copilot.completions.disable")
 		} else if (response === disableInlineAssist) {
-			await vscode.commands.executeCommand<any>("kilo-code.ghost.disable")
+			await vscode.commands.executeCommand<any>("meow-code.ghost.disable")
 		}
 	}
 

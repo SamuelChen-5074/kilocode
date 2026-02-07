@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef, useMemo, Fragment } from "react" // kilocode_change Fragment, useMemo
+import { useState, useCallback, useEffect, useRef, useMemo, Fragment } from "react" // meowcode_change Fragment, useMemo
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 import { Trans } from "react-i18next"
 import { ChevronsUpDown, Check, X, Info } from "lucide-react"
@@ -7,8 +7,8 @@ import type { ProviderSettings, ModelInfo, OrganizationAllowList } from "@roo-co
 
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { useSelectedModel } from "@/components/ui/hooks/useSelectedModel"
-import { useGroupedModelIds } from "@/components/ui/hooks/kilocode/usePreferredModels" // kilocode_change
-// import { filterModels } from "./utils/organizationFilters" // kilocode_change: not doing this
+import { useGroupedModelIds } from "@/components/ui/hooks/meowcode/usePreferredModels" // meowcode_change
+// import { filterModels } from "./utils/organizationFilters" // meowcode_change: not doing this
 import { cn } from "@src/lib/utils"
 import {
 	Command,
@@ -26,23 +26,23 @@ import { useEscapeKey } from "@src/hooks/useEscapeKey"
 
 import { ModelInfoView } from "./ModelInfoView"
 import { ApiErrorMessage } from "./ApiErrorMessage"
-import { KiloModelInfoView } from "../kilocode/settings/KiloModelInfoView"
+import { KiloModelInfoView } from "../meowcode/settings/KiloModelInfoView"
 
 type ModelIdKey = keyof Pick<
 	ProviderSettings,
-	| "glamaModelId" // kilocode_change
+	| "glamaModelId" // meowcode_change
 	| "openRouterModelId"
 	| "unboundModelId"
 	| "requestyModelId"
 	| "openAiModelId"
 	| "litellmModelId"
-	// kilocode_change start
+	// meowcode_change start
 	| "apiModelId"
-	| "kilocodeModel"
+	| "meowcodeModel"
 	| "nanoGptModelId"
 	| "ovhCloudAiEndpointsModelId"
 	| "inceptionLabsModelId"
-	// kilocode_change end
+	// meowcode_change end
 	| "deepInfraModelId"
 	| "ioIntelligenceModelId"
 	| "vercelAiGatewayModelId"
@@ -75,7 +75,7 @@ export const ModelPicker = ({
 	serviceUrl,
 	apiConfiguration,
 	setApiConfigurationField,
-	// organizationAllowList, // kilocode_change: unused
+	// organizationAllowList, // meowcode_change: unused
 	errorMessage,
 	simplifySettings,
 }: ModelPickerProps) => {
@@ -88,11 +88,11 @@ export const ModelPicker = ({
 	const selectTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 	const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-	// kilocode_change start: Use grouped model IDs for section headers
+	// meowcode_change start: Use grouped model IDs for section headers
 	const { preferredModelIds, restModelIds } = useGroupedModelIds(models)
 	const modelIds = useMemo(() => [...preferredModelIds, ...restModelIds], [preferredModelIds, restModelIds])
 	const [isPricingExpanded, setIsPricingExpanded] = useState(false)
-	// kilocode_change end
+	// meowcode_change end
 
 	const { id: selectedModelId, info: selectedModelInfo } = useSelectedModel(apiConfiguration)
 
@@ -206,7 +206,7 @@ export const ModelPicker = ({
 										</div>
 									)}
 								</CommandEmpty>
-								{/* kilocode_change start: Section headers for recommended and all models */}
+								{/* meowcode_change start: Section headers for recommended and all models */}
 								{preferredModelIds.length > 0 && (
 									<CommandGroup heading={t("settings:modelPicker.recommendedModels")}>
 										{preferredModelIds.map((model) => (
@@ -250,7 +250,7 @@ export const ModelPicker = ({
 										))}
 									</CommandGroup>
 								)}
-								{/* kilocode_change end */}
+								{/* meowcode_change end */}
 							</CommandList>
 							{searchValue && !modelIds.includes(searchValue) && (
 								<div className="p-1 border-t border-vscode-input-border">
@@ -276,10 +276,10 @@ export const ModelPicker = ({
 			) : (
 				<div>
 					{
-						// kilocode_change start
+						// meowcode_change start
 						selectedModelId &&
 							selectedModelInfo &&
-							(apiConfiguration.apiProvider === "kilocode" ||
+							(apiConfiguration.apiProvider === "meowcode" ||
 							apiConfiguration.apiProvider === "openrouter" ? (
 								<KiloModelInfoView
 									apiConfiguration={apiConfiguration}
@@ -299,9 +299,9 @@ export const ModelPicker = ({
 									setIsDescriptionExpanded={setIsDescriptionExpanded}
 								/>
 							))
-						// kilocode_change end
+						// meowcode_change end
 					}
-					{apiConfiguration.apiProvider !== "kilocode" && ( // kilocode_change
+					{apiConfiguration.apiProvider !== "meowcode" && ( // meowcode_change
 						<div className="text-sm text-vscode-descriptionForeground">
 							<Trans
 								i18nKey="settings:modelPicker.automaticFetch"

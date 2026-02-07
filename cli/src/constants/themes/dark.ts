@@ -1,5 +1,5 @@
 /**
- * Dark theme for Kilo Code CLI
+ * Dark theme for Meow Code CLI
  *
  * Colors matched to VSCode extension's dark theme for consistency.
  */

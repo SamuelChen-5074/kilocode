@@ -8,7 +8,7 @@ import { getIdentityManager } from "./identity.js"
 import { TelemetryEvent } from "./events.js"
 import { logs } from "../logs.js"
 import type { CLIConfig } from "../../config/types.js"
-import { KILOCODE_POSTHOG_API_KEY } from "../../constants/telemetry.js"
+import { meowcode_POSTHOG_API_KEY } from "../../constants/telemetry.js"
 
 /**
  * Telemetry Service
@@ -64,9 +64,9 @@ export class TelemetryService {
 			}
 
 			// Get API key from environment
-			const apiKey = KILOCODE_POSTHOG_API_KEY
+			const apiKey = meowcode_POSTHOG_API_KEY
 			if (!apiKey) {
-				logs.warn("KILOCODE_POSTHOG_API_KEY not set, telemetry disabled", "TelemetryService")
+				logs.warn("meowcode_POSTHOG_API_KEY not set, telemetry disabled", "TelemetryService")
 				this.isInitialized = true
 				return
 			}
@@ -75,10 +75,10 @@ export class TelemetryService {
 			const identityManager = getIdentityManager()
 			const identity = await identityManager.initialize()
 
-			// Update Kilocode user ID if token is available
+			// Update meowcode user ID if token is available
 			const provider = config.providers.find((p) => p.id === config.provider)
-			if (provider && provider.kilocodeToken && typeof provider.kilocodeToken === "string") {
-				await identityManager.updateKilocodeUserId(provider.kilocodeToken)
+			if (provider && provider.meowcodeToken && typeof provider.meowcodeToken === "string") {
+				await identityManager.updatemeowcodeUserId(provider.meowcodeToken)
 			}
 
 			// Create telemetry client
@@ -143,20 +143,20 @@ export class TelemetryService {
 	}
 
 	/**
-	 * Update Kilocode user ID
+	 * Update meowcode user ID
 	 */
-	public async updateKilocodeUserId(kilocodeToken: string): Promise<void> {
+	public async updatemeowcodeUserId(meowcodeToken: string): Promise<void> {
 		if (this.client) {
-			await this.client.updateKilocodeUserId(kilocodeToken)
+			await this.client.updatemeowcodeUserId(meowcodeToken)
 		}
 	}
 
 	/**
-	 * Clear Kilocode user ID
+	 * Clear meowcode user ID
 	 */
-	public clearKilocodeUserId(): void {
+	public clearmeowcodeUserId(): void {
 		if (this.client) {
-			this.client.clearKilocodeUserId()
+			this.client.clearmeowcodeUserId()
 		}
 	}
 
@@ -676,7 +676,7 @@ export class TelemetryService {
 		this.client.capture(TelemetryEvent.AUTH_TOKEN_UPDATED, {
 			mode: this.currentMode,
 			ciMode: this.currentCIMode,
-			authMethod: "kilocode_token",
+			authMethod: "meowcode_token",
 			success,
 		})
 	}
@@ -687,7 +687,7 @@ export class TelemetryService {
 		this.client.capture(TelemetryEvent.AUTH_FAILED, {
 			mode: this.currentMode,
 			ciMode: this.currentCIMode,
-			authMethod: "kilocode_token",
+			authMethod: "meowcode_token",
 			success: false,
 			errorMessage,
 		})

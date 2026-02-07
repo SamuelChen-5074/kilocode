@@ -51,7 +51,7 @@ function createToolMessage(
 		ask: "tool",
 		text: JSON.stringify({
 			tool,
-			path: "webview-ui/src/kilocode/agent-manager",
+			path: "webview-ui/src/meowcode/agent-manager",
 			content,
 			isOutsideWorkspace: false,
 		}),
@@ -202,7 +202,7 @@ describe("Tool Message Completion", () => {
 			// Step 2: State update with complete message (actual search results)
 			const searchResults = `Found 17 results.
 
-# src/core/kilocode/agent-manager/CliModelsFetcher.ts
+# src/core/meowcode/agent-manager/CliModelsFetcher.ts
  92 |  */
  93 | export async function fetchAvailableModels(
  94 | 	cliPath: string,

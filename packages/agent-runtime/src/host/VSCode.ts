@@ -3,7 +3,7 @@ import * as os from "os"
 import * as path from "path"
 import * as crypto from "crypto"
 import { logs } from "../utils/logger.js"
-import { KiloCodePaths } from "../utils/paths.js"
+import { meowcodePaths } from "../utils/paths.js"
 import { Package } from "../constants/package.js"
 // Use default import for CommonJS module compatibility
 import nodeMachineId from "node-machine-id"
@@ -955,7 +955,7 @@ export class ExtensionContext {
 			// Each agent gets a unique session ID for isolation
 			// Config comes via IPC, so persistence isn't needed - temp dir is cleaned by OS
 			const sessionId = process.env.AGENT_SESSION_ID || crypto.randomUUID()
-			const tempBase = path.join(os.tmpdir(), "kilocode-agent", sessionId)
+			const tempBase = path.join(os.tmpdir(), "meowcode-agent", sessionId)
 
 			this.globalStoragePath = tempBase
 			this.globalStorageUri = Uri.file(tempBase)
@@ -973,11 +973,11 @@ export class ExtensionContext {
 			this.secrets = new InMemorySecretStorage()
 		} else {
 			// Use file-backed storage (CLI mode)
-			KiloCodePaths.initializeWorkspace(workspacePath)
+			meowcodePaths.initializeWorkspace(workspacePath)
 
-			const globalStoragePath = KiloCodePaths.getGlobalStorageDir()
-			const workspaceStoragePath = KiloCodePaths.getWorkspaceStorageDir(workspacePath)
-			const logPath = KiloCodePaths.getLogsDir()
+			const globalStoragePath = meowcodePaths.getGlobalStorageDir()
+			const workspaceStoragePath = meowcodePaths.getWorkspaceStorageDir(workspacePath)
+			const logPath = meowcodePaths.getLogsDir()
 
 			this.globalStoragePath = globalStoragePath
 			this.globalStorageUri = Uri.file(globalStoragePath)
@@ -1637,8 +1637,8 @@ export class MockWorkspaceConfiguration implements WorkspaceConfiguration {
 			this.workspaceMemento = context.workspaceState as unknown as MemoryMemento
 		} else {
 			// Fallback: create our own mementos (shouldn't happen in normal usage)
-			const globalStoragePath = KiloCodePaths.getGlobalStorageDir()
-			const workspaceStoragePath = KiloCodePaths.getWorkspaceStorageDir(process.cwd())
+			const globalStoragePath = meowcodePaths.getGlobalStorageDir()
+			const workspaceStoragePath = meowcodePaths.getWorkspaceStorageDir(process.cwd())
 
 			this.ensureDirectoryExists(globalStoragePath)
 			this.ensureDirectoryExists(workspaceStoragePath)
@@ -2611,7 +2611,7 @@ export function createVSCodeAPIMock(
 			all: [],
 			getExtension: (extensionId: string) => {
 				// Mock the extension object with extensionUri for theme loading
-				if (extensionId === "kilocode.kilo-code") {
+				if (extensionId === "meowcode.meow-code") {
 					return {
 						id: extensionId,
 						extensionUri: context.extensionUri,

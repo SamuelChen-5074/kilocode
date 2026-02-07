@@ -6,11 +6,11 @@ import { describe, it, expect, beforeEach, vi, afterEach } from "vitest"
 import { sessionCommand } from "../session.js"
 import type { CommandContext, ArgumentProviderContext, ArgumentSuggestion } from "../core/types.js"
 import { createMockContext } from "./helpers/mockContext.js"
-import { SessionManager } from "../../../../src/shared/kilocode/cli-sessions/core/SessionManager.js"
-import { SessionClient } from "../../../../src/shared/kilocode/cli-sessions/core/SessionClient.js"
+import { SessionManager } from "../../../../src/shared/meowcode/cli-sessions/core/SessionManager.js"
+import { SessionClient } from "../../../../src/shared/meowcode/cli-sessions/core/SessionClient.js"
 
 // Mock the SessionManager
-vi.mock("../../../../src/shared/kilocode/cli-sessions/core/SessionManager.js", () => ({
+vi.mock("../../../../src/shared/meowcode/cli-sessions/core/SessionManager.js", () => ({
 	SessionManager: {
 		init: vi.fn(),
 	},
