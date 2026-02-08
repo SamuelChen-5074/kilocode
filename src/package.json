@@ -4,7 +4,7 @@
 	"description": "%extension.description%",
 	"publisher": "meowcode",
 	"version": "5.4.1",
-	"icon": "assets/icons/meow-code-logo.svg",
+	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#FFFFFF",
 		"theme": "light"
