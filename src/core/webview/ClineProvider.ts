@@ -115,7 +115,7 @@ import { McpServer } from "../../shared/mcp"
 import { OpenRouterHandler } from "../../api/providers"
 import { stringifyError } from "../../shared/meowcode/errorUtils"
 import isWsl from "is-wsl"
-import { getmeowcodeDefaultModel } from "../../api/providers/meowcode/getmeowcodeDefaultModel"
+import { getMeowcodeDefaultModel } from "../../api/providers/meowcode/getMeowcodeDefaultModel"
 import { getEffectiveTelemetrySetting, getmeowcodeWrapperProperties } from "../../core/meowcode/wrapper"
 import { getmeowcodeConfig, meowcodeConfig } from "../../utils/kilo-config-file"
 import { resolveToolProtocol } from "../../utils/resolveToolProtocol"
@@ -2390,7 +2390,7 @@ export class ClineProvider
 			uiKind: vscode.UIKind[vscode.env.uiKind], // meowcode_change
 			meowcodeWrapperProperties, // meowcode_change wrapper information
 			meowcodeDefaultModel: (
-				await getmeowcodeDefaultModel(apiConfiguration.meowcodeToken, apiConfiguration.meowcodeOrganizationId)
+				await getMeowcodeDefaultModel(apiConfiguration.meowcodeToken, apiConfiguration.meowcodeOrganizationId)
 			).defaultModel,
 			currentTaskItem: this.getCurrentTask()?.taskId
 				? (taskHistory || []).find((item: HistoryItem) => item.id === this.getCurrentTask()?.taskId)
@@ -2685,7 +2685,7 @@ export class ClineProvider
 		return {
 			apiConfiguration: providerSettings,
 			meowcodeDefaultModel: (
-				await getmeowcodeDefaultModel(providerSettings.meowcodeToken, providerSettings.meowcodeOrganizationId)
+				await getMeowcodeDefaultModel(providerSettings.meowcodeToken, providerSettings.meowcodeOrganizationId)
 			).defaultModel, // meowcode_change
 			lastShownAnnouncementId: stateValues.lastShownAnnouncementId,
 			customInstructions: stateValues.customInstructions,

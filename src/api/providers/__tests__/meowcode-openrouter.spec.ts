@@ -52,8 +52,8 @@ vitest.mock("../fetchers/modelCache", () => ({
 vitest.mock("../fetchers/modelEndpointCache", () => ({
 	getModelEndpoints: vitest.fn().mockResolvedValue({}),
 }))
-vitest.mock("../meowcode/getmeowcodeDefaultModel", () => ({
-	getmeowcodeDefaultModel: vitest.fn().mockResolvedValue("anthropic/claude-sonnet-4"),
+vitest.mock("../meowcode/getMeowcodeDefaultModel", () => ({
+	getMeowcodeDefaultModel: vitest.fn().mockResolvedValue("anthropic/claude-sonnet-4"),
 }))
 
 describe("meowcodeOpenrouterHandler", () => {

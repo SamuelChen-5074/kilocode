@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest"
 import type { meowcodeStreamEvent } from "../CliOutputParser"
-import { meowcodeEventProcessor } from "../meowcodeEventProcessor"
+import { MeowcodeEventProcessor } from "../MeowcodeEventProcessor"
 import { RuntimeProcessHandler } from "../RuntimeProcessHandler"
 import { AgentRegistry } from "../AgentRegistry"
 import type { ClineMessage } from "@roo-code/types"
@@ -38,7 +38,7 @@ describe("meowcodeEventProcessor", () => {
 
 	it("skips user echo before api_req_started", () => {
 		const deps = createDeps()
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const textEvent: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -53,7 +53,7 @@ describe("meowcodeEventProcessor", () => {
 
 	it("records api_req_started and then allows subsequent text", () => {
 		const deps = createDeps()
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const apiStarted: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -74,7 +74,7 @@ describe("meowcodeEventProcessor", () => {
 
 	it("calls postStateEvent with api_req_started when api_req_started is received", () => {
 		const deps = createDeps()
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const apiStarted: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -89,7 +89,7 @@ describe("meowcodeEventProcessor", () => {
 	it("calls postStateEvent with ask_followup when followup ask is received", () => {
 		const deps = createDeps()
 		deps.firstApiReqStarted.set(sessionId, true) // Ensure text isn't filtered
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const followupEvent: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -104,7 +104,7 @@ describe("meowcodeEventProcessor", () => {
 	it("calls postStateEvent with ask_completion_result when say:completion_result is received", () => {
 		const deps = createDeps()
 		deps.firstApiReqStarted.set(sessionId, true) // Ensure text isn't filtered
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const completionEvent: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -119,7 +119,7 @@ describe("meowcodeEventProcessor", () => {
 	it("calls postStateEvent with ask_completion_result when ask:completion_result is received", () => {
 		const deps = createDeps()
 		deps.firstApiReqStarted.set(sessionId, true)
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const completionAskEvent: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -133,7 +133,7 @@ describe("meowcodeEventProcessor", () => {
 
 	it("stops process and marks error on payment_required_prompt (once)", () => {
 		const deps = createDeps()
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const payEvent: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -153,7 +153,7 @@ describe("meowcodeEventProcessor", () => {
 
 	it("calls onPaymentRequiredPrompt callback only once", () => {
 		const deps = createDeps()
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const payEvent: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -168,7 +168,7 @@ describe("meowcodeEventProcessor", () => {
 
 	it("renders checkpoints as checkpoint_saved entries with no text", () => {
 		const deps = createDeps()
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const checkpointEvent: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -188,7 +188,7 @@ describe("meowcodeEventProcessor", () => {
 	it("extracts command_output text from metadata.output", () => {
 		const deps = createDeps()
 		deps.firstApiReqStarted.set(sessionId, true)
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const cmdOutputEvent: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -211,7 +211,7 @@ describe("meowcodeEventProcessor", () => {
 	it("keeps empty partial command_output messages (no placeholder text)", () => {
 		const deps = createDeps()
 		deps.firstApiReqStarted.set(sessionId, true)
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		const cmdOutputStart: meowcodeStreamEvent = {
 			streamEventType: "meowcode",
@@ -236,7 +236,7 @@ describe("meowcodeEventProcessor", () => {
 	it("deduplicates command_output messages by executionId (not timestamp)", () => {
 		const deps = createDeps()
 		deps.firstApiReqStarted.set(sessionId, true)
-		const processor = new meowcodeEventProcessor(deps)
+		const processor = new MeowcodeEventProcessor(deps)
 
 		// First command_output event with isAnswered=false (waiting for approval)
 		const cmdOutputPending: meowcodeStreamEvent = {

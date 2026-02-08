@@ -17,7 +17,7 @@ type Defaults = z.infer<typeof defaultsSchema>
 
 const cache = new Map<string, Promise<Defaults>>()
 
-async function fetchmeowcodeDefaultModel(
+async function fetchMeowcodeDefaultModel(
 	meowcodeToken?: meowcodeToken,
 	organizationId?: OrganizationId,
 ): Promise<Defaults> {
@@ -50,12 +50,12 @@ async function fetchmeowcodeDefaultModel(
 		return defaultModel.data
 	} catch (err) {
 		console.error("Failed to get default model", err)
-		TelemetryService.instance.captureException(err, { context: "getmeowcodeDefaultModel" })
+		TelemetryService.instance.captureException(err, { context: "getMeowcodeDefaultModel" })
 		return { defaultModel: openRouterDefaultModelId, defaultFreeModel: undefined }
 	}
 }
 
-export async function getmeowcodeDefaultModel(
+export async function getMeowcodeDefaultModel(
 	meowcodeToken?: meowcodeToken,
 	organizationId?: OrganizationId,
 ): Promise<Defaults> {
@@ -65,7 +65,7 @@ export async function getmeowcodeDefaultModel(
 	})
 	let defaultModelPromise = cache.get(key)
 	if (!defaultModelPromise) {
-		defaultModelPromise = fetchmeowcodeDefaultModel(meowcodeToken, organizationId)
+		defaultModelPromise = fetchMeowcodeDefaultModel(meowcodeToken, organizationId)
 		cache.set(key, defaultModelPromise)
 	}
 	return await defaultModelPromise

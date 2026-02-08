@@ -19,7 +19,7 @@ import { RuntimeProcessHandler, type RuntimeProcessHandlerCallbacks } from "./Ru
 import type { StreamEvent, meowcodeStreamEvent, meowcodePayload, WelcomeStreamEvent } from "./CliOutputParser"
 import { extractRawText, tryParsePayloadJson } from "./askErrorParser"
 import { RemoteSessionService } from "./RemoteSessionService"
-import { meowcodeEventProcessor } from "./meowcodeEventProcessor"
+import { MeowcodeEventProcessor } from "./MeowcodeEventProcessor"
 import type { RemoteSession, AgentSession } from "./types"
 import { getUri } from "../../webview/getUri"
 import { getNonce } from "../../webview/getNonce"
@@ -73,7 +73,7 @@ export class AgentManagerProvider implements vscode.Disposable {
 	private registry: AgentRegistry
 	private remoteSessionService: RemoteSessionService
 	private processHandler: RuntimeProcessHandler
-	private eventProcessor: meowcodeEventProcessor
+	private eventProcessor: MeowcodeEventProcessor
 	private terminalManager: SessionTerminalManager
 	private sessionMessages: Map<string, ClineMessage[]> = new Map()
 	// Track first api_req_started per session to filter user-input echoes
@@ -222,7 +222,7 @@ export class AgentManagerProvider implements vscode.Disposable {
 		// Pass VS Code app root for finding bundled binaries (ripgrep, etc.)
 		const vscodeAppRoot = vscode.env.appRoot
 		this.processHandler = new RuntimeProcessHandler(this.registry, callbacks, extensionPath, vscodeAppRoot)
-		this.eventProcessor = new meowcodeEventProcessor({
+		this.eventProcessor = new MeowcodeEventProcessor({
 			processHandler: this.processHandler,
 			registry: this.registry,
 			sessionMessages: this.sessionMessages,

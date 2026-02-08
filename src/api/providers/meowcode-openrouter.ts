@@ -8,7 +8,7 @@ import { DEEP_SEEK_DEFAULT_TEMPERATURE, openRouterDefaultModelId, openRouterDefa
 import { getKiloUrlFromToken } from "@roo-code/types"
 import type { ApiHandlerCreateMessageMetadata } from ".."
 import { getModelEndpoints } from "./fetchers/modelEndpointCache"
-import { getmeowcodeDefaultModel } from "./meowcode/getmeowcodeDefaultModel"
+import { getMeowcodeDefaultModel } from "./meowcode/getMeowcodeDefaultModel"
 import {
 	X_meowcode_ORGANIZATIONID,
 	X_meowcode_TASKID,
@@ -140,7 +140,7 @@ export class meowcodeOpenrouterHandler extends OpenRouterHandler {
 				modelId: this.options.meowcodeModel,
 				endpoint: this.options.openRouterSpecificProvider,
 			}),
-			getmeowcodeDefaultModel(this.options.meowcodeToken, this.options.meowcodeOrganizationId),
+			getMeowcodeDefaultModel(this.options.meowcodeToken, this.options.meowcodeOrganizationId),
 		])
 
 		this.models = models

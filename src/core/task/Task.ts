@@ -148,7 +148,7 @@ import {
 	isUnauthorizedError,
 } from "../../shared/meowcode/errorUtils"
 import { getAppUrl } from "@roo-code/types"
-import { getmeowcodeDefaultModel } from "../../api/providers/meowcode/getmeowcodeDefaultModel" // meowcode_change
+import { getMeowcodeDefaultModel } from "../../api/providers/meowcode/getMeowcodeDefaultModel" // meowcode_change
 import { addOrMergeUserContent } from "./meowcode"
 import { AutoApprovalHandler, checkAutoApproval } from "../auto-approval"
 import { MessageManager } from "../message-manager"
@@ -4608,7 +4608,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			// meowcode_change start
 			if (apiConfiguration?.apiProvider === "meowcode" && isAnyRecognizedmeowcodeError(error)) {
 				const defaultFreeModel = (
-					await getmeowcodeDefaultModel(
+					await getMeowcodeDefaultModel(
 						apiConfiguration.meowcodeToken,
 						apiConfiguration.meowcodeOrganizationId,
 					)

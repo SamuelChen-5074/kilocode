@@ -23,7 +23,7 @@ interface Dependencies {
 	onPaymentRequiredPrompt?: (payload: meowcodePayload) => void
 }
 
-export class meowcodeEventProcessor {
+export class MeowcodeEventProcessor {
 	private readonly processHandler: RuntimeProcessHandler
 	private readonly registry: AgentRegistry
 	private readonly sessionMessages: Map<string, ClineMessage[]>
